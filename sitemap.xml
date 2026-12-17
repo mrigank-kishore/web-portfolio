@@ -20,4 +20,14 @@
 <changefreq>yearly</changefreq>
 <priority>0.8</priority>
 </url>
+<url>
+<loc>https://portfolio.migbuilds.com/work/real-time-data-platform/</loc>
+<changefreq>yearly</changefreq>
+<priority>0.8</priority>
+</url>
+<url>
+<loc>https://portfolio.migbuilds.com/work/enterprise-rag-assistant/</loc>
+<changefreq>yearly</changefreq>
+<priority>0.8</priority>
+</url>
 </urlset>
