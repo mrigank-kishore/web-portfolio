@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<url>
+<loc>https://portfolio.migbuilds.com/</loc>
+<changefreq>monthly</changefreq>
+<priority>1</priority>
+</url>
+<url>
+<loc>https://portfolio.migbuilds.com/work/edge-ai-traffic-platform/</loc>
+<changefreq>yearly</changefreq>
+<priority>0.8</priority>
+</url>
+<url>
+<loc>https://portfolio.migbuilds.com/work/cloud-migration-cost/</loc>
+<changefreq>yearly</changefreq>
+<priority>0.8</priority>
+</url>
+<url>
+<loc>https://portfolio.migbuilds.com/work/platform-for-40-teams/</loc>
+<changefreq>yearly</changefreq>
+<priority>0.8</priority>
+</url>
+</urlset>
