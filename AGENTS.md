@@ -23,8 +23,6 @@ This repository contains a statically exported Next.js 14 portfolio site for Mri
   - Section components for the one-page portfolio.
 - `src/data/profile.ts`
   - Main in-app profile content source used by the UI.
-- `public/Mrigank Resume.pdf`
-  - Old resume. Outdated and not linked from the site; a work-led replacement is planned.
 - `docs/portfolio-plan.md`
   - The agreed v2 plan: positioning, structure, content inventory and phases.
 - `.github/workflows/deploy.yml`
@@ -33,7 +31,7 @@ This repository contains a statically exported Next.js 14 portfolio site for Mri
 ## Source Of Truth
 All site content lives in `src/data/profile.ts`. There is no second copy to keep in sync.
 
-Content comes from the LinkedIn profile, `docs/portfolio-plan.md` and dates the owner has confirmed. The resume PDF is out of date; don't use it as the source.
+Content comes from the LinkedIn profile, `docs/portfolio-plan.md` and dates the owner has confirmed. The old resume PDF was removed because it was out of date. A work-led replacement is planned; if one is added, keep the phone number out of it.
 
 ## Content Rules
 - Follow `docs/portfolio-plan.md`.
