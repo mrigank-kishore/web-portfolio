@@ -33,6 +33,7 @@ This repository contains a statically exported Next.js 14 portfolio site for Mri
 - Social preview images are generated into `public/og/` by `scripts/generate-og.mjs` before every build (`prebuild`). They're build output and are gitignored. The script needs Node 22.18+.
 - `src/app/sitemap.ts` and `robots.ts` list every page; add new routes there.
 - Analytics is GoatCounter (cookie-less), switched off until `site.analytics.goatcounterCode` in `src/data/site.ts` is set.
+- Published Medium articles come from `src/data/medium-feed.json`, refreshed by `scripts/fetch-writing.mjs` before every build and by the weekly scheduled CI run. The script keeps older articles and leaves the file alone if Medium can't be reached. Only upcoming or non-Medium writing goes in `profile.writing`.
 - Don't write "what I'd do differently" sections for the owner: that has to be in their own words.
 
 ## Source Of Truth

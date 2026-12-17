@@ -4,7 +4,7 @@
 // The plan's "what I'd do differently" section is left out until the owner writes it:
 // it has to be in their own words.
 
-export type DiagramId = 'edge-ai' | 'migration' | 'platform'
+export type DiagramId = 'edge-ai' | 'migration' | 'platform' | 'data-platform' | 'rag'
 
 export interface CaseStudy {
   slug: string
@@ -21,6 +21,8 @@ export interface CaseStudy {
   diagramCaption: string
   results: string[]
   stack: string[]
+  // Shown under the stack when the list is the technology of that period rather than this project alone.
+  stackNote?: string
   related?: { label: string; url: string }[]
 }
 
@@ -183,6 +185,99 @@ export const caseStudies: CaseStudy[] = [
         label: 'How AI Is Becoming the Governance Layer Inside Your CI/CD Pipeline',
         url: 'https://medium.com/@mrigank.online/how-ai-is-becoming-the-governance-layer-inside-your-ci-cd-pipeline-ce485bb96a21',
       },
+    ],
+  },
+  {
+    slug: 'real-time-data-platform',
+    title: 'Real-time data platform',
+    summary:
+      'Cutting the time for business-critical data to reach analytics from around 4 hours to 5–10 minutes, on a platform processing TB-scale data daily for 15+ teams, at First Advantage.',
+    period: 'First Advantage (Sterling), 2019 – 2026',
+    setting: 'Global background and identity verification company',
+    outcomes: [
+      { value: '~4 h → 5–10 min', label: 'data latency' },
+      { value: 'TB-scale', label: 'data processed daily' },
+      { value: '15+', label: 'teams using the platform' },
+    ],
+    context:
+      'Business-critical data took around 4 hours to reach analytics, so reporting and decisions ran on data that was already hours old.',
+    problem: [
+      'Get data to analytics in minutes instead of hours.',
+      'Handle TB-scale volumes every day.',
+      'Serve many teams from one platform rather than one pipeline per team.',
+    ],
+    myPart: [
+      'Architected and built the real-time data platform.',
+      'Optimised the data pipelines end to end, from ingestion to the warehouse.',
+    ],
+    approach: [
+      {
+        heading: 'From batch to near real-time',
+        body: 'Pipelines were redesigned so data flows continuously into the warehouse instead of arriving in a few large batches.',
+      },
+      {
+        heading: 'One platform for many teams',
+        body: 'A shared platform with Redshift ingestion, rather than separate pipelines, so more than 15 teams get the same fresh data.',
+      },
+    ],
+    diagram: 'data-platform',
+    diagramCaption:
+      'Generic view: data from source systems is captured continuously, processed and loaded into the warehouse, where 15+ teams use it for analytics and reporting.',
+    results: [
+      'Latency down from around 4 hours to 5–10 minutes.',
+      'TB-scale data processed daily.',
+      'Better data availability and faster time to insight for 15+ teams.',
+    ],
+    stack: ['Amazon Redshift', 'AWS Glue', 'Apache Spark', 'Kafka', 'Kinesis', 'AWS DMS', 'S3 data lake', 'Lake Formation'],
+    stackNote: 'Data technologies from this period of work.',
+  },
+  {
+    slug: 'enterprise-rag-assistant',
+    title: 'Enterprise RAG assistant',
+    summary:
+      'Building a GenAI knowledge assistant on Azure OpenAI and AI Search, from ingestion to orchestration, and handing it over to production teams, at First Advantage.',
+    period: 'First Advantage (Sterling), 2019 – 2026',
+    setting: 'Global background and identity verification company',
+    outcomes: [
+      { value: 'End to end', label: 'ingestion to LLM orchestration' },
+      { value: 'Working', label: 'prototype, demonstrated' },
+      { value: 'Handed over', label: 'to production teams' },
+    ],
+    context:
+      'The business wanted to know whether GenAI could answer questions over its own enterprise knowledge before committing a production team to it.',
+    problem: [
+      'Prove the idea with a working system, not a slide.',
+      'Cover the whole retrieval-augmented generation path, not just the model call.',
+      'Leave something a production team can take forward.',
+    ],
+    myPart: [
+      'Designed and built the assistant end to end as a proof of concept.',
+      'Enabled the transition to production teams.',
+    ],
+    approach: [
+      {
+        heading: 'The full RAG path',
+        body: 'Ingestion, indexing, retrieval and LLM orchestration, built on Azure OpenAI and Azure AI Search.',
+      },
+      {
+        heading: 'Built to be handed over',
+        body: 'The prototype was delivered as a working system and moved to production teams, rather than staying a demo.',
+      },
+      {
+        heading: 'Related work',
+        body: 'NLP experiments with AWS Comprehend in the same period, and later the self-hosted airgap-rag-copilot, which runs the same pattern fully offline.',
+      },
+    ],
+    diagram: 'rag',
+    diagramCaption:
+      'Generic view: documents are ingested and indexed in Azure AI Search; questions retrieve relevant passages, and Azure OpenAI writes the grounded answer.',
+    results: [
+      'A working enterprise knowledge assistant, covering ingestion through orchestration.',
+      'The prototype transitioned to production teams.',
+    ],
+    stack: ['Azure OpenAI', 'Azure AI Search', 'RAG', 'LLM orchestration'],
+    related: [
+      { label: 'airgap-rag-copilot on GitHub (the same pattern, fully offline)', url: 'https://github.com/mrigank-kishore/airgap-rag-copilot' },
     ],
   },
 ]

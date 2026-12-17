@@ -157,10 +157,53 @@ function PlatformDiagram() {
   )
 }
 
+function DataPlatformDiagram() {
+  return (
+    <Svg title="Real-time data platform architecture" height={300}>
+      <Box x={10} y={90} w={150} h={110} title="Source systems" lines={['Applications', 'Databases']} />
+      <Box x={200} y={90} w={160} h={110} title="Capture" lines={['Change capture', 'Streaming']} accent />
+      <Box x={400} y={90} w={150} h={110} title="Process" lines={['Transform', 'Validate']} />
+      <Box x={590} y={90} w={130} h={110} title="Warehouse" lines={['Redshift']} accent />
+      <Box x={760} y={90} w={110} h={110} title="15+ teams" lines={['Analytics', 'Reporting']} />
+      <Arrow x1={160} y1={145} x2={198} y2={145} />
+      <Arrow x1={360} y1={145} x2={398} y2={145} />
+      <Arrow x1={550} y1={145} x2={588} y2={145} />
+      <Arrow x1={720} y1={145} x2={758} y2={145} />
+      <text x={440} y={250} textAnchor="middle" fontSize={14} fontWeight={600} fill="var(--accent)">
+        Around 4 hours → 5–10 minutes, TB-scale daily
+      </text>
+    </Svg>
+  )
+}
+
+function RagDiagram() {
+  return (
+    <Svg title="Enterprise RAG assistant architecture" height={360}>
+      <Group x={10} y={10} w={420} h={170} label="Ingestion" />
+      <Box x={30} y={60} w={160} h={100} title="Enterprise" lines={['documents']} />
+      <Box x={240} y={60} w={170} h={100} title="Prepare and index" lines={['For retrieval']} />
+      <Arrow x1={190} y1={110} x2={238} y2={110} />
+      <Box x={490} y={60} w={180} h={100} title="Azure AI Search" lines={['Index']} accent />
+      <Arrow x1={410} y1={110} x2={488} y2={110} />
+      <Group x={10} y={200} w={860} h={150} label="Question time" />
+      <Box x={30} y={245} w={160} h={85} title="User question" />
+      <Box x={240} y={245} w={170} h={85} title="Orchestration" lines={['Retrieve, then prompt']} />
+      <Box x={490} y={245} w={180} h={85} title="Azure OpenAI" lines={['Grounded answer']} accent />
+      <Box x={720} y={245} w={130} h={85} title="Answer" lines={['To the user']} />
+      <Arrow x1={190} y1={287} x2={238} y2={287} />
+      <Arrow x1={410} y1={270} x2={540} y2={162} />
+      <Arrow x1={410} y1={300} x2={488} y2={300} />
+      <Arrow x1={670} y1={287} x2={718} y2={287} />
+    </Svg>
+  )
+}
+
 const diagrams: Record<DiagramId, () => JSX.Element> = {
   'edge-ai': EdgeAiDiagram,
   migration: MigrationDiagram,
   platform: PlatformDiagram,
+  'data-platform': DataPlatformDiagram,
+  rag: RagDiagram,
 }
 
 export default function Diagram({ id, caption }: { id: DiagramId; caption: string }) {

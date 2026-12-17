@@ -130,6 +130,7 @@ export default function CaseStudyPage({ params }: { params: { slug: string } }) 
                 </li>
               ))}
             </ul>
+            {study.stackNote && <p className="text-sm text-[var(--text-muted)] mt-3">{study.stackNote}</p>}
           </section>
 
           {study.related && (

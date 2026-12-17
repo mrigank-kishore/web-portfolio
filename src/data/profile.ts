@@ -132,23 +132,12 @@ export const profile = {
       stack: ['Qdrant', 'TEI embeddings', 'vLLM', 'Flask', 'SQLite'],
     },
   ] as LabItem[],
+  // Upcoming or non-Medium writing. Published Medium articles come from medium-feed.json (scripts/fetch-writing.mjs).
   writing: [
     {
       title: 'Beyond one repo: AI coding for microservices',
       venue: '10-part series',
       status: 'Starting soon',
-    },
-    {
-      title: 'How AI Is Becoming the Governance Layer Inside Your CI/CD Pipeline',
-      url: 'https://medium.com/@mrigank.online/how-ai-is-becoming-the-governance-layer-inside-your-ci-cd-pipeline-ce485bb96a21',
-      venue: 'Medium',
-      status: 'Article',
-    },
-    {
-      title: 'How Internal Developer Platforms (IDPs) Are Changing Enterprise Architecture Governance',
-      url: 'https://medium.com/@mrigank.online/how-internal-developer-platforms-idps-are-changing-enterprise-architecture-governance-0a34f94ea3ea',
-      venue: 'Medium',
-      status: 'Article',
     },
   ] as WritingItem[],
   medium: 'https://medium.com/@mrigank.online',
