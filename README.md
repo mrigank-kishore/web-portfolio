@@ -62,8 +62,10 @@ The project is configured for automatic deployment using GitHub Actions.
 2. **Upload contents of `out/` folder** to GitHub Pages branch
 
 ### Live URL
-Once deployed, your portfolio will be available at:  
-`https://mrigank-kishore.github.io/web-portfolio/`
+The portfolio is served from the custom domain:  
+`https://portfolio.migbuilds.com/`
+
+The domain is defined in `public/CNAME`, which is copied into `out/` on every build. Keep that file: the deploy replaces the `gh-pages` branch, and without it each deploy would remove the custom domain. Because the site is served from the domain root, `next.config.js` has no `basePath`.
 
 ### GitHub Actions Workflow
 The `.github/workflows/deploy.yml` handles:

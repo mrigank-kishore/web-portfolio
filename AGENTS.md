@@ -59,12 +59,15 @@ If you change field names in one, update the other and update chatbot access pat
 This app is configured for GitHub Pages in `next.config.js` with:
 - `output: 'export'`
 - `trailingSlash: true`
-- `basePath: '/web-portfolio'`
 - `images.unoptimized: true`
+
+The site is served from the custom domain `portfolio.migbuilds.com` at the root path, so there is intentionally no `basePath`. Do not re-add one.
+
+The domain is set by `public/CNAME`, which the build copies into `out/`. The deploy workflow replaces the whole `gh-pages` branch, so this file must stay in `public/` or each deploy will remove the custom domain.
 
 Because of this:
 - Prefer relative asset and fetch paths when possible.
-- Be careful with absolute paths like `/file.pdf` because they may break under the GitHub Pages base path.
+- Keep asset paths working at the domain root; avoid hardcoding the old `/web-portfolio` prefix.
 - Do not introduce features that require a server, API routes, SSR-only behavior, or middleware unless the user explicitly wants to change hosting/runtime assumptions.
 
 ## Editing Guidance
@@ -72,7 +75,7 @@ Because of this:
 - Prefer updating existing sections over adding duplicate sections.
 - If content changes affect metadata, update `src/app/layout.tsx`.
 - If navigation labels or anchors change, update `src/components/Navigation.tsx` and the target section ids together.
-- If resume download behavior changes, verify the link works with the current `basePath` setup.
+- If resume download behavior changes, verify the link works when served from the domain root.
 
 ## Chatbot Notes
 The chatbot is intentionally simple and local:
