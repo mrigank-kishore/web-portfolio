@@ -92,6 +92,14 @@ export const profile = {
       skills: ['Product strategy', 'MVP delivery', 'IoT & edge', 'Pre-sales & RFPs', 'Client workshops', 'Hiring & mentoring'],
     },
     {
+      id: 'engineering',
+      title: 'Software engineering',
+      summary: 'Services, APIs and integrations, built hands-on.',
+      problems: ['Designing microservices and their APIs', 'Event-driven integration across services', 'Connecting AI agents to real systems'],
+      evidence: 'An internal microservices PaaS at Tech Mahindra; 500+ services at First Advantage; open-source agent and RAG apps on GitHub.',
+      skills: ['Microservices', 'REST APIs', 'Event-driven systems', 'Kafka', 'MCP', 'Java', 'Python', 'FastAPI', 'TypeScript', 'React'],
+    },
+    {
       id: 'platforms',
       title: 'Platforms that scale and stay governed',
       summary: 'Foundations that many teams can ship on safely.',
@@ -105,7 +113,7 @@ export const profile = {
       summary: 'Moving large estates without losing reliability, and paying less to run them.',
       problems: ['Large migrations on a deadline', 'Multi-region availability and disaster recovery', 'Cloud bills that keep growing'],
       evidence: '500+ microservices moved from on-prem and Azure to AWS within 12 months, with up to 80% cost reduction.',
-      skills: ['Microservices', 'Event-driven systems', 'Serverless', 'Multi-region active-active', 'Cloud cost', 'Java', 'TypeScript'],
+      skills: ['Cloud migration', 'Serverless', 'Multi-region active-active', 'Disaster recovery', 'Caching and CDN', 'Cloud cost'],
     },
     {
       id: 'data-ai',
@@ -113,7 +121,7 @@ export const profile = {
       summary: 'Real-time data and AI systems that work beyond the demo.',
       problems: ['Data that arrives too late to act on', 'Taking RAG and agents from prototype to production', 'AI that must run on-prem or air-gapped'],
       evidence: 'TB-scale real-time data platform for 15+ teams; enterprise RAG assistant; visual AI at the edge; an agentic SDLC platform.',
-      skills: ['RAG', 'AI agents', 'MCP', 'LangGraph', 'Azure OpenAI', 'Computer vision', 'Kafka', 'Spark', 'Redshift', 'Python'],
+      skills: ['RAG', 'AI agents', 'LangGraph', 'Azure OpenAI', 'Computer vision', 'Spark', 'Redshift', 'Data lakes'],
     },
   ] as Pillar[],
   labs: [
@@ -253,6 +261,14 @@ export const profile = {
       problem: 'The business wanted to know whether GenAI could answer questions over its own knowledge before committing a production team.',
       solution: 'Built a knowledge assistant on Azure OpenAI and AI Search, covering ingestion, indexing, retrieval and LLM orchestration.',
       impact: 'A working prototype handed over to production teams.',
+    },
+    {
+      slug: 'internal-paas',
+      pillar: 'engineering',
+      name: 'Internal PaaS for microservices',
+      problem: 'Building and deploying microservices on AWS needed one common, automated path that many teams could share.',
+      solution: 'Led an internal platform product end to end, from ideation and design to coding and adoption, with multi-tenant CI/CD automation, containers, and blue-green and canary releases.',
+      impact: 'A multi-tenant platform for building and deploying microservices on AWS.',
     },
   ] as ProjectItem[],
   certifications: [

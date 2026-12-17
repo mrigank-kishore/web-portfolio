@@ -22,6 +22,10 @@ This repository contains a statically exported Next.js 14 portfolio site for Mri
   - Section components for the one-page portfolio.
 - `src/data/profile.ts`
   - Main in-app profile content source used by the UI.
+- `REQUIREMENTS.md`
+  - Site requirements and public background on the owner, with sources. Public repo: never add private career details.
+- `TODO.md`
+  - The backlog. Tick items off here when they ship.
 - `docs/portfolio-plan.md`
   - The agreed v2 plan: positioning, structure, content inventory and phases.
 - `.github/workflows/deploy.yml`
@@ -35,6 +39,12 @@ This repository contains a statically exported Next.js 14 portfolio site for Mri
 - Analytics is GoatCounter (cookie-less), switched off until `site.analytics.goatcounterCode` in `src/data/site.ts` is set.
 - Published Medium articles come from `src/data/medium-feed.json`, refreshed by `scripts/fetch-writing.mjs` before every build and by the weekly scheduled CI run. The script keeps older articles and leaves the file alone if Medium can't be reached. Only upcoming or non-Medium writing goes in `profile.writing`.
 - Don't write "what I'd do differently" sections for the owner: that has to be in their own words.
+
+## Hero, Personality and Build Data
+- The hero is a metro map (`src/components/MetroMap.tsx`) drawn from `src/data/metro.ts`: lines are areas of work, stations are real work and link to evidence, and every line ends at "In production". Current work is a station marked `now`, never the terminus. Phones get the list version.
+- `CommandPalette.tsx` (Ctrl/⌘ + K) and `BlueprintMode.tsx` (Konami code) are the only other client components. Blueprint mode labels anything with a `data-bp` attribute; add one to new sections.
+- `src/data/activity.json` ("Last shipped" and build date) and `src/data/medium-feed.json` are refreshed by scripts before every build. `public/favicon.ico` and `public/og/` are generated, not committed.
+- `/resume/` is generated from the same data; keep it free of titles, years and the phone number.
 
 ## Source Of Truth
 All site content lives in `src/data/profile.ts`. There is no second copy to keep in sync.

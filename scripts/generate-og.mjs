@@ -48,7 +48,27 @@ async function render(name, content) {
   console.log(`og: public/og/${name}.png`)
 }
 
+// favicon.ico for browsers and crawlers that ask for /favicon.ico directly.
+// An .ico file can wrap a PNG: a 6-byte header, one 16-byte directory entry, then the PNG bytes.
+async function favicon() {
+  const svg = await readFile(new URL('../src/app/icon.svg', import.meta.url), 'utf8')
+  const png = new Resvg(svg, { fitTo: { mode: 'width', value: 48 } }).render().asPng()
+  const header = Buffer.alloc(22)
+  header.writeUInt16LE(0, 0) // reserved
+  header.writeUInt16LE(1, 2) // type: icon
+  header.writeUInt16LE(1, 4) // one image
+  header.writeUInt8(48, 6) // width
+  header.writeUInt8(48, 7) // height
+  header.writeUInt16LE(1, 10) // colour planes
+  header.writeUInt16LE(32, 12) // bits per pixel
+  header.writeUInt32LE(png.length, 14) // image size
+  header.writeUInt32LE(22, 18) // image offset
+  await writeFile(new URL('../public/favicon.ico', import.meta.url), Buffer.concat([header, png]))
+  console.log('og: public/favicon.ico')
+}
+
 await mkdir(new URL('../public/og/', import.meta.url), { recursive: true })
+await favicon()
 await render('home', { eyebrow: profile.role, title: profile.name, subtitle: profile.tagline })
 for (const study of caseStudies) {
   await render(study.slug, {

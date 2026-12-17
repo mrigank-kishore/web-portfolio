@@ -19,7 +19,7 @@ const entries: Entry[] = [
 
 export default function Writing() {
   return (
-    <section id="writing" className="section">
+    <section id="writing" data-bp="<Writing /> · server component" className="section">
       <p className="eyebrow">Writing</p>
       <h2 className="section-title">Ideas, written down</h2>
       <p className="section-intro">

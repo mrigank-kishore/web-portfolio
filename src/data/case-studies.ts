@@ -4,7 +4,7 @@
 // The plan's "what I'd do differently" section is left out until the owner writes it:
 // it has to be in their own words.
 
-export type DiagramId = 'edge-ai' | 'migration' | 'platform' | 'data-platform' | 'rag'
+export type DiagramId = 'edge-ai' | 'migration' | 'platform' | 'data-platform' | 'rag' | 'paas'
 
 export interface CaseStudy {
   slug: string
@@ -279,6 +279,52 @@ export const caseStudies: CaseStudy[] = [
     related: [
       { label: 'airgap-rag-copilot on GitHub (the same pattern, fully offline)', url: 'https://github.com/mrigank-kishore/airgap-rag-copilot' },
     ],
+  },
+  {
+    slug: 'internal-paas',
+    title: 'Internal PaaS for microservices',
+    summary:
+      'Leading an internal platform product for building and deploying microservices on AWS, from ideation to adoption, at Tech Mahindra.',
+    period: 'Tech Mahindra, 2017 – 2019',
+    setting: 'IT services and consulting',
+    outcomes: [
+      { value: 'Multi-tenant', label: 'CI/CD automation' },
+      { value: 'End to end', label: 'ideation to adoption' },
+      { value: 'Blue-green', label: 'and canary releases' },
+    ],
+    context:
+      'Building and deploying microservices on AWS needed one common, automated path that many teams could share, instead of each team assembling its own.',
+    problem: [
+      'Give many teams one way to build and deploy microservices on AWS.',
+      'Automate CI/CD for several tenants on shared infrastructure.',
+      'Make releases safer as services multiply.',
+    ],
+    myPart: [
+      'Product leader for the platform: ideation, design, coding, deployment, team mentoring, presentations and adoption.',
+      'Defined the roadmap and the framework it was built on.',
+    ],
+    approach: [
+      {
+        heading: 'A product, not a project',
+        body: 'The platform was run as an internal product, with a roadmap, demos and adoption work, rather than a one-off delivery.',
+      },
+      {
+        heading: 'Multi-tenant CI/CD',
+        body: 'Automated pipelines served several tenants on shared infrastructure, so teams got a working path to production without building their own.',
+      },
+      {
+        heading: 'Containers and safer releases',
+        body: 'Containerised services, DevOps practices, and blue-green and canary deployments, along with performance optimisation.',
+      },
+    ],
+    diagram: 'paas',
+    diagramCaption:
+      'Generic view: product teams push code to the platform, whose multi-tenant pipelines build containers and release them to AWS with blue-green or canary deployments.',
+    results: [
+      'A multi-tenant platform for building and deploying microservices on AWS.',
+      'Containerisation and DevOps practices established, with blue-green and canary releases.',
+    ],
+    stack: ['AWS', 'Microservices', 'Containers', 'CI/CD', 'Blue-green deployment', 'Canary releases', 'DevOps'],
   },
 ]
 

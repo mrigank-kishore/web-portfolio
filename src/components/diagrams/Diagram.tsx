@@ -198,12 +198,30 @@ function RagDiagram() {
   )
 }
 
+function PaasDiagram() {
+  return (
+    <Svg title="Internal PaaS for microservices" height={320}>
+      <Box x={10} y={110} w={150} h={100} title="Product teams" lines={['Many tenants']} />
+      <Group x={200} y={20} w={420} h={280} label="Internal PaaS" />
+      <Box x={225} y={70} w={170} h={90} title="Multi-tenant CI/CD" lines={['Build, test, package']} accent />
+      <Box x={425} y={70} w={170} h={90} title="Containers" lines={['Containerised services']} />
+      <Box x={225} y={190} w={370} h={80} title="Release strategies" lines={['Blue-green · canary']} accent />
+      <Box x={680} y={110} w={190} h={100} title="AWS" lines={['Microservices running']} />
+      <Arrow x1={160} y1={160} x2={223} y2={115} />
+      <Arrow x1={395} y1={115} x2={423} y2={115} />
+      <Arrow x1={510} y1={160} x2={510} y2={188} />
+      <Arrow x1={595} y1={230} x2={678} y2={175} />
+    </Svg>
+  )
+}
+
 const diagrams: Record<DiagramId, () => JSX.Element> = {
   'edge-ai': EdgeAiDiagram,
   migration: MigrationDiagram,
   platform: PlatformDiagram,
   'data-platform': DataPlatformDiagram,
   rag: RagDiagram,
+  paas: PaasDiagram,
 }
 
 export default function Diagram({ id, caption }: { id: DiagramId; caption: string }) {

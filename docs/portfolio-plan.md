@@ -1,6 +1,6 @@
 # Portfolio plan: portfolio.migbuilds.com v2
 
-Draft for review, revised 17 Dec 2026. Status: Phases 0–2 live; Phase 3 in progress (five case studies and the Medium writing feed built). Waiting on you: a GoatCounter code to switch on analytics, "what I'd do differently" notes in your own words, approval before quoting recommendations or featuring Comviva work, and the open-source project once it's public.
+Draft for review, revised 17 Dec 2026. Status: Phases 0–2 live; Phase 3 built (metro-map hero, five areas, six case studies, writing feed, command palette, blueprint mode, resume page). Open items needing the owner are in `TODO.md`.
 
 Sources: LinkedIn profile (read 17 Dec 2026), resume PDF in `public/`, public GitHub repos, published Medium articles and LinkedIn posts. Anything not in those sources is marked *confirm*.
 

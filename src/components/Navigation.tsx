@@ -2,8 +2,11 @@
 
 import { useTheme } from 'next-themes'
 import { useEffect, useState } from 'react'
-import { Sun, Moon, Menu, X } from 'lucide-react'
+import { Sun, Moon, Menu, X, Search } from 'lucide-react'
 import { profile } from '@/data/profile'
+import Monogram from '@/components/Monogram'
+import CommandPalette, { openPalette } from '@/components/CommandPalette'
+import BlueprintMode from '@/components/BlueprintMode'
 
 const navItems = [
   { name: 'Work', href: '/#work' },
@@ -25,14 +28,21 @@ export default function Navigation() {
   const nextLabel = isDark ? 'Light' : 'Dark'
 
   return (
+    <>
     <nav
       aria-label="Main"
       className="fixed top-0 left-0 right-0 z-50 bg-[var(--bg-primary)] border-b border-[var(--border)]"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center h-16 gap-4">
-          <a href="/" className="font-display text-lg font-semibold text-[var(--text-primary)] whitespace-nowrap">
-            {profile.name}
+          <a
+            href="/"
+            aria-label={profile.name}
+            className="flex items-center gap-2 font-display text-lg font-semibold text-[var(--text-primary)] whitespace-nowrap"
+          >
+            <Monogram />
+            {/* Phones show only the monogram, so the search, theme and menu buttons fit. */}
+            <span className="hidden sm:inline">{profile.name}</span>
           </a>
           <div className="hidden md:flex space-x-6">
             {navItems.map((item) => (
@@ -46,6 +56,15 @@ export default function Navigation() {
             ))}
           </div>
           <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={openPalette}
+              aria-label="Open command palette"
+              className="flex items-center gap-2 rounded-lg border border-[var(--border)] px-3 py-2 text-sm text-[var(--text-muted)] hover:border-[var(--accent)] hover:text-[var(--accent)]"
+            >
+              <Search size={16} aria-hidden="true" />
+              <kbd className="hidden lg:inline font-mono text-xs">Ctrl K</kbd>
+            </button>
             <button
               type="button"
               onClick={() => setTheme(isDark ? 'light' : 'dark')}
@@ -91,5 +110,8 @@ export default function Navigation() {
         </div>
       )}
     </nav>
+    <CommandPalette />
+    <BlueprintMode />
+    </>
   )
 }

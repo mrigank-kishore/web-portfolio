@@ -3,7 +3,7 @@ import { profile } from '@/data/profile'
 
 export default function About() {
   return (
-    <section id="about" className="section">
+    <section id="about" data-bp="<About /> · server component" className="section">
       <p className="eyebrow">About</p>
       <h2 className="section-title">How I got here</h2>
       <div className="grid gap-12 lg:grid-cols-3">

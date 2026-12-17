@@ -1,5 +1,6 @@
 import { Github, Linkedin, Mail, MapPin } from 'lucide-react'
 import { profile } from '@/data/profile'
+import Footer from '@/components/Footer'
 
 export default function Contact() {
   const links = [
@@ -10,7 +11,7 @@ export default function Contact() {
 
   return (
     <>
-      <section id="contact" className="section">
+      <section id="contact" data-bp="<Contact /> · server component" className="section">
         <div className="card md:p-12">
           <p className="eyebrow">Contact</p>
           <h2 className="section-title">Get in touch</h2>
@@ -44,9 +45,7 @@ export default function Contact() {
           </ul>
         </div>
       </section>
-      <footer className="px-4 sm:px-6 py-10 max-w-6xl mx-auto border-t border-[var(--border)] text-sm text-[var(--text-muted)]">
-        © {new Date().getFullYear()} {profile.name}
-      </footer>
+      <Footer />
     </>
   )
 }
