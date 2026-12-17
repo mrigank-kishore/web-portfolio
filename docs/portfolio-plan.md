@@ -1,6 +1,6 @@
 # Portfolio plan: portfolio.migbuilds.com v2
 
-Draft for review, revised 17 Dec 2026. Replaces `specs.md` (the original v1 brief) once agreed.
+Draft for review, revised 17 Dec 2026. Status: Phase 0 live; Phase 1 built. Replaces `specs.md` (the original v1 brief) once agreed.
 
 Sources: LinkedIn profile (read 17 Dec 2026), resume PDF in `public/`, public GitHub repos, published Medium articles and LinkedIn posts. Anything not in those sources is marked *confirm*.
 

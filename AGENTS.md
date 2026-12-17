@@ -12,7 +12,6 @@ This repository contains a statically exported Next.js 14 portfolio site for Mri
 - React 18
 - TypeScript
 - Tailwind CSS
-- Framer Motion
 - `next-themes`
 - GitHub Pages deployment via static export
 
@@ -48,7 +47,9 @@ Content comes from the LinkedIn profile, `docs/portfolio-plan.md` and dates the 
 ## UI Rules
 - Maintain responsiveness for mobile and desktop.
 - Preserve dark/light theme support.
-- Keep animations subtle and purposeful.
+- No hide-until-scroll animations: all content must be visible in the static HTML. Keep motion to small hover and transition effects, and respect reduced-motion settings.
+- Sections are server components; only `Navigation.tsx` is a client component. Prefer native HTML (such as `<details>`) over client state.
+- Use the CSS variables and component classes in `src/app/globals.css` (`.card`, `.tag`, `.btn-primary`, `.section-title`) rather than one-off colours.
 - Reuse existing visual patterns before introducing new ones.
 - Avoid generic filler content and placeholder percentages unless they are meaningful.
 

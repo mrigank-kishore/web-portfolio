@@ -1,59 +1,71 @@
-'use client'
-
-import { motion } from 'framer-motion'
+import { ChevronDown } from 'lucide-react'
 import { profile } from '@/data/profile'
 
 export default function About() {
   return (
-    <section id="about" className="py-20 px-4 max-w-4xl mx-auto">
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.8 }}
-        viewport={{ once: true }}
-        className="text-center"
-      >
-        <h2 className="text-4xl font-bold mb-8">About</h2>
-        <p className="text-lg text-gray-600 dark:text-gray-300 leading-relaxed mb-8">
-          {profile.summary}
-        </p>
-        <div className="glass rounded-2xl p-8 text-left">
-          <h3 className="text-xl font-semibold mb-4">What stands out</h3>
-          <ul className="space-y-3 text-gray-600 dark:text-gray-300">
-            {profile.highlights.map((highlight) => (
-              <li key={highlight} className="flex gap-3">
-                <span className="mt-1 h-2 w-2 rounded-full bg-[var(--accent)] shrink-0" />
-                <span>{highlight}</span>
+    <section id="about" className="section">
+      <p className="eyebrow">About</p>
+      <h2 className="section-title">How I got here</h2>
+      <div className="grid gap-12 lg:grid-cols-3">
+        <div className="lg:col-span-1 space-y-6">
+          <p className="text-lg text-[var(--text-secondary)] leading-relaxed">{profile.summary}</p>
+          <ul className="space-y-3 text-[var(--text-secondary)]">
+            {profile.strengths.map((strength) => (
+              <li key={strength} className="flex gap-2">
+                <span aria-hidden="true" className="text-[var(--accent)]">→</span>
+                {strength}
               </li>
             ))}
           </ul>
-          <div className="mt-8 grid gap-4 md:grid-cols-2">
-            <div>
-              <h3 className="text-xl font-semibold mb-3">Certifications</h3>
-              <ul className="space-y-2 text-gray-600 dark:text-gray-300">
-                {profile.certifications.map((certification) => (
-                  <li key={certification.name}>
-                    {certification.name}
-                    <span className="block text-sm opacity-75">
-                      {certification.issuer} · {certification.dates}
-                    </span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-            <div>
-              <h3 className="text-xl font-semibold mb-3">How I work</h3>
-              <ul className="space-y-2 text-gray-600 dark:text-gray-300">
-                {profile.strengths.map((strength) => (
-                  <li key={strength}>{strength}</li>
-                ))}
-              </ul>
-              <h3 className="text-xl font-semibold mt-6 mb-3">Education</h3>
-              <p className="text-gray-600 dark:text-gray-300">{profile.education}</p>
-            </div>
-          </div>
         </div>
-      </motion.div>
+
+        <ol className="lg:col-span-2 relative border-l border-[var(--border)] ml-2 space-y-8">
+          {profile.timeline.map((item) => (
+            <li key={item.organisation} className="pl-6 relative">
+              <span
+                aria-hidden="true"
+                className="absolute -left-[5px] top-2 h-2.5 w-2.5 rounded-full bg-[var(--accent)]"
+              />
+              <p className="text-sm text-[var(--text-muted)]">{item.period}</p>
+              <h3 className="text-lg font-semibold mb-1">{item.organisation}</h3>
+              <p className="text-[var(--text-secondary)]">{item.summary}</p>
+              {item.achievements.length > 0 && (
+                <details className="group mt-2">
+                  <summary className="inline-flex cursor-pointer list-none items-center gap-1 text-sm font-medium text-[var(--accent)] [&::-webkit-details-marker]:hidden">
+                    What I did
+                    <ChevronDown size={16} aria-hidden="true" className="transition-transform group-open:rotate-180" />
+                  </summary>
+                  <ul className="mt-3 list-disc pl-5 space-y-2 text-[var(--text-secondary)]">
+                    {item.achievements.map((achievement) => (
+                      <li key={achievement}>{achievement}</li>
+                    ))}
+                  </ul>
+                </details>
+              )}
+            </li>
+          ))}
+        </ol>
+      </div>
+
+      <div className="grid gap-6 md:grid-cols-2 mt-16">
+        <div className="card">
+          <h3 className="text-lg font-semibold mb-4">Certifications</h3>
+          <ul className="space-y-3">
+            {profile.certifications.map((certification) => (
+              <li key={certification.name}>
+                <span className="block text-[var(--text-primary)]">{certification.name}</span>
+                <span className="block text-sm text-[var(--text-muted)]">
+                  {certification.issuer} · {certification.dates}
+                </span>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div className="card">
+          <h3 className="text-lg font-semibold mb-4">Education</h3>
+          <p className="text-[var(--text-secondary)]">{profile.education}</p>
+        </div>
+      </div>
     </section>
   )
 }

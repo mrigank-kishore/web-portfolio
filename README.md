@@ -1,6 +1,6 @@
 # Mrigank Kishore Varma - Portfolio
 
-A modern, professional portfolio website for a Principal Cloud Architect built with Next.js, Tailwind CSS, and Framer Motion.
+Portfolio site for Mrigank Kishore Varma, built with Next.js and Tailwind CSS and exported as a static site.
 
 ## Features
 
@@ -13,7 +13,6 @@ A modern, professional portfolio website for a Principal Cloud Architect built w
 
 - **Frontend**: Next.js 14 (App Router)
 - **Styling**: Tailwind CSS
-- **Animations**: Framer Motion
 - **Icons**: Lucide React
 - **Theme**: next-themes
 - **Deployment**: GitHub Pages (static export)
@@ -81,15 +80,17 @@ src/
 │   ├── page.tsx
 │   └── globals.css
 ├── components/
+│   ├── Navigation.tsx
 │   ├── Hero.tsx
+│   ├── Work.tsx
+│   ├── WhatIDo.tsx
+│   ├── Labs.tsx
+│   ├── Writing.tsx
 │   ├── About.tsx
-│   ├── Experience.tsx
-│   ├── Skills.tsx
-│   ├── Achievements.tsx
-│   ├── Projects.tsx
 │   ├── Contact.tsx
 │   └── theme-provider.tsx
-└── lib/
+├── data/
+│   └── profile.ts
 public/
 └── ...
 ```

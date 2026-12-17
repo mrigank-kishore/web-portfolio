@@ -10,21 +10,42 @@ export interface TimelineItem {
   achievements: string[]
 }
 
-export interface AchievementItem {
-  title: string
-  description: string
-}
-
 export interface ProjectItem {
+  slug: string
+  pillar: string
   name: string
   problem: string
   solution: string
   impact: string
 }
 
-export interface SkillGroup {
-  category: string
+export interface ProofItem {
+  value: string
+  label: string
+}
+
+export interface Pillar {
+  id: string
+  title: string
+  summary: string
+  problems: string[]
+  evidence: string
   skills: string[]
+}
+
+export interface LabItem {
+  name: string
+  url: string
+  description: string
+  shows: string
+  stack: string[]
+}
+
+export interface WritingItem {
+  title: string
+  url?: string
+  venue: string
+  status: string
 }
 
 export interface Certification {
@@ -48,40 +69,89 @@ export const profile = {
   github: 'https://github.com/mrigank-kishore',
   summary:
     'I work across the whole path from idea to production: shaping a product, designing the architecture, building the first version myself, and scaling it into a platform that many teams can use. My work spans zero-to-one products, cloud platforms and governance, large migrations and cost reduction, real-time data, and AI systems from RAG to agents.',
-  highlights: [
-    'Took an AI traffic-surveillance concept from product vision to 4 working MVPs in 3 months at an early-stage startup.',
-    'Moved 500+ microservices from on-prem and Azure to AWS within 12 months, cutting cloud cost by up to 80%.',
-    'Built the multi-cloud platform, landing zones and internal developer platform that 40+ engineering teams ship on.',
-    'Built a real-time data platform processing TB-scale data daily, bringing latency down to 5–10 minutes for 15+ teams.',
-  ],
   strengths: [
     'Hands-on from architecture to code: I build the first version myself when there isn’t one yet.',
     'Cost-aware design: re-architecting workloads rather than only resizing them.',
     'Pre-sales, client workshops and technical writing alongside delivery.',
     'Recruiting and mentoring engineers, from campus hires to senior teams.',
   ],
-  skills: [
+  proof: [
+    { value: '500+', label: 'microservices moved to AWS' },
+    { value: 'Up to 80%', label: 'cloud cost cut' },
+    { value: '40+', label: 'teams on one platform' },
+    { value: 'Minutes', label: 'not hours, for TB-scale data' },
+    { value: '4 MVPs', label: 'built in 3 months' },
+  ] as ProofItem[],
+  pillars: [
     {
-      category: 'Product & delivery',
-      skills: ['Product strategy', 'Build vs buy', 'MVP delivery', 'Roadmaps', 'Pre-sales & RFPs', 'Client workshops', 'Hiring & mentoring'],
+      id: 'products',
+      title: 'Products from zero to one',
+      summary: 'Shaping a product and building the first version that works.',
+      problems: ['Turning a concept into a working MVP', 'Build-vs-buy and roadmap decisions', 'Hiring and directing the first engineers'],
+      evidence: '4 working AI MVPs in 3 months at an early-stage startup; product lead for an internal PaaS at Tech Mahindra.',
+      skills: ['Product strategy', 'MVP delivery', 'IoT & edge', 'Pre-sales & RFPs', 'Client workshops', 'Hiring & mentoring'],
     },
     {
-      category: 'Cloud & platforms',
-      skills: ['AWS', 'Azure', 'Kubernetes', 'AKS', 'Amazon ECS', 'AWS Lambda', 'Landing zones', 'Hub-and-spoke networking', 'Internal developer platforms', 'Multi-region active-active'],
+      id: 'platforms',
+      title: 'Platforms that scale and stay governed',
+      summary: 'Foundations that many teams can ship on safely.',
+      problems: ['Landing zones and secure networking', 'Internal developer platforms and golden paths', 'Governance without review-board bottlenecks'],
+      evidence: 'Multi-cloud platform, landing zones and an IDP used by 40+ engineering teams.',
+      skills: ['AWS', 'Azure', 'Kubernetes', 'Landing zones', 'Hub-and-spoke networking', 'IDPs', 'AWS CDK', 'Bicep', 'GitHub Actions'],
     },
     {
-      category: 'Architecture',
-      skills: ['Microservices', 'Event-driven systems', 'Serverless', 'Distributed systems', 'IoT & edge', 'Air-gapped deployments'],
+      id: 'modernisation',
+      title: 'Modernisation and cost',
+      summary: 'Moving large estates without losing reliability, and paying less to run them.',
+      problems: ['Large migrations on a deadline', 'Multi-region availability and disaster recovery', 'Cloud bills that keep growing'],
+      evidence: '500+ microservices moved from on-prem and Azure to AWS within 12 months, with up to 80% cost reduction.',
+      skills: ['Microservices', 'Event-driven systems', 'Serverless', 'Multi-region active-active', 'Cloud cost', 'Java', 'TypeScript'],
     },
     {
-      category: 'Data & AI',
-      skills: ['RAG', 'AI agents', 'MCP', 'LangGraph', 'Azure OpenAI', 'Azure AI Search', 'Computer vision', 'AWS Glue', 'Apache Spark', 'Kafka', 'Kinesis', 'Redshift', 'SageMaker'],
+      id: 'data-ai',
+      title: 'Data and AI in production',
+      summary: 'Real-time data and AI systems that work beyond the demo.',
+      problems: ['Data that arrives too late to act on', 'Taking RAG and agents from prototype to production', 'AI that must run on-prem or air-gapped'],
+      evidence: 'TB-scale real-time data platform for 15+ teams; enterprise RAG assistant; visual AI at the edge; an agentic SDLC platform.',
+      skills: ['RAG', 'AI agents', 'MCP', 'LangGraph', 'Azure OpenAI', 'Computer vision', 'Kafka', 'Spark', 'Redshift', 'Python'],
+    },
+  ] as Pillar[],
+  labs: [
+    {
+      name: 'AIAgentOrchestrationPlatform',
+      url: 'https://github.com/mrigank-kishore/AIAgentOrchestrationPlatform',
+      description: 'A visual builder for multi-agent workflows. Workflows drawn in the browser are saved as JSON and run as LangGraph graphs.',
+      shows: 'Agent orchestration, tracing and model choice, end to end.',
+      stack: ['LangGraph', 'React Flow', 'FastAPI', 'Langfuse', 'Ollama', 'Telegram'],
     },
     {
-      category: 'DevOps, security & code',
-      skills: ['GitHub Actions', 'Jenkins', 'AWS CDK', 'Bicep', 'CloudFormation', 'IAM', 'Cloud Custodian', 'Java', 'Python', 'TypeScript'],
+      name: 'airgap-rag-copilot',
+      url: 'https://github.com/mrigank-kishore/airgap-rag-copilot',
+      description: 'A self-hosted RAG system for private documents in offline or air-gapped environments, with no cloud API calls or per-token costs.',
+      shows: 'Retrieval design and local model serving for regulated environments.',
+      stack: ['Qdrant', 'TEI embeddings', 'vLLM', 'Flask', 'SQLite'],
     },
-  ] as SkillGroup[],
+  ] as LabItem[],
+  writing: [
+    {
+      title: 'Beyond one repo: AI coding for microservices',
+      venue: '10-part series',
+      status: 'Starting soon',
+    },
+    {
+      title: 'How AI Is Becoming the Governance Layer Inside Your CI/CD Pipeline',
+      url: 'https://medium.com/@mrigank.online/how-ai-is-becoming-the-governance-layer-inside-your-ci-cd-pipeline-ce485bb96a21',
+      venue: 'Medium',
+      status: 'Article',
+    },
+    {
+      title: 'How Internal Developer Platforms (IDPs) Are Changing Enterprise Architecture Governance',
+      url: 'https://medium.com/@mrigank.online/how-internal-developer-platforms-idps-are-changing-enterprise-architecture-governance-0a34f94ea3ea',
+      venue: 'Medium',
+      status: 'Article',
+    },
+  ] as WritingItem[],
+  medium: 'https://medium.com/@mrigank.online',
   timeline: [
     {
       organisation: 'Comviva',
@@ -154,50 +224,42 @@ export const profile = {
       ],
     },
   ] as TimelineItem[],
-  achievements: [
-    {
-      title: '500+ microservices moved',
-      description: 'On-prem and Azure to AWS within 12 months, with cloud cost cut by up to 80%.',
-    },
-    {
-      title: '40+ teams on one platform',
-      description: 'Landing zones, governance and an internal developer platform that teams ship on.',
-    },
-    {
-      title: 'Hours to minutes',
-      description: 'A real-time data platform processing TB-scale data daily, at 5–10 minutes latency for 15+ teams.',
-    },
-    {
-      title: '0→1 in 3 months',
-      description: 'From product vision to 4 working AI MVPs at an early-stage startup.',
-    },
-  ] as AchievementItem[],
   projects: [
     {
+      slug: 'edge-ai-traffic-platform',
+      pillar: 'products',
       name: 'Edge-AI traffic platform, built from zero',
       problem: 'An early-stage startup needed to turn an AI traffic-surveillance concept into working products, including for sites that can’t rely on the internet.',
       solution: 'Set the product strategy and build-vs-buy decisions, designed an air-gapped edge-to-cloud platform, and built the MVPs hands-on: number-plate recognition, visual AI incident detection, a video platform and WhatsApp video Q&A.',
       impact: 'Four working, demonstrated MVPs in 3 months, and the first engineers recruited.',
     },
     {
+      slug: 'cloud-migration-cost',
+      pillar: 'modernisation',
       name: 'Cloud migration and cost reduction',
       problem: 'Workloads spread across on-prem and Azure were costly and hard to scale.',
       solution: 'Led the migration of 500+ microservices to AWS and re-architected workloads for cost, security and multi-region availability.',
       impact: 'Done within 12 months, with up to 80% cost reduction.',
     },
     {
+      slug: 'platform-for-40-teams',
+      pillar: 'platforms',
       name: 'One platform for 40+ teams',
       problem: 'Engineering teams needed a secure, consistent place to build and run products.',
       solution: 'Built multi-cloud landing zones with hub-and-spoke networking and central controls, plus an internal developer platform with self-service infrastructure and CI/CD templates.',
       impact: '40+ engineering teams deploy on a governed platform.',
     },
     {
+      slug: 'real-time-data-platform',
+      pillar: 'data-ai',
       name: 'Real-time data platform',
       problem: 'Business-critical data took around 4 hours to reach analytics.',
       solution: 'Built a real-time data platform processing TB-scale data daily, with Redshift ingestion.',
       impact: 'Latency down to 5–10 minutes for 15+ teams.',
     },
     {
+      slug: 'enterprise-rag-assistant',
+      pillar: 'data-ai',
       name: 'Enterprise RAG assistant',
       problem: 'The business wanted to know whether GenAI could answer questions over its own knowledge before committing a production team.',
       solution: 'Built a knowledge assistant on Azure OpenAI and AI Search, covering ingestion, indexing, retrieval and LLM orchestration.',

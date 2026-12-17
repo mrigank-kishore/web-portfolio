@@ -1,76 +1,47 @@
-'use client'
-
-import { motion } from 'framer-motion'
-import { ChevronDown, Linkedin, Mail } from 'lucide-react'
+import { ArrowRight, Github, Linkedin } from 'lucide-react'
 import { profile } from '@/data/profile'
 
 export default function Hero() {
   return (
-    <section id="home" className="min-h-screen flex items-center justify-center relative overflow-hidden pt-16">
-      <div className="absolute inset-0" style={{ background: 'var(--bg-gradient)' }} />
-      <div className="relative z-10 text-center px-4 max-w-4xl mx-auto">
-        <motion.h1
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8 }}
-          className="text-5xl md:text-7xl font-bold mb-4 bg-clip-text text-transparent"
-          style={{ backgroundImage: 'var(--text-gradient)' }}
-        >
-          {profile.name}
-        </motion.h1>
-        <motion.p
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.2 }}
-          className="text-xl md:text-2xl text-[var(--text-secondary)] mb-2"
-        >
-          {profile.role}
-        </motion.p>
-        <motion.p
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.4 }}
-          className="text-lg text-[var(--text-secondary)] mb-4"
-        >
-          {profile.tagline}
-        </motion.p>
-        <motion.p
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.5 }}
-          className="text-base text-[var(--text-secondary)] mb-8 max-w-3xl mx-auto"
-        >
-          {profile.status}
-        </motion.p>
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.6 }}
-          className="flex flex-col sm:flex-row gap-4 justify-center mb-12"
-        >
-          <a href="#projects" className="px-8 py-3 rounded-lg font-semibold transition-colors" style={{ backgroundColor: 'var(--accent)', color: 'white' }} onMouseEnter={(e) => e.currentTarget.style.backgroundColor = 'var(--accent-hover)'} onMouseLeave={(e) => e.currentTarget.style.backgroundColor = 'var(--accent)'}>
-            View Case Studies
-          </a>
-          <a href={profile.linkedin} target="_blank" rel="noopener noreferrer" className="px-8 py-3 border rounded-lg font-semibold transition-colors flex items-center gap-2" style={{ borderColor: 'var(--accent)', color: 'var(--accent)' }} onMouseEnter={(e) => { e.currentTarget.style.backgroundColor = 'var(--accent)'; e.currentTarget.style.color = 'white'; }} onMouseLeave={(e) => { e.currentTarget.style.backgroundColor = 'transparent'; e.currentTarget.style.color = 'var(--accent)'; }}>
-            <Linkedin size={20} />
-            LinkedIn
-          </a>
-          <a href="#contact" className="px-8 py-3 border rounded-lg font-semibold transition-colors flex items-center gap-2" style={{ borderColor: 'var(--border)', color: 'var(--text-secondary)' }} onMouseEnter={(e) => e.currentTarget.style.backgroundColor = 'var(--border)'} onMouseLeave={(e) => e.currentTarget.style.backgroundColor = 'transparent'}>
-            <Mail size={20} />
-            Contact
-          </a>
-        </motion.div>
-      </div>
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ duration: 1, delay: 1.2 }}
-        className="absolute bottom-8 left-1/2 transform -translate-x-1/2"
-      >
-        <a href="#about" aria-label="Scroll to about section">
-          <ChevronDown size={32} className="animate-bounce text-gray-400" />
+    <section id="home" className="px-4 sm:px-6 pt-32 pb-16 md:pt-40 md:pb-24 max-w-6xl mx-auto">
+      <p className="eyebrow">{profile.role}</p>
+      <h1 className="font-display text-5xl md:text-7xl font-semibold tracking-tight text-[var(--text-primary)] mb-6">
+        {profile.name}
+      </h1>
+      <p className="text-xl md:text-2xl text-[var(--text-secondary)] max-w-3xl leading-relaxed mb-6">
+        {profile.tagline}
+      </p>
+      <p className="inline-flex items-start gap-2 text-[var(--text-secondary)] mb-10">
+        <span className="mt-2 h-2 w-2 rounded-full bg-[var(--accent)] shrink-0" aria-hidden="true" />
+        <span>{profile.status}</span>
+      </p>
+      <div className="flex flex-col sm:flex-row gap-3 mb-16">
+        <a href="#work" className="btn-primary">
+          See the work
+          <ArrowRight size={18} aria-hidden="true" />
         </a>
-      </motion.div>
+        <a href={profile.linkedin} target="_blank" rel="noopener noreferrer" className="btn-secondary">
+          <Linkedin size={18} aria-hidden="true" />
+          LinkedIn
+        </a>
+        <a href={profile.github} target="_blank" rel="noopener noreferrer" className="btn-secondary">
+          <Github size={18} aria-hidden="true" />
+          GitHub
+        </a>
+      </div>
+      <dl className="grid grid-cols-2 md:grid-cols-5 gap-px overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--border)]">
+        {profile.proof.map((item) => (
+          <div key={item.label} className="bg-[var(--surface)] p-5 last:col-span-2 md:last:col-span-1">
+            <dt className="sr-only">{item.label}</dt>
+            <dd>
+              <span className="block font-display text-2xl md:text-3xl font-semibold text-[var(--text-primary)]">
+                {item.value}
+              </span>
+              <span className="block text-sm text-[var(--text-muted)] mt-1">{item.label}</span>
+            </dd>
+          </div>
+        ))}
+      </dl>
     </section>
   )
 }

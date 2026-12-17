@@ -1,53 +1,51 @@
-'use client'
-
-import { motion } from 'framer-motion'
-import { Mail, MapPin, Linkedin } from 'lucide-react'
+import { Github, Linkedin, Mail, MapPin } from 'lucide-react'
 import { profile } from '@/data/profile'
 
 export default function Contact() {
+  const links = [
+    { icon: Mail, label: 'Email', value: profile.email, href: `mailto:${profile.email}` },
+    { icon: Linkedin, label: 'LinkedIn', value: profile.linkedinLabel, href: profile.linkedin },
+    { icon: Github, label: 'GitHub', value: 'github.com/mrigank-kishore', href: profile.github },
+  ]
+
   return (
-    <section id="contact" className="py-20 px-4 max-w-4xl mx-auto">
-      <motion.h2
-        initial={{ opacity: 0, y: 20 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.8 }}
-        viewport={{ once: true }}
-        className="text-4xl font-bold text-center mb-12"
-      >
-        Contact
-      </motion.h2>
-      <p className="text-center text-gray-600 dark:text-gray-300 mb-8 max-w-2xl mx-auto">
-        The best way to reach me is email or LinkedIn.
-      </p>
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.8, delay: 0.2 }}
-        viewport={{ once: true }}
-        className="glass rounded-lg p-8 text-center"
-      >
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-          <div className="flex flex-col items-center">
-            <Mail size={32} className="mb-2 text-blue-600 dark:text-blue-400" />
-            <h3 className="font-semibold mb-1">Email</h3>
-            <a href={`mailto:${profile.email}`} className="text-gray-600 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400">
-              {profile.email}
-            </a>
-          </div>
-          <div className="flex flex-col items-center">
-            <Linkedin size={32} className="mb-2 text-blue-600 dark:text-blue-400" />
-            <h3 className="font-semibold mb-1">LinkedIn</h3>
-            <a href={profile.linkedin} target="_blank" rel="noopener noreferrer" className="text-gray-600 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400">
-              {profile.linkedinLabel}
-            </a>
-          </div>
-          <div className="flex flex-col items-center">
-            <MapPin size={32} className="mb-2 text-blue-600 dark:text-blue-400" />
-            <h3 className="font-semibold mb-1">Location</h3>
-            <p className="text-gray-600 dark:text-gray-300">{profile.location}</p>
-          </div>
+    <>
+      <section id="contact" className="section">
+        <div className="card md:p-12">
+          <p className="eyebrow">Contact</p>
+          <h2 className="section-title">Get in touch</h2>
+          <p className="text-lg text-[var(--text-secondary)] mb-8">The best way to reach me is email or LinkedIn.</p>
+          <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            {links.map(({ icon: Icon, label, value, href }) => (
+              <li key={label}>
+                <a
+                  href={href}
+                  {...(href.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+                  className="group flex items-start gap-3"
+                >
+                  <Icon size={22} aria-hidden="true" className="mt-0.5 shrink-0 text-[var(--accent)]" />
+                  <span>
+                    <span className="block font-semibold">{label}</span>
+                    <span className="block text-sm text-[var(--text-secondary)] break-all group-hover:text-[var(--accent)]">
+                      {value}
+                    </span>
+                  </span>
+                </a>
+              </li>
+            ))}
+            <li className="flex items-start gap-3">
+              <MapPin size={22} aria-hidden="true" className="mt-0.5 shrink-0 text-[var(--accent)]" />
+              <span>
+                <span className="block font-semibold">Location</span>
+                <span className="block text-sm text-[var(--text-secondary)]">{profile.location}</span>
+              </span>
+            </li>
+          </ul>
         </div>
-      </motion.div>
-    </section>
+      </section>
+      <footer className="px-4 sm:px-6 py-10 max-w-6xl mx-auto border-t border-[var(--border)] text-sm text-[var(--text-muted)]">
+        © {new Date().getFullYear()} {profile.name}
+      </footer>
+    </>
   )
 }

@@ -1,23 +1,25 @@
-import Hero from '@/components/Hero'
 import Navigation from '@/components/Navigation'
+import Hero from '@/components/Hero'
+import WhatIDo from '@/components/WhatIDo'
+import Work from '@/components/Work'
+import Labs from '@/components/Labs'
+import Writing from '@/components/Writing'
 import About from '@/components/About'
-import Experience from '@/components/Experience'
-import Skills from '@/components/Skills'
-import Achievements from '@/components/Achievements'
-import Projects from '@/components/Projects'
 import Contact from '@/components/Contact'
 
 export default function Home() {
   return (
-    <main className="min-h-screen">
+    <>
       <Navigation />
-      <Hero />
-      <About />
-      <Experience />
-      <Skills />
-      <Achievements />
-      <Projects />
-      <Contact />
-    </main>
+      <main id="main" className="min-h-screen">
+        <Hero />
+        <Work />
+        <WhatIDo />
+        <Labs />
+        <Writing />
+        <About />
+        <Contact />
+      </main>
+    </>
   )
 }

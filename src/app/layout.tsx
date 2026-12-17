@@ -4,8 +4,8 @@ import './globals.css'
 import { ThemeProvider } from '@/components/theme-provider'
 import { profile } from '@/data/profile'
 
-const inter = Inter({ subsets: ['latin'] })
-const playfair = Playfair_Display({ subsets: ['latin'] })
+const inter = Inter({ subsets: ['latin'], variable: '--font-sans', display: 'swap' })
+const playfair = Playfair_Display({ subsets: ['latin'], variable: '--font-display', display: 'swap' })
 
 export const metadata: Metadata = {
   title: `${profile.name} - ${profile.seoTitle}`,
@@ -27,7 +27,7 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <body className={`${inter.className} bg-[var(--bg-primary)] text-[var(--text-primary)] transition-colors`}>
+      <body className={`${inter.variable} ${playfair.variable} font-sans antialiased`}>
         <ThemeProvider
           attribute="class"
           defaultTheme="system"

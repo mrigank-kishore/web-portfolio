@@ -1,18 +1,15 @@
 'use client'
 
-import { motion } from 'framer-motion'
 import { useTheme } from 'next-themes'
 import { useEffect, useState } from 'react'
 import { Sun, Moon, Menu, X } from 'lucide-react'
 import { profile } from '@/data/profile'
 
 const navItems = [
-  { name: 'Home', href: '#home' },
+  { name: 'Work', href: '#work' },
+  { name: 'What I do', href: '#what-i-do' },
+  { name: 'Writing', href: '#writing' },
   { name: 'About', href: '#about' },
-  { name: 'Experience', href: '#experience' },
-  { name: 'Skills', href: '#skills' },
-  { name: 'Impact', href: '#achievements' },
-  { name: 'Projects', href: '#projects' },
   { name: 'Contact', href: '#contact' },
 ]
 
@@ -28,23 +25,21 @@ export default function Navigation() {
   const nextLabel = isDark ? 'Light' : 'Dark'
 
   return (
-    <motion.nav
-      initial={{ opacity: 0, y: -20 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.8 }}
-      className="fixed top-0 left-0 right-0 z-50 bg-[var(--bg-primary)]/80 backdrop-blur-md border-b border-[var(--border)]"
+    <nav
+      aria-label="Main"
+      className="fixed top-0 left-0 right-0 z-50 bg-[var(--bg-primary)] border-b border-[var(--border)]"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center h-16 gap-4">
-          <a href="#home" className="font-semibold text-[var(--text-primary)] whitespace-nowrap">
+          <a href="#home" className="font-display text-lg font-semibold text-[var(--text-primary)] whitespace-nowrap">
             {profile.name}
           </a>
-          <div className="hidden lg:flex space-x-6">
+          <div className="hidden md:flex space-x-6">
             {navItems.map((item) => (
               <a
                 key={item.name}
                 href={item.href}
-                className="text-[var(--text-primary)] hover:text-[var(--accent)] transition-colors font-medium"
+                className="text-[var(--text-secondary)] hover:text-[var(--accent)] transition-colors font-medium"
               >
                 {item.name}
               </a>
@@ -72,7 +67,7 @@ export default function Navigation() {
               aria-label={menuOpen ? 'Close menu' : 'Open menu'}
               aria-expanded={menuOpen}
               aria-controls="mobile-menu"
-              className="lg:hidden p-2 rounded-lg text-[var(--text-primary)] hover:bg-[var(--border)]"
+              className="md:hidden p-2 rounded-lg text-[var(--text-primary)] hover:bg-[var(--border)]"
             >
               {menuOpen ? <X size={22} /> : <Menu size={22} />}
             </button>
@@ -80,7 +75,7 @@ export default function Navigation() {
         </div>
       </div>
       {menuOpen && (
-        <div id="mobile-menu" className="lg:hidden border-t border-[var(--border)] bg-[var(--bg-primary)]">
+        <div id="mobile-menu" className="md:hidden border-t border-[var(--border)] bg-[var(--bg-primary)]">
           <div className="px-4 py-2 flex flex-col">
             {navItems.map((item) => (
               <a
@@ -95,6 +90,6 @@ export default function Navigation() {
           </div>
         </div>
       )}
-    </motion.nav>
+    </nav>
   )
 }
