@@ -1,4 +1,6 @@
+import { ArrowRight } from 'lucide-react'
 import { profile } from '@/data/profile'
+import { caseStudySlugs } from '@/data/case-studies'
 
 const pillarTitles = Object.fromEntries(profile.pillars.map((pillar) => [pillar.id, pillar.title]))
 
@@ -30,6 +32,12 @@ export default function Work() {
                 <dd>{project.solution}</dd>
               </div>
             </dl>
+            {caseStudySlugs.has(project.slug) && (
+              <a href={`/work/${project.slug}/`} className="link inline-flex items-center gap-1 font-semibold mt-5">
+                Read the case study
+                <ArrowRight size={16} aria-hidden="true" />
+              </a>
+            )}
           </article>
         ))}
       </div>

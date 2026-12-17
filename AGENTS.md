@@ -27,6 +27,14 @@ This repository contains a statically exported Next.js 14 portfolio site for Mri
 - `.github/workflows/deploy.yml`
   - GitHub Pages build and deploy workflow.
 
+## Case Studies, SEO and Analytics
+- Case studies live in `src/data/case-studies.ts` and render at `/work/<slug>/`. A project card links to its case study only when one exists.
+- Diagrams are SVG in `src/components/diagrams/Diagram.tsx`, drawn with the theme's CSS variables. Keep them generic: no employer names, products or screenshots.
+- Social preview images are generated into `public/og/` by `scripts/generate-og.mjs` before every build (`prebuild`). They're build output and are gitignored. The script needs Node 22.18+.
+- `src/app/sitemap.ts` and `robots.ts` list every page; add new routes there.
+- Analytics is GoatCounter (cookie-less), switched off until `site.analytics.goatcounterCode` in `src/data/site.ts` is set.
+- Don't write "what I'd do differently" sections for the owner: that has to be in their own words.
+
 ## Source Of Truth
 All site content lives in `src/data/profile.ts`. There is no second copy to keep in sync.
 

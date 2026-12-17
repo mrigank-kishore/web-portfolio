@@ -20,11 +20,11 @@ export default function Hero() {
           See the work
           <ArrowRight size={18} aria-hidden="true" />
         </a>
-        <a href={profile.linkedin} target="_blank" rel="noopener noreferrer" className="btn-secondary">
+        <a href={profile.linkedin} target="_blank" rel="noopener noreferrer" className="btn-secondary" data-goatcounter-click="hero-linkedin">
           <Linkedin size={18} aria-hidden="true" />
           LinkedIn
         </a>
-        <a href={profile.github} target="_blank" rel="noopener noreferrer" className="btn-secondary">
+        <a href={profile.github} target="_blank" rel="noopener noreferrer" className="btn-secondary" data-goatcounter-click="hero-github">
           <Github size={18} aria-hidden="true" />
           GitHub
         </a>

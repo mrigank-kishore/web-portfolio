@@ -22,6 +22,7 @@ export default function Contact() {
                   href={href}
                   {...(href.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
                   className="group flex items-start gap-3"
+                  data-goatcounter-click={`contact-${label.toLowerCase()}`}
                 >
                   <Icon size={22} aria-hidden="true" className="mt-0.5 shrink-0 text-[var(--accent)]" />
                   <span>

@@ -6,11 +6,11 @@ import { Sun, Moon, Menu, X } from 'lucide-react'
 import { profile } from '@/data/profile'
 
 const navItems = [
-  { name: 'Work', href: '#work' },
-  { name: 'What I do', href: '#what-i-do' },
-  { name: 'Writing', href: '#writing' },
-  { name: 'About', href: '#about' },
-  { name: 'Contact', href: '#contact' },
+  { name: 'Work', href: '/#work' },
+  { name: 'What I do', href: '/#what-i-do' },
+  { name: 'Writing', href: '/#writing' },
+  { name: 'About', href: '/#about' },
+  { name: 'Contact', href: '/#contact' },
 ]
 
 export default function Navigation() {
@@ -31,7 +31,7 @@ export default function Navigation() {
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center h-16 gap-4">
-          <a href="#home" className="font-display text-lg font-semibold text-[var(--text-primary)] whitespace-nowrap">
+          <a href="/" className="font-display text-lg font-semibold text-[var(--text-primary)] whitespace-nowrap">
             {profile.name}
           </a>
           <div className="hidden md:flex space-x-6">
