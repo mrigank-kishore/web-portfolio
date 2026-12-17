@@ -1,7 +1,7 @@
 'use client'
 
 import { motion } from 'framer-motion'
-import { ChevronDown, Download, Mail } from 'lucide-react'
+import { ChevronDown, Linkedin, Mail } from 'lucide-react'
 import { profile } from '@/data/profile'
 
 export default function Hero() {
@@ -24,7 +24,7 @@ export default function Hero() {
           transition={{ duration: 0.8, delay: 0.2 }}
           className="text-xl md:text-2xl text-[var(--text-secondary)] mb-2"
         >
-          {profile.title} | {profile.headline}
+          {profile.role}
         </motion.p>
         <motion.p
           initial={{ opacity: 0, y: 20 }}
@@ -38,9 +38,9 @@ export default function Hero() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.5 }}
-          className="text-base md:text-lg text-[var(--text-secondary)] mb-8 max-w-3xl mx-auto"
+          className="text-base text-[var(--text-secondary)] mb-8 max-w-3xl mx-auto"
         >
-          {profile.summary}
+          {profile.status}
         </motion.p>
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -51,9 +51,9 @@ export default function Hero() {
           <a href="#projects" className="px-8 py-3 rounded-lg font-semibold transition-colors" style={{ backgroundColor: 'var(--accent)', color: 'white' }} onMouseEnter={(e) => e.currentTarget.style.backgroundColor = 'var(--accent-hover)'} onMouseLeave={(e) => e.currentTarget.style.backgroundColor = 'var(--accent)'}>
             View Case Studies
           </a>
-          <a href={profile.resumePath} download className="px-8 py-3 border rounded-lg font-semibold transition-colors flex items-center gap-2" style={{ borderColor: 'var(--accent)', color: 'var(--accent)' }} onMouseEnter={(e) => { e.currentTarget.style.backgroundColor = 'var(--accent)'; e.currentTarget.style.color = 'white'; }} onMouseLeave={(e) => { e.currentTarget.style.backgroundColor = 'transparent'; e.currentTarget.style.color = 'var(--accent)'; }}>
-            <Download size={20} />
-            Download Resume
+          <a href={profile.linkedin} target="_blank" rel="noopener noreferrer" className="px-8 py-3 border rounded-lg font-semibold transition-colors flex items-center gap-2" style={{ borderColor: 'var(--accent)', color: 'var(--accent)' }} onMouseEnter={(e) => { e.currentTarget.style.backgroundColor = 'var(--accent)'; e.currentTarget.style.color = 'white'; }} onMouseLeave={(e) => { e.currentTarget.style.backgroundColor = 'transparent'; e.currentTarget.style.color = 'var(--accent)'; }}>
+            <Linkedin size={20} />
+            LinkedIn
           </a>
           <a href="#contact" className="px-8 py-3 border rounded-lg font-semibold transition-colors flex items-center gap-2" style={{ borderColor: 'var(--border)', color: 'var(--text-secondary)' }} onMouseEnter={(e) => e.currentTarget.style.backgroundColor = 'var(--border)'} onMouseLeave={(e) => e.currentTarget.style.backgroundColor = 'transparent'}>
             <Mail size={20} />

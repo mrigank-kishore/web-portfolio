@@ -3,7 +3,7 @@
 ## Purpose
 This repository contains a statically exported Next.js 14 portfolio site for Mrigank Kishore Varma. Agents working here should preserve the portfolio's core goals:
 
-- Keep the site professional, concise, and resume-driven.
+- Keep the site professional, concise, and work-led: judge by the work, not by titles or years.
 - Maintain compatibility with GitHub Pages static hosting.
 - Prefer small, targeted edits over broad redesigns unless explicitly requested.
 
@@ -23,26 +23,25 @@ This repository contains a statically exported Next.js 14 portfolio site for Mri
   - Section components for the one-page portfolio.
 - `src/data/profile.ts`
   - Main in-app profile content source used by the UI.
-- `public/profile.json`
-  - JSON copy of profile data used by the chatbot fetch path.
 - `public/Mrigank Resume.pdf`
-  - Resume source document.
+  - Old resume. Outdated and not linked from the site; a work-led replacement is planned.
+- `docs/portfolio-plan.md`
+  - The agreed v2 plan: positioning, structure, content inventory and phases.
 - `.github/workflows/deploy.yml`
   - GitHub Pages build and deploy workflow.
 
 ## Source Of Truth
-The UI currently reads resume content from `src/data/profile.ts`.
+All site content lives in `src/data/profile.ts`. There is no second copy to keep in sync.
 
-The chatbot fetches `public/profile.json` at runtime and also falls back to `src/data/profile.ts`.
-
-When updating profile content, keep both files aligned:
-- `src/data/profile.ts`
-- `public/profile.json`
-
-If you change field names in one, update the other and update chatbot access patterns in `src/components/Chatbot.tsx`.
+Content comes from the LinkedIn profile, `docs/portfolio-plan.md` and dates the owner has confirmed. The resume PDF is out of date; don't use it as the source.
 
 ## Content Rules
-- Base portfolio copy on the current resume in `public/Mrigank Resume.pdf` unless the user asks otherwise.
+- Follow `docs/portfolio-plan.md`.
+- No job titles in the timeline and no years-of-experience figure anywhere. Describe what was built or led.
+- Periods are year ranges until the owner confirms exact dates.
+- No phone number on the site.
+- Current-employer work is described as a pattern only: no product, repo or customer names and no internal numbers without written approval.
+- The 2026 startup stays unnamed.
 - Keep tone executive, credible, and outcome-focused.
 - Prefer measurable impact over vague claims.
 - Do not invent certifications, employers, dates, or metrics.
@@ -75,18 +74,10 @@ Because of this:
 - Prefer updating existing sections over adding duplicate sections.
 - If content changes affect metadata, update `src/app/layout.tsx`.
 - If navigation labels or anchors change, update `src/components/Navigation.tsx` and the target section ids together.
-- If resume download behavior changes, verify the link works when served from the domain root.
+- If a resume download is added back, verify the link works when served from the domain root.
 
-## Chatbot Notes
-The chatbot is intentionally simple and local:
-- No backend
-- No external AI service
-- Keyword-matching only
-
-If expanding chatbot capabilities:
-- Keep it static-export compatible.
-- Prefer deterministic local logic.
-- Avoid adding secrets, API keys, or server dependencies unless explicitly requested.
+## Chatbot
+The keyword chatbot was removed in Phase 0. Don't bring back a fake assistant. A real one grounded on the site content is an optional later phase and needs a small serverless endpoint.
 
 ## Verification
 Before finishing substantial changes, run these when available:
@@ -105,6 +96,5 @@ If the environment does not have Node.js/npm available, state that clearly in th
 
 ## Good Agent Behavior For This Repo
 - Read the affected component and related data file before editing.
-- Keep profile content synchronized across the UI and chatbot data.
-- Mention any assumptions made when deriving content from the resume.
-- Flag contradictions between resume data, JSON data, and visible UI copy instead of silently choosing one.
+- Mention any assumptions made when deriving content from LinkedIn or the plan.
+- Flag contradictions between sources and visible UI copy instead of silently choosing one.

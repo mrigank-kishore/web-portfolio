@@ -7,7 +7,6 @@ A modern, professional portfolio website for a Principal Cloud Architect built w
 - **Responsive Design**: Optimized for mobile and desktop
 - **Dark/Light Mode**: Toggle between themes
 - **Interactive Elements**: Animated timeline, expandable cards, progress bars
-- **AI Chatbot**: Keyword-based Q&A about the profile
 - **Static Export**: Ready for GitHub Pages deployment
 
 ## Tech Stack
@@ -89,20 +88,17 @@ src/
 │   ├── Achievements.tsx
 │   ├── Projects.tsx
 │   ├── Contact.tsx
-│   ├── Chatbot.tsx
 │   └── theme-provider.tsx
 └── lib/
 public/
-├── profile.json
 └── ...
 ```
 
 ## Customization
 
-- **Profile Data**: Edit `public/profile.json` to update personal information
+- **Profile Data**: Edit `src/data/profile.ts` (the single content source). See `docs/portfolio-plan.md` for content rules
 - **Styling**: Modify `src/app/globals.css` and Tailwind classes
 - **Components**: Update individual components in `src/components/`
-- **Chatbot Responses**: Add more responses in `profile.json` under `chatbot_responses`
 
 ## Performance
 

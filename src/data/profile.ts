@@ -1,8 +1,12 @@
-export interface ExperienceItem {
-  company: string
-  role: string
+// Single source of truth for site content.
+// Rules (see docs/portfolio-plan.md): judge by the work, not by titles or years.
+// No job titles in the timeline, no years-of-experience figure, and every number
+// must come from LinkedIn or the resume. Periods are year ranges until confirmed.
+
+export interface TimelineItem {
+  organisation: string
   period: string
-  location: string
+  summary: string
   achievements: string[]
 }
 
@@ -23,162 +27,189 @@ export interface SkillGroup {
   skills: string[]
 }
 
+export interface Certification {
+  name: string
+  issuer: string
+  dates: string
+}
+
 export const profile = {
   name: 'Mrigank Kishore Varma',
-  title: 'Principal Cloud Architect',
-  headline: 'Cloud Transformation | AI/ML | Platform Architecture',
-  tagline: 'Architecting secure, scalable cloud platforms that reduce cost and accelerate delivery.',
-  experienceYears: 16,
+  role: 'Architect & technology leader',
+  seoTitle: 'Principal Architect · Product, Platform, Data & AI',
+  tagline:
+    'From a first MVP to platforms used by 40+ engineering teams, I design and build products, platforms, data and AI systems that hold up in production.',
+  status:
+    'Now: building an agentic SDLC platform at Comviva, with AI agents grounded in an engineering knowledge graph.',
   location: 'Pune, India',
-  phone: '+91 98337 21131',
   email: 'mrigank.online@gmail.com',
   linkedin: 'https://linkedin.com/in/mrvarma',
   linkedinLabel: 'linkedin.com/in/mrvarma',
-  resumePath: './Mrigank%20Resume.pdf',
+  github: 'https://github.com/mrigank-kishore',
   summary:
-    'Principal Cloud Architect with 16+ years of experience driving enterprise IT transformation across AWS, Azure, microservices, data platforms, and AI-enabled solutions. He specializes in modernizing complex workloads into secure, cost-optimized cloud-native systems that scale across teams and products.',
+    'I work across the whole path from idea to production: shaping a product, designing the architecture, building the first version myself, and scaling it into a platform that many teams can use. My work spans zero-to-one products, cloud platforms and governance, large migrations and cost reduction, real-time data, and AI systems from RAG to agents.',
   highlights: [
-    'Architected Azure landing zones and multi-account foundations supporting 40+ engineering teams with centralized networking and governance.',
-    'Led migrations from on-prem and Azure workloads to AWS, reducing total cost of ownership by up to 80%.',
-    'Optimized critical data pipelines from roughly 4 hours to minutes, enabling near real-time analytics and faster business decisions.',
-    'Delivered ML-powered solutions including ETA prediction, OCR automation, NLP-based text extraction, and an internal ChatGPT experience for teams.',
+    'Took an AI traffic-surveillance concept from product vision to 4 working MVPs in 3 months at an early-stage startup.',
+    'Moved 500+ microservices from on-prem and Azure to AWS within 12 months, cutting cloud cost by up to 80%.',
+    'Built the multi-cloud platform, landing zones and internal developer platform that 40+ engineering teams ship on.',
+    'Built a real-time data platform processing TB-scale data daily, bringing latency down to 5–10 minutes for 15+ teams.',
   ],
   strengths: [
-    'Cloud cost optimization through architecture simplification and workload redesign.',
-    'Hands-on technical leadership spanning architecture strategy, implementation, and mentoring.',
-    'Future-focused engineering mindset with continued work in Generative AI, LLMs, and MLOps.',
+    'Hands-on from architecture to code: I build the first version myself when there isn’t one yet.',
+    'Cost-aware design: re-architecting workloads rather than only resizing them.',
+    'Pre-sales, client workshops and technical writing alongside delivery.',
+    'Recruiting and mentoring engineers, from campus hires to senior teams.',
   ],
   skills: [
     {
-      category: 'Cloud & Infrastructure',
-      skills: ['AWS', 'Azure', 'Kubernetes', 'Amazon ECS', 'AWS Lambda', 'Amazon S3', 'Amazon RDS', 'Step Functions', 'AKS', 'Landing Zones', 'ExpressRoute'],
+      category: 'Product & delivery',
+      skills: ['Product strategy', 'Build vs buy', 'MVP delivery', 'Roadmaps', 'Pre-sales & RFPs', 'Client workshops', 'Hiring & mentoring'],
+    },
+    {
+      category: 'Cloud & platforms',
+      skills: ['AWS', 'Azure', 'Kubernetes', 'AKS', 'Amazon ECS', 'AWS Lambda', 'Landing zones', 'Hub-and-spoke networking', 'Internal developer platforms', 'Multi-region active-active'],
     },
     {
       category: 'Architecture',
-      skills: ['Microservices', 'Event-driven Systems', 'Serverless', 'SOA', 'Cloud-native Platforms', 'Distributed Systems', 'MLOps'],
+      skills: ['Microservices', 'Event-driven systems', 'Serverless', 'Distributed systems', 'IoT & edge', 'Air-gapped deployments'],
     },
     {
-      category: 'Data & AI/ML',
-      skills: ['AWS Glue', 'Apache Spark', 'Lake Formation', 'Kinesis', 'Kafka', 'AWS DMS', 'SageMaker', 'Textract', 'Comprehend', 'Azure Vision'],
+      category: 'Data & AI',
+      skills: ['RAG', 'AI agents', 'MCP', 'LangGraph', 'Azure OpenAI', 'Azure AI Search', 'Computer vision', 'AWS Glue', 'Apache Spark', 'Kafka', 'Kinesis', 'Redshift', 'SageMaker'],
     },
     {
-      category: 'DevOps, Security & Code',
-      skills: ['GitHub Actions', 'Jenkins', 'SonarQube', 'JFrog', 'AWS CDK', 'Bicep', 'CloudFormation', 'IAM', 'Cloud Custodian', 'Java', 'Python', 'TypeScript/JavaScript'],
+      category: 'DevOps, security & code',
+      skills: ['GitHub Actions', 'Jenkins', 'AWS CDK', 'Bicep', 'CloudFormation', 'IAM', 'Cloud Custodian', 'Java', 'Python', 'TypeScript'],
     },
   ] as SkillGroup[],
-  experience: [
+  timeline: [
     {
-      company: 'Sterling / First Advantage',
-      role: 'Principal Architect',
-      period: '2019 - Present',
-      location: 'Work From Home',
+      organisation: 'Comviva',
+      period: '2026 – now',
+      summary:
+        'Building an agentic SDLC platform: AI agents grounded in an engineering knowledge graph, automating delivery from requirements to deployment.',
+      achievements: [],
+    },
+    {
+      organisation: 'Early-stage startup (traffic AI)',
+      period: '2026',
+      summary:
+        'Took an AI-powered traffic-surveillance concept from product vision to working MVPs, combining product strategy, architecture and hands-on engineering.',
       achievements: [
-        'Architected Azure landing zones and multi-account setups with centralized networking, enabling 40+ engineering teams to deploy secure and scalable products.',
-        'Led migration from on-prem and Azure workloads to AWS, reducing TCO by up to 80% while improving scalability and security.',
-        'Defined technology roadmaps, facilitated cross-team design reviews, and governed cloud adoption across the organization.',
-        'Optimized data pipelines from 4 hours to minutes to support near real-time analytics for business-critical decisions.',
-        'Implemented ML-based solutions for ETA prediction, OCR automation, NLP text extraction, and an internal ChatGPT experience.',
-        'Evangelized cloud-native delivery, DevOps CI/CD, tracing, and container adoption while contributing to a self-service internal developer platform on Azure.',
+        'Defined the platform-plus-domain-pack product strategy, delivery roadmap and build-vs-buy decisions.',
+        'Designed an air-gapped, IoT-enabled traffic management platform connecting roadside devices, edge AI, event-driven command-centre operations and analytics.',
+        'Built and demonstrated 4 MVPs: Indian number-plate recognition with vehicle classification, hotlist matching and WhatsApp alerts; accident and anomaly detection with NVIDIA Cosmos Reason 2B; redundant, chunked video storage with playback; natural-language video Q&A over WhatsApp.',
+        'Used context-engineered specifications and agent-driven development to speed up delivery.',
+        'Led campus recruitment at a Pune engineering college and gave technical direction to senior engineers.',
       ],
     },
     {
-      company: 'Tech Mahindra',
-      role: 'Solution Architect',
-      period: '2017 - 2019',
-      location: 'Pune',
+      organisation: 'First Advantage (Sterling)',
+      period: '2019 – 2026',
+      summary:
+        'Cloud architecture across AWS and Azure for a global background and identity verification company: platforms, migrations, data and the first GenAI work.',
       achievements: [
-        'Designed and built an internal developer platform for building and deploying microservices on AWS with multi-tenant CI/CD automation.',
-        'Supported clients including Telia, Verizon, and AT&T as an AWS and microservices architect for cloud-native modernization.',
-        'Established containerization, DevOps practices, and streaming-based data synchronization patterns.',
-        'Delivered modern CI/CD approaches including blue-green and canary deployments with performance improvements.',
+        'Built multi-cloud platforms with standard landing zones, governance and secure hub-and-spoke networking, used by 40+ engineering teams.',
+        'Led the migration of 500+ microservices from on-prem and Azure to AWS within 12 months, with up to 80% cost reduction.',
+        'Designed multi-region active-active architectures with disaster recovery and caching to improve availability and performance.',
+        'Built a real-time data platform processing TB-scale data daily for 15+ teams, cutting latency from hours to 5–10 minutes.',
+        'Built a GenAI enterprise knowledge assistant (RAG) on Azure OpenAI and AI Search, from ingestion to orchestration, and handed it to production teams.',
+        'Built and scaled an internal developer platform with self-service infrastructure, CI/CD templates and faster onboarding.',
+        'Ran architecture governance and security reviews, and set the technology roadmap with stakeholders.',
       ],
     },
     {
-      company: 'Capgemini',
-      role: 'IT Architect / Senior Consultant',
-      period: '2012 - 2017',
-      location: 'Mumbai',
+      organisation: 'Tech Mahindra',
+      period: '2017 – 2019',
+      summary:
+        'Led an internal PaaS for building and deploying microservices on AWS, and architected cloud-native work for telecom clients.',
       achievements: [
-        'Represented the IBM technology stack within a global architect leadership team.',
-        'Led digital platform modernization using IBM cloud and cloud-native architectural approaches.',
-        'Created pre-sales solution designs across the IBM product suite.',
-        'Architected solutions for Cochlear, Dr. Reddy, Johnson & Johnson, and HP Global Commerce.',
+        'Product lead for the internal PaaS: ideation, design, coding, deployment, mentoring and adoption, with multi-tenant CI/CD automation.',
+        'Architect for microservices and cloud adoption at Telia, Verizon and AT&T.',
+        'Established containerisation, DevOps practices, streaming data sync, and blue-green and canary deployments.',
+        'Pre-sales solution architecture, client demos and presentations.',
       ],
     },
     {
-      company: 'Wipro, Patni & IBM',
-      role: 'SME / Lead Developer / Associate',
-      period: '2008 - 2012',
-      location: 'Delhi',
+      organisation: 'Capgemini',
+      period: 'Until 2017',
+      summary:
+        'Solution architecture for the digital transformation service line, on the IBM technology stack.',
       achievements: [
-        'Architected portals for the Government of India and enterprise clients including Airtel and Neptune Orient Lines.',
-        'Delivered secure IBM WebSphere-based solutions with SSO, portal integrations, and multichannel application capabilities.',
-        'Implemented mobile portals, ESB integrations, and billing-related systems during early enterprise modernization work.',
+        'Represented the IBM technology stack in a global architect leadership team.',
+        'Led digital platform modernisation on IBM Cloud with cloud-native approaches.',
+        'Pre-sales solution design and effort estimation across the IBM product suite.',
+        'Architected solutions for Cochlear, Dr. Reddy’s, Johnson & Johnson and HP Global Commerce.',
       ],
     },
-  ] as ExperienceItem[],
+    {
+      organisation: 'Wipro, Patni & IBM',
+      period: 'From 2008',
+      summary:
+        'Enterprise portals and integrations, from developer to subject-matter expert.',
+      achievements: [
+        'Architected a financial intelligence portal for the Government of India.',
+        'Delivered portals and integrations for Airtel and Neptune Orient Lines on the IBM WebSphere stack, with SSO.',
+        'Implemented multichannel mobile portals, ESB integrations and billing systems.',
+      ],
+    },
+  ] as TimelineItem[],
   achievements: [
     {
-      title: '80% TCO Reduction',
-      description: 'Drove AWS migration and cloud optimization initiatives that substantially reduced infrastructure spend without compromising resilience.',
+      title: '500+ microservices moved',
+      description: 'On-prem and Azure to AWS within 12 months, with cloud cost cut by up to 80%.',
     },
     {
-      title: '40+ Teams Enabled',
-      description: 'Built landing zones and platform foundations that gave multiple engineering teams secure, governed environments to ship from.',
+      title: '40+ teams on one platform',
+      description: 'Landing zones, governance and an internal developer platform that teams ship on.',
     },
     {
-      title: '4 Hours to Minutes',
-      description: 'Re-architected data processing workflows for near real-time analytics and faster operational decision-making.',
+      title: 'Hours to minutes',
+      description: 'A real-time data platform processing TB-scale data daily, at 5–10 minutes latency for 15+ teams.',
     },
     {
-      title: 'AI in Production',
-      description: 'Applied OCR, NLP, predictive ML, and internal GenAI use cases to real enterprise workflows instead of keeping them at prototype stage.',
+      title: '0→1 in 3 months',
+      description: 'From product vision to 4 working AI MVPs at an early-stage startup.',
     },
   ] as AchievementItem[],
   projects: [
     {
-      name: 'Enterprise Landing Zone Program',
-      problem: 'Engineering teams needed a secure, scalable cloud foundation with consistent governance and networking patterns.',
-      solution: 'Architected Azure landing zones and multi-account setups with centralized networking, security controls, and platform guardrails.',
-      impact: 'Enabled 40+ engineering teams to launch and scale products on a governed platform.',
+      name: 'Edge-AI traffic platform, built from zero',
+      problem: 'An early-stage startup needed to turn an AI traffic-surveillance concept into working products, including for sites that can’t rely on the internet.',
+      solution: 'Set the product strategy and build-vs-buy decisions, designed an air-gapped edge-to-cloud platform, and built the MVPs hands-on: number-plate recognition, visual AI incident detection, a video platform and WhatsApp video Q&A.',
+      impact: 'Four working, demonstrated MVPs in 3 months, and the first engineers recruited.',
     },
     {
-      name: 'Cloud Migration and Cost Optimization',
-      problem: 'Legacy workloads running across on-prem and Azure created cost, scalability, and operational inefficiencies.',
-      solution: 'Led migration to AWS and re-architected workloads for cost-optimized, secure, cloud-native operation.',
-      impact: 'Reduced total cost of ownership by up to 80% while improving scalability and security posture.',
+      name: 'Cloud migration and cost reduction',
+      problem: 'Workloads spread across on-prem and Azure were costly and hard to scale.',
+      solution: 'Led the migration of 500+ microservices to AWS and re-architected workloads for cost, security and multi-region availability.',
+      impact: 'Done within 12 months, with up to 80% cost reduction.',
     },
     {
-      name: 'Near Real-Time Data Platform',
-      problem: 'Business-critical data pipelines took hours to process, delaying analytics and decision-making.',
-      solution: 'Redesigned data flows using modern cloud data services and streaming-oriented patterns.',
-      impact: 'Cut processing time from around 4 hours to minutes and unlocked near real-time insight.',
+      name: 'One platform for 40+ teams',
+      problem: 'Engineering teams needed a secure, consistent place to build and run products.',
+      solution: 'Built multi-cloud landing zones with hub-and-spoke networking and central controls, plus an internal developer platform with self-service infrastructure and CI/CD templates.',
+      impact: '40+ engineering teams deploy on a governed platform.',
     },
     {
-      name: 'AI Automation and Internal GenAI',
-      problem: 'Manual document and text-heavy workflows limited operational speed and insight.',
-      solution: 'Delivered OCR automation, NLP extraction, ETA prediction, and an internal ChatGPT experience integrated with team workflows.',
-      impact: 'Introduced practical AI capabilities into day-to-day enterprise operations and platform usage.',
+      name: 'Real-time data platform',
+      problem: 'Business-critical data took around 4 hours to reach analytics.',
+      solution: 'Built a real-time data platform processing TB-scale data daily, with Redshift ingestion.',
+      impact: 'Latency down to 5–10 minutes for 15+ teams.',
+    },
+    {
+      name: 'Enterprise RAG assistant',
+      problem: 'The business wanted to know whether GenAI could answer questions over its own knowledge before committing a production team.',
+      solution: 'Built a knowledge assistant on Azure OpenAI and AI Search, covering ingestion, indexing, retrieval and LLM orchestration.',
+      impact: 'A working prototype handed over to production teams.',
     },
   ] as ProjectItem[],
   certifications: [
-    'AWS Certified Solutions Architect - Associate',
-    'Data Science Specialization, IIT Roorkee',
-    'IBM Certified Application Developer - Cloud Platform V1',
-  ],
-  education: 'BCA, West Bengal University of Technology (2004 - 2007)',
-  chatbotResponses: {
-    intro:
-      "Hi! I can answer questions about Mrigank's architecture experience, cloud migrations, AI work, and platform leadership.",
-    role:
-      'Mrigank is a Principal Cloud Architect focused on enterprise cloud transformation, platform architecture, AI/ML adoption, and modern cloud-native delivery.',
-    skills:
-      'His strongest areas include AWS and Azure architecture, landing zones, microservices, DevOps, data platforms, MLOps, and AI services such as SageMaker, Textract, Comprehend, and Azure Vision.',
-    aws:
-      'He has led migrations from on-prem and Azure to AWS, designed multi-account foundations, and used services like ECS, Lambda, S3, RDS, Step Functions, CDK, Glue, and SageMaker.',
-    ai:
-      'His AI work includes ETA prediction, OCR automation, NLP-based text extraction, internal ChatGPT integration, and production-oriented MLOps patterns.',
-    impact:
-      'Key outcomes include up to 80% TCO reduction, cloud platforms used by 40+ engineering teams, and data pipelines improved from 4 hours to minutes.',
-  },
+    { name: 'AWS Databricks Platform Architect (Academy Accreditation)', issuer: 'Databricks', dates: '2026' },
+    { name: 'Databricks Fundamentals (Academy Accreditation)', issuer: 'Databricks', dates: '2026' },
+    { name: 'Data Science Specialization', issuer: 'IIT Roorkee', dates: '2021' },
+    { name: 'AWS Certified Solutions Architect – Associate', issuer: 'Amazon Web Services', dates: '2020, expired 2023' },
+    { name: 'IBM Certified Application Developer – Cloud Platform V1', issuer: 'IBM', dates: '2016' },
+  ] as Certification[],
+  education: 'BCA, West Bengal University of Technology (2004 – 2007)',
 }

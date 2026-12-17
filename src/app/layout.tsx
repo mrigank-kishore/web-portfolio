@@ -8,12 +8,13 @@ const inter = Inter({ subsets: ['latin'] })
 const playfair = Playfair_Display({ subsets: ['latin'] })
 
 export const metadata: Metadata = {
-  title: `${profile.name} - ${profile.title}`,
+  title: `${profile.name} - ${profile.seoTitle}`,
   description: profile.tagline,
-  keywords: 'Principal Cloud Architect, AWS, Azure, Platform Engineering, AI/ML, Cloud Transformation, Microservices, MLOps',
+  keywords: 'Principal Architect, Technology Leader, Product Engineering, Platform Engineering, Cloud Migration, AWS, Azure, Data Platforms, GenAI, RAG, AI Agents, MCP, Edge AI',
+  metadataBase: new URL('https://portfolio.migbuilds.com'),
   authors: [{ name: profile.name }],
   openGraph: {
-    title: `${profile.name} - ${profile.title}`,
+    title: `${profile.name} - ${profile.seoTitle}`,
     description: profile.tagline,
     type: 'website',
   },

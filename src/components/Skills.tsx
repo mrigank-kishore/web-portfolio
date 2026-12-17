@@ -1,14 +1,15 @@
 'use client'
 
 import { motion } from 'framer-motion'
-import { Cloud, Database, Settings, Code } from 'lucide-react'
+import { Cloud, Database, Settings, Code, Rocket } from 'lucide-react'
 import { profile } from '@/data/profile'
 
 const icons = {
-  'Cloud & Infrastructure': Cloud,
+  'Product & delivery': Rocket,
+  'Cloud & platforms': Cloud,
   'Architecture': Code,
-  'Data & AI/ML': Database,
-  'DevOps, Security & Code': Settings
+  'Data & AI': Database,
+  'DevOps, security & code': Settings,
 }
 
 export default function Skills() {
@@ -23,7 +24,7 @@ export default function Skills() {
       >
         Core Expertise
       </motion.h2>
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
         {profile.skills.map(({ category, skills }, index) => {
           const Icon = icons[category as keyof typeof icons]
           return (

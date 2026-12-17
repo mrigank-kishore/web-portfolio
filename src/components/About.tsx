@@ -13,7 +13,7 @@ export default function About() {
         viewport={{ once: true }}
         className="text-center"
       >
-        <h2 className="text-4xl font-bold mb-8">About Me</h2>
+        <h2 className="text-4xl font-bold mb-8">About</h2>
         <p className="text-lg text-gray-600 dark:text-gray-300 leading-relaxed mb-8">
           {profile.summary}
         </p>
@@ -32,18 +32,24 @@ export default function About() {
               <h3 className="text-xl font-semibold mb-3">Certifications</h3>
               <ul className="space-y-2 text-gray-600 dark:text-gray-300">
                 {profile.certifications.map((certification) => (
-                  <li key={certification}>{certification}</li>
+                  <li key={certification.name}>
+                    {certification.name}
+                    <span className="block text-sm opacity-75">
+                      {certification.issuer} · {certification.dates}
+                    </span>
+                  </li>
                 ))}
               </ul>
             </div>
             <div>
-              <h3 className="text-xl font-semibold mb-3">Education & Strengths</h3>
-              <p className="text-gray-600 dark:text-gray-300 mb-3">{profile.education}</p>
+              <h3 className="text-xl font-semibold mb-3">How I work</h3>
               <ul className="space-y-2 text-gray-600 dark:text-gray-300">
                 {profile.strengths.map((strength) => (
                   <li key={strength}>{strength}</li>
                 ))}
               </ul>
+              <h3 className="text-xl font-semibold mt-6 mb-3">Education</h3>
+              <p className="text-gray-600 dark:text-gray-300">{profile.education}</p>
             </div>
           </div>
         </div>

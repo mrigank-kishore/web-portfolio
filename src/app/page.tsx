@@ -6,7 +6,6 @@ import Skills from '@/components/Skills'
 import Achievements from '@/components/Achievements'
 import Projects from '@/components/Projects'
 import Contact from '@/components/Contact'
-import Chatbot from '@/components/Chatbot'
 
 export default function Home() {
   return (
@@ -19,7 +18,6 @@ export default function Home() {
       <Achievements />
       <Projects />
       <Contact />
-      <Chatbot />
     </main>
   )
 }

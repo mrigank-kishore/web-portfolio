@@ -20,24 +20,30 @@ export default function Experience() {
         Experience
       </motion.h2>
       <div className="space-y-6">
-        {profile.experience.map((exp, index) => (
+        {profile.timeline.map((exp, index) => (
           <motion.div
             key={index}
-            initial={{ opacity: 0, x: index % 2 === 0 ? -50 : 50 }}
-            whileInView={{ opacity: 1, x: 0 }}
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: index * 0.1 }}
             viewport={{ once: true }}
-            className="glass rounded-lg p-6 cursor-pointer"
-            onClick={() => setExpanded(expanded === index ? null : index)}
+            className="glass rounded-lg p-6"
           >
-            <div className="flex justify-between items-center">
+            <button
+              type="button"
+              className="w-full flex justify-between items-start gap-4 text-left disabled:cursor-default"
+              onClick={() => setExpanded(expanded === index ? null : index)}
+              aria-expanded={expanded === index}
+              disabled={exp.achievements.length === 0}
+            >
               <div>
-                <h3 className="text-xl font-semibold">{exp.role}</h3>
-                <p className="text-blue-600 dark:text-blue-400">{exp.company}</p>
-                <p className="text-sm text-gray-500 dark:text-gray-400">{exp.period} | {exp.location}</p>
+                <h3 className="text-xl font-semibold">{exp.organisation}</h3>
+                <p className="text-sm text-gray-500 dark:text-gray-400 mb-2">{exp.period}</p>
+                <p className="text-gray-600 dark:text-gray-300">{exp.summary}</p>
               </div>
-              {expanded === index ? <ChevronUp size={24} /> : <ChevronDown size={24} />}
-            </div>
+              {exp.achievements.length > 0 &&
+                (expanded === index ? <ChevronUp size={24} className="shrink-0" /> : <ChevronDown size={24} className="shrink-0" />)}
+            </button>
             {expanded === index && (
               <motion.div
                 initial={{ opacity: 0, height: 0 }}
@@ -45,7 +51,7 @@ export default function Experience() {
                 exit={{ opacity: 0, height: 0 }}
                 className="mt-4"
               >
-                <ul className="list-disc list-inside space-y-2 text-gray-600 dark:text-gray-300">
+                <ul className="list-disc pl-5 space-y-2 text-gray-600 dark:text-gray-300">
                   {exp.achievements.map((achievement, i) => (
                     <li key={i}>{achievement}</li>
                   ))}
