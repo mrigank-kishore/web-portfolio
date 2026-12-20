@@ -1,6 +1,7 @@
 import { ArrowRight } from 'lucide-react'
 import { profile } from '@/data/profile'
 import { caseStudySlugs } from '@/data/case-studies'
+import { lineColor } from '@/data/metro'
 
 const pillarTitles = Object.fromEntries(profile.pillars.map((pillar) => [pillar.id, pillar.title]))
 
@@ -29,7 +30,8 @@ export default function Work() {
                   {String(index + 1).padStart(2, '0')}
                 </span>
                 <span className="md:col-span-4">
-                  <span className="block text-xs uppercase tracking-widest text-[var(--text-muted)] mb-1">
+                  <span className="flex items-center gap-2 text-xs uppercase tracking-widest text-[var(--text-muted)] mb-1">
+                    <span className="line-swatch" style={{ background: lineColor(project.pillar) }} aria-hidden="true" />
                     {pillarTitles[project.pillar]}
                   </span>
                   <span className="block text-xl font-semibold text-[var(--text-primary)] group-hover:text-[var(--accent)] transition-colors">

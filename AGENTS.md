@@ -42,6 +42,7 @@ This repository contains a statically exported Next.js 14 portfolio site for Mri
 
 ## Hero, Personality and Build Data
 - The hero is a metro map (`src/components/MetroMap.tsx`) drawn from `src/data/metro.ts`: lines are areas of work, stations are real work and link to evidence, and every line ends at "In production". Current work is a station marked `now`, never the terminus. Phones get the list version.
+- Each area of work keeps its line colour everywhere (map, *What I do*, Work rows, case-study routes): use `lineColor()` from `metro.ts` and the `--line-*` variables. Line colours are for lines and markers, never text; teal `--accent` stays for links, buttons and "now".
 - `CommandPalette.tsx` (Ctrl/⌘ + K) and `BlueprintMode.tsx` (Konami code) are client components. Blueprint mode labels anything with a `data-bp` attribute; add one to new sections.
 - `src/data/activity.json` ("Last shipped" and build date) and `src/data/medium-feed.json` are refreshed by scripts before every build. `public/favicon.ico` and `public/og/` are generated, not committed.
 - `/resume/` is generated from the same data; keep it free of titles, years and the phone number.

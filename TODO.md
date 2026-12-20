@@ -45,6 +45,8 @@ Legend: **[me]** = needs something from Mrigank first.
 
 ## Done
 
+- [x] Metro theme through the whole site: a line colour per area of work, the timeline and case studies as routes, clearer dark theme.
+
 - [x] Metro-map hero: five lines of work (Product, Engineering, Platform, Data and AI, Cloud and edge) ending at "In production", stations linking to evidence, current work pinned "now"; list version on phones.
 - [x] Software engineering added as a fifth area in What I do.
 - [x] Metro-themed 404 page ("This station isn't on the map yet").

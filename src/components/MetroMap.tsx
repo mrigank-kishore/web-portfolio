@@ -3,19 +3,19 @@
 
 import { metroLines, terminus } from '@/data/metro'
 
-const VIEW_W = 680
-const VIEW_H = 420
-const TOP = 60
-const GAP = 75
-const FIRST_X = 110
-const LAST_X = 420
-const HUB = { x: 600, y: TOP + GAP * 2 }
+const VIEW_W = 700
+const VIEW_H = 430
+const TOP = 50
+const GAP = 82
+const FIRST_X = 78
+const LAST_X = 428
+const HUB = { x: 565, y: TOP + GAP * 2 }
 
 function lineGeometry(index: number, count: number) {
   const y = TOP + index * GAP
   const middle = y === HUB.y
   // Outer lines bend a little earlier than inner ones so the diagonals don't overlap.
-  const bendX = Math.abs(index - (count - 1) / 2) > 1 ? 470 : 480
+  const bendX = Math.abs(index - (count - 1) / 2) > 1 ? 492 : 496
   const path = middle ? `M30 ${y} H${HUB.x - 8}` : `M30 ${y} H${bendX} L${HUB.x - 8} ${HUB.y}`
   return { y, path }
 }
@@ -30,7 +30,7 @@ export default function MetroMap() {
       <svg
         viewBox={`0 0 ${VIEW_W} ${VIEW_H}`}
         className="metro hidden md:block w-full h-auto"
-        role="img"
+        role="group"
         aria-labelledby="metro-title metro-desc"
       >
         <title id="metro-title">My work as a metro map</title>
@@ -57,12 +57,12 @@ export default function MetroMap() {
                 return (
                   <a key={station.label} href={station.href} className="metro-station">
                     <circle cx={x} cy={y} r={7} className={station.now ? 'metro-dot metro-dot-now' : 'metro-dot'} />
-                    <text x={x} y={y + 24} textAnchor="middle" className={station.now ? 'metro-label metro-label-now' : 'metro-label'}>
+                    <text x={x} y={y + 26} textAnchor="middle" className={station.now ? 'metro-label metro-label-now' : 'metro-label'}>
                       {station.label}
                     </text>
                     {station.now && (
                       <>
-                        <text x={x} y={y + 40} textAnchor="middle" className="metro-label">
+                        <text x={x} y={y + 43} textAnchor="middle" className="metro-label">
                           now
                         </text>
                         <g className="metro-pin">
@@ -79,12 +79,15 @@ export default function MetroMap() {
         })}
 
         <rect x={HUB.x - 22} y={HUB.y - 30} width={44} height={60} rx={22} className="metro-hub" />
-        <text x={HUB.x} y={HUB.y + 54} textAnchor="middle" className="metro-line-name">
+        {/* To the right of the hub, where no line runs through the text. */}
+        <text x={HUB.x + 32} y={HUB.y - 8} className="metro-line-name">
           {terminus.label}
         </text>
-        <text x={HUB.x} y={HUB.y + 71} textAnchor="middle" className="metro-label">
-          {terminus.note}
-        </text>
+        {terminus.note.map((line, i) => (
+          <text key={line} x={HUB.x + 32} y={HUB.y + 12 + i * 17} className="metro-label">
+            {line}
+          </text>
+        ))}
       </svg>
 
       {/* Phones: the same map as a list of lines, readable at small sizes. */}

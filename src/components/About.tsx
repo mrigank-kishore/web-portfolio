@@ -19,13 +19,10 @@ export default function About() {
           </ul>
         </div>
 
-        <ol className="lg:col-span-2 relative border-l border-[var(--border)] ml-2 space-y-8">
+        {/* The career as a metro line, newest stop first; the current one is filled in, like on the hero map. */}
+        <ol className="route lg:col-span-2 space-y-8 self-start">
           {profile.timeline.map((item) => (
-            <li key={item.organisation} className="pl-6 relative">
-              <span
-                aria-hidden="true"
-                className="absolute -left-[5px] top-2 h-2.5 w-2.5 rounded-full bg-[var(--accent)]"
-              />
+            <li key={item.organisation} className={`route-stop ${item.period.endsWith('now') ? 'route-stop-now' : ''}`}>
               <p className="text-sm text-[var(--text-muted)]">{item.period}</p>
               <h3 className="text-lg font-semibold mb-1">{item.organisation}</h3>
               <p className="text-[var(--text-secondary)]">{item.summary}</p>
@@ -47,10 +44,10 @@ export default function About() {
         </ol>
       </div>
 
-      <div className="grid gap-6 md:grid-cols-2 mt-16">
-        <div className="card">
+      <div className="card grid gap-8 md:grid-cols-3 mt-16">
+        <div className="md:col-span-2">
           <h3 className="text-lg font-semibold mb-4">Certifications</h3>
-          <ul className="space-y-3">
+          <ul className="grid gap-x-8 gap-y-4 sm:grid-cols-2">
             {profile.certifications.map((certification) => (
               <li key={certification.name}>
                 <span className="block text-[var(--text-primary)]">{certification.name}</span>
@@ -61,7 +58,7 @@ export default function About() {
             ))}
           </ul>
         </div>
-        <div className="card">
+        <div>
           <h3 className="text-lg font-semibold mb-4">Education</h3>
           <p className="text-[var(--text-secondary)]">{profile.education}</p>
         </div>

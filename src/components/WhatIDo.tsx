@@ -1,5 +1,6 @@
 import { Boxes, Code, Database, Layers, Rocket } from 'lucide-react'
 import { profile } from '@/data/profile'
+import { lineColor } from '@/data/metro'
 
 const icons = {
   products: Rocket,
@@ -8,6 +9,9 @@ const icons = {
   modernisation: Boxes,
   'data-ai': Database,
 }
+
+// Cards show the first few skills; the resume lists them all.
+const SKILLS_SHOWN = 5
 
 // Compact grid: one card per area, so this section reads differently from the large Work rows above it.
 export default function WhatIDo() {
@@ -21,11 +25,12 @@ export default function WhatIDo() {
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {profile.pillars.map((pillar) => {
           const Icon = icons[pillar.id as keyof typeof icons] ?? Boxes
+          const color = lineColor(pillar.id)
           return (
-            <article key={pillar.id} className="card flex flex-col p-5">
+            <article key={pillar.id} className="card flex flex-col p-5 border-t-4" style={{ borderTopColor: color }}>
               <div className="flex items-center gap-3 mb-2">
-                <span className="rounded-lg bg-[var(--accent-soft)] p-2 text-[var(--accent)]">
-                  <Icon size={20} aria-hidden="true" />
+                <span style={{ color }}>
+                  <Icon size={24} aria-hidden="true" />
                 </span>
                 <h3 className="text-lg font-semibold leading-snug">{pillar.title}</h3>
               </div>
@@ -33,14 +38,14 @@ export default function WhatIDo() {
               <ul className="space-y-1 mb-3 text-sm text-[var(--text-secondary)]">
                 {pillar.problems.map((problem) => (
                   <li key={problem} className="flex gap-2">
-                    <span aria-hidden="true" className="text-[var(--accent)]">→</span>
+                    <span aria-hidden="true" style={{ color }}>→</span>
                     {problem}
                   </li>
                 ))}
               </ul>
-              <p className="text-sm text-[var(--text-primary)] border-l-2 border-[var(--accent)] pl-3 mb-4">{pillar.evidence}</p>
+              <p className="text-sm text-[var(--text-primary)] border-l-2 pl-3 mb-4" style={{ borderColor: color }}>{pillar.evidence}</p>
               <ul className="mt-auto flex flex-wrap gap-1.5" aria-label={`${pillar.title} skills`}>
-                {pillar.skills.map((skill) => (
+                {pillar.skills.slice(0, SKILLS_SHOWN).map((skill) => (
                   <li key={skill} className="tag text-xs px-2.5 py-0.5">
                     {skill}
                   </li>

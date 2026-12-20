@@ -1,3 +1,4 @@
+import type { CSSProperties } from 'react'
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import { ArrowLeft, ArrowUpRight } from 'lucide-react'
@@ -6,6 +7,7 @@ import Contact from '@/components/Contact'
 import Diagram from '@/components/diagrams/Diagram'
 import { caseStudies, getCaseStudy } from '@/data/case-studies'
 import { profile } from '@/data/profile'
+import { lineColor } from '@/data/metro'
 
 // Static export: every case-study page is generated at build time, and unknown slugs 404.
 export const dynamicParams = false
@@ -55,6 +57,8 @@ export default function CaseStudyPage({ params }: { params: { slug: string } }) 
   const study = getCaseStudy(params.slug)
   if (!study) notFound()
 
+  const pillarId = profile.projects.find((project) => project.slug === study.slug)?.pillar
+  const pillar = profile.pillars.find((item) => item.id === pillarId)
   const others = caseStudies.filter((other) => other.slug !== study.slug)
 
   return (
@@ -66,7 +70,15 @@ export default function CaseStudyPage({ params }: { params: { slug: string } }) 
             <ArrowLeft size={16} aria-hidden="true" />
             All work
           </a>
-          <p className="eyebrow">Case study</p>
+          <p className="eyebrow flex flex-wrap items-center gap-x-3 gap-y-1">
+            Case study
+            {pillar && (
+              <span className="flex items-center gap-2 text-xs text-[var(--text-muted)]">
+                <span className="line-swatch" style={{ background: lineColor(pillarId) }} aria-hidden="true" />
+                {pillar.title}
+              </span>
+            )}
+          </p>
           <h1 className="font-display text-4xl md:text-5xl font-semibold tracking-tight mb-4">{study.title}</h1>
           <p className="text-xl text-[var(--text-secondary)] leading-relaxed mb-3">{study.summary}</p>
           <p className="text-sm text-[var(--text-muted)] mb-10">
@@ -85,12 +97,14 @@ export default function CaseStudyPage({ params }: { params: { slug: string } }) 
             ))}
           </dl>
 
-          <section className="mb-12">
+          {/* The case study as a route on its own line, ending at the outcome. */}
+          <div className="route mb-12 space-y-12" style={{ '--line': lineColor(pillarId) } as CSSProperties}>
+          <section className="route-stop">
             <h2 className="font-display text-2xl font-semibold mb-3">Context</h2>
             <p className="text-lg text-[var(--text-secondary)] leading-relaxed">{study.context}</p>
           </section>
 
-          <div className="grid gap-10 md:grid-cols-2 mb-12">
+          <div className="route-stop grid gap-10 md:grid-cols-2">
             <section>
               <h2 className="font-display text-2xl font-semibold mb-3">The problem</h2>
               <List items={study.problem} />
@@ -101,7 +115,7 @@ export default function CaseStudyPage({ params }: { params: { slug: string } }) 
             </section>
           </div>
 
-          <section className="mb-12">
+          <section className="route-stop">
             <h2 className="font-display text-2xl font-semibold mb-6">Approach and architecture</h2>
             <div className="mb-8">
               <Diagram id={study.diagram} caption={study.diagramCaption} />
@@ -116,10 +130,11 @@ export default function CaseStudyPage({ params }: { params: { slug: string } }) 
             </div>
           </section>
 
-          <section className="mb-12">
+          <section className="route-stop route-stop-end">
             <h2 className="font-display text-2xl font-semibold mb-3">Outcome</h2>
             <List items={study.results} />
           </section>
+          </div>
 
           <section className="mb-12">
             <h2 className="font-display text-2xl font-semibold mb-3">Stack</h2>

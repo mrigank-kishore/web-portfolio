@@ -15,13 +15,25 @@ export interface MetroLine {
   stations: Station[]
 }
 
-export const terminus = { label: 'In production', note: 'where it all ends up' }
+export const terminus = { label: 'In production', note: ['where it all', 'ends up'] }
+
+// Which line each "What I do" area (pillar id in profile.ts) runs on, so its colour is the same everywhere.
+const pillarLines: Record<string, string> = {
+  products: 'product',
+  engineering: 'engineering',
+  platforms: 'platform',
+  modernisation: 'cloud-edge',
+  'data-ai': 'data-ai',
+}
+
+export const lineColor = (pillarId?: string) =>
+  pillarId && pillarLines[pillarId] ? `var(--line-${pillarLines[pillarId]})` : 'var(--accent)'
 
 export const metroLines: MetroLine[] = [
   {
     id: 'product',
     name: 'Product',
-    color: '#0d9488',
+    color: 'var(--line-product)',
     stations: [
       { label: 'Gov portals', href: '/#about' },
       { label: 'Internal PaaS', href: '/work/internal-paas/' },
@@ -31,7 +43,7 @@ export const metroLines: MetroLine[] = [
   {
     id: 'engineering',
     name: 'Engineering',
-    color: '#db2777',
+    color: 'var(--line-engineering)',
     stations: [
       { label: 'Microservices', href: '/work/internal-paas/' },
       { label: 'APIs', href: '/#labs' },
@@ -42,7 +54,7 @@ export const metroLines: MetroLine[] = [
   {
     id: 'platform',
     name: 'Platform',
-    color: '#7c3aed',
+    color: 'var(--line-platform)',
     stations: [
       { label: 'IDP', href: '/work/platform-for-40-teams/' },
       { label: 'Landing zones', href: '/work/platform-for-40-teams/' },
@@ -52,7 +64,7 @@ export const metroLines: MetroLine[] = [
   {
     id: 'data-ai',
     name: 'Data and AI',
-    color: '#ea580c',
+    color: 'var(--line-data-ai)',
     stations: [
       { label: 'TB-scale data', href: '/work/real-time-data-platform/' },
       { label: 'Hours to minutes', href: '/work/real-time-data-platform/' },
@@ -63,7 +75,7 @@ export const metroLines: MetroLine[] = [
   {
     id: 'cloud-edge',
     name: 'Cloud and edge',
-    color: '#78716c',
+    color: 'var(--line-cloud-edge)',
     stations: [
       { label: '500+ services', href: '/work/cloud-migration-cost/' },
       { label: 'Up to 80% cost cut', href: '/work/cloud-migration-cost/' },
