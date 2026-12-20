@@ -8,6 +8,8 @@ Legend: **[me]** = needs something from Mrigank first.
 
 - [x] Add a favicon and a small "MV" monogram (teal), also used next to the name in the nav. `/favicon.ico` currently returns 404.
 - [ ] Add a professional photo, in About or the hero. **[me]** send the photo.
+- [ ] Put the new home page live: merge `home-stories` into `main`. **[me]** review it first.
+- [ ] Give the case-study, resume and 404 pages the new home page's look. **[me]** decide.
 - [x] Shorten the Work cards on the home page to outcome + one line + link, now that case-study pages exist (the full problem/solution text lives on the case-study page).
 - [x] Fix the hero proof strip being read twice by screen readers (the strip was removed; the metro map carries the numbers).
 

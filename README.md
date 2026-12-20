@@ -4,7 +4,7 @@ Source for [portfolio.migbuilds.com](https://portfolio.migbuilds.com/), a work-l
 
 ## What's on the site
 
-- **Home page** (`/`): a metro-map hero, selected work, what I do, open source, writing, about and contact.
+- **Home page** (`/`): six systems told as drawings that play, the "Ask my work" assistant, recommendations, career, open source, writing and contact.
 - **Case studies** (`/work/<slug>/`): the problem, approach, architecture diagram and outcome for each piece of work.
 - **Resume** (`/resume/`): generated from the same data as the site, with a "Save as PDF" button.
 - **Command palette**: Ctrl/⌘ + K to jump around, copy the email address or switch theme.
@@ -50,7 +50,8 @@ The dev server runs at `http://localhost:3000`.
 | --- | --- |
 | Profile, timeline, projects, skills, labs and certifications | `src/data/profile.ts` |
 | Case-study pages | `src/data/case-studies.ts` |
-| Metro map lines and stations | `src/data/metro.ts` |
+| Home page stories and captions | `src/data/stories.ts` |
+| Case-study line colours | `src/data/metro.ts` |
 | Site URL and analytics | `src/data/site.ts` |
 | Colours and shared styles | `src/app/globals.css` |
 
