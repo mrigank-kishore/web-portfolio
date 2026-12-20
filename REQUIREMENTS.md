@@ -60,8 +60,8 @@ enterprise engineering leaders, and the engineering community, and later for con
 | Aug – Oct 2026 | Early-stage startup, traffic AI (freelance) | Product strategy, architecture and hands-on build: 4 MVPs (number-plate recognition, visual AI incident detection with NVIDIA Cosmos Reason 2B, video platform, WhatsApp video Q&A); air-gapped, IoT-enabled edge-to-cloud design; campus recruitment |
 | Mar 2019 – Jun 2026 | First Advantage (Sterling) | Multi-cloud platform for 40+ teams; 500+ microservices to AWS in 12 months with up to 80% cost reduction; multi-region active-active; TB-scale real-time data platform (15+ teams, 5–10 min latency); RAG assistant on Azure OpenAI and AI Search; IDP; architecture governance |
 | Oct 2017 – Mar 2019 | Tech Mahindra | Product lead for an internal PaaS for microservices on AWS; architecture for Telia, Verizon, AT&T; pre-sales |
-| to Oct 2017 | Capgemini | Digital transformation on the IBM stack; pre-sales; Cochlear, Dr. Reddy's, J&J, HP |
-| from 2008 | Wipro, Patni, IBM | Portals for the Government of India (FIU), Airtel, Neptune Orient Lines |
+| Jun 2012 – Oct 2017 | Capgemini | Digital transformation on the IBM stack; pre-sales; Cochlear, Dr. Reddy's, J&J, HP |
+| Dec 2007 – Feb 2012 | Wipro, Patni, IBM | Portals for the Government of India (FIU), Airtel, Neptune Orient Lines |
 
 Education: BCA, West Bengal University of Technology (2004 – 2007). LinkedIn lists "coder and gamer" under activities.
 
@@ -80,11 +80,11 @@ Education: BCA, West Bengal University of Technology (2004 – 2007). LinkedIn l
   and "How AI Is Becoming the Governance Layer Inside Your CI/CD Pipeline" (May 2026).
 - Announced on LinkedIn: a 10-part series, "Beyond one repo: AI coding for microservices", plus an
   open-source, self-hosted platform for cross-service impact analysis and work-packet generation.
-- LinkedIn: 6 recommendations received (quoting needs each recommender's OK).
+- LinkedIn: 6 recommendations received. They're public, so short quotes are fine without asking (owner's decision, Dec 2026).
 
 ### Known discrepancies (resolved by "judge by the work")
 - First Advantage title: "Cloud Architect" (LinkedIn) vs "Principal Architect" (resume). Site shows no titles.
-- Capgemini start: May 2014 (LinkedIn) vs 2012 (resume). Site shows "until 2017" until confirmed.
+- Capgemini start: 2012 in both. LinkedIn lists two roles there, from Jun 2012 and from May 2014; the site shows one period.
 - Experience: 16+ (resume) vs 17+ (LinkedIn). Site shows no years figure.
 
 ## Sources

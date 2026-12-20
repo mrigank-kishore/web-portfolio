@@ -18,8 +18,7 @@ export default function ResumePage() {
     <>
       <Navigation />
       <main id="main" className="resume px-4 sm:px-6 pt-28 pb-20 max-w-3xl mx-auto">
-        <div className="no-print flex flex-wrap items-center justify-between gap-4 mb-10">
-          <p className="text-sm text-[var(--text-muted)]">Always current: generated from the same data as this site.</p>
+        <div className="no-print flex justify-end mb-10">
           <PrintButton />
         </div>
 

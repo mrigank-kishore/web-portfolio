@@ -1,112 +1,92 @@
 # Mrigank Kishore Varma - Portfolio
 
-Portfolio site for Mrigank Kishore Varma, built with Next.js and Tailwind CSS and exported as a static site.
+Source for [portfolio.migbuilds.com](https://portfolio.migbuilds.com/), a work-led portfolio built with Next.js and exported as a static site to GitHub Pages.
 
-## Features
+## What's on the site
 
-- **Responsive Design**: Optimized for mobile and desktop
-- **Dark/Light Mode**: Toggle between themes
-- **Interactive Elements**: Animated timeline, expandable cards, progress bars
-- **Static Export**: Ready for GitHub Pages deployment
+- **Home page** (`/`): a metro-map hero, selected work, what I do, open source, writing, about and contact.
+- **Case studies** (`/work/<slug>/`): the problem, approach, architecture diagram and outcome for each piece of work.
+- **Resume** (`/resume/`): generated from the same data as the site, with a "Save as PDF" button.
+- **Command palette**: Ctrl/⌘ + K to jump around, copy the email address or switch theme.
+- **Blueprint mode**: an easter egg showing how the page is built. Enter the Konami code (↑↑↓↓←→←→BA).
+- Light and dark themes, following the system setting by default.
 
-## Tech Stack
+## Tech stack
 
-- **Frontend**: Next.js 14 (App Router)
-- **Styling**: Tailwind CSS
-- **Icons**: Lucide React
-- **Theme**: next-themes
-- **Deployment**: GitHub Pages (static export)
+- Next.js 14 (App Router, static export), React 18 and TypeScript
+- Tailwind CSS, next-themes and Lucide icons
+- Satori and resvg for social preview images
+- GoatCounter for cookie-less analytics
+- GitHub Actions and GitHub Pages
 
-## Getting Started
+## Getting started
 
-1. **Install Dependencies**
-   ```bash
-   npm install
-   ```
+Needs Node.js 22.18 or later.
 
-2. **Run Development Server**
-   ```bash
-   npm run dev
-   ```
+```bash
+npm ci
+npm run dev
+```
 
-3. **Build for Production**
-   ```bash
-   npm run build
-   ```
+The dev server runs at `http://localhost:3000`.
 
-4. **Export Static Files**
-   ```bash
-   npm run export
-   ```
+| Command | What it does |
+| --- | --- |
+| `npm run dev` | Starts the dev server |
+| `npm run lint` | Runs ESLint |
+| `npm run build` | Refreshes the generated data, then builds the static site into `out/` |
+| `npm run writing` | Updates `src/data/medium-feed.json` from the Medium feed |
+| `npm run activity` | Updates `src/data/activity.json` with the latest public GitHub activity and build date |
+| `npm run og` | Generates `public/og/` and `public/favicon.ico` |
 
-## Deployment to GitHub Pages
+`npm run build` runs the last three automatically. If Medium or GitHub can't be reached, the saved data is kept and the build carries on. The two JSON files are committed, so a local build can leave them modified; the images and favicon are gitignored.
 
-The project is configured for automatic deployment using GitHub Actions.
+`npm start` doesn't work with a static export. To preview a build, serve `out/` with any static file server.
 
-### Automatic Deployment (Recommended)
-1. **Enable GitHub Pages** in your repository settings:
-   - Go to Settings → Pages
-   - Source: Deploy from a branch
-   - Branch: `gh-pages` / `/(root)`
+## Editing content
 
-2. **Push to main branch** - The workflow will automatically build and deploy
+| To change | Edit |
+| --- | --- |
+| Profile, timeline, projects, skills, labs and certifications | `src/data/profile.ts` |
+| Case-study pages | `src/data/case-studies.ts` |
+| Metro map lines and stations | `src/data/metro.ts` |
+| Site URL and analytics | `src/data/site.ts` |
+| Colours and shared styles | `src/app/globals.css` |
 
-### Manual Deployment
-1. **Build and Export**
-   ```bash
-   npm run build && npm run export
-   ```
+Medium articles appear automatically; only add upcoming or non-Medium writing to `profile.ts`. Read the content rules in [AGENTS.md](AGENTS.md) before editing.
 
-2. **Upload contents of `out/` folder** to GitHub Pages branch
-
-### Live URL
-The portfolio is served from the custom domain:  
-`https://portfolio.migbuilds.com/`
-
-The domain is defined in `public/CNAME`, which is copied into `out/` on every build. Keep that file: the deploy replaces the `gh-pages` branch, and without it each deploy would remove the custom domain. Because the site is served from the domain root, `next.config.js` has no `basePath`.
-
-### GitHub Actions Workflow
-The `.github/workflows/deploy.yml` handles:
-- Building the Next.js app
-- Exporting static files
-- Deploying to GitHub Pages branch
-
-## Project Structure
+## Project structure
 
 ```
+.github/workflows/   Build and deploy workflow
+docs/                The v2 plan
+public/              CNAME and other static files
+scripts/             Build-time data and image generators
 src/
-├── app/
-│   ├── layout.tsx
-│   ├── page.tsx
-│   └── globals.css
-├── components/
-│   ├── Navigation.tsx
-│   ├── Hero.tsx
-│   ├── Work.tsx
-│   ├── WhatIDo.tsx
-│   ├── Labs.tsx
-│   ├── Writing.tsx
-│   ├── About.tsx
-│   ├── Contact.tsx
-│   └── theme-provider.tsx
-├── data/
-│   └── profile.ts
-public/
-└── ...
+├── app/             Routes, metadata, sitemap and global styles
+├── components/      Page sections, navigation and diagrams
+└── data/            All site content and settings
 ```
 
-## Customization
+## Deployment
 
-- **Profile Data**: Edit `src/data/profile.ts` (the single content source). See `docs/portfolio-plan.md` for content rules
-- **Styling**: Modify `src/app/globals.css` and Tailwind classes
-- **Components**: Update individual components in `src/components/`
+`.github/workflows/deploy.yml` lints, builds and publishes `out/` to the `gh-pages` branch:
 
-## Performance
+- on every push to `main`
+- every Monday at 09:00 IST, to pick up new Medium posts
+- on demand, from the Actions tab
 
-- Lighthouse optimized
-- Static generation for fast loading
-- Minimal bundle size with tree shaking
+Pull requests are linted and built but not deployed. In the repository settings, GitHub Pages must be set to deploy from the `gh-pages` branch, `/ (root)`.
+
+Keep `public/CNAME`: each deploy replaces the whole `gh-pages` branch, so without it the custom domain would be lost. The site is served from the domain root, so `next.config.js` has no `basePath`.
+
+## More documentation
+
+- [AGENTS.md](AGENTS.md): rules for editing the site
+- [REQUIREMENTS.md](REQUIREMENTS.md): requirements and background
+- [docs/portfolio-plan.md](docs/portfolio-plan.md): positioning, structure and phases
+- [TODO.md](TODO.md): backlog
 
 ## License
 
-This project is open source and available under the [MIT License](LICENSE).
+MIT

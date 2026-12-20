@@ -66,6 +66,32 @@ export default function About() {
           <p className="text-[var(--text-secondary)]">{profile.education}</p>
         </div>
       </div>
+
+      {profile.recommendations.length > 0 && (
+        <div className="mt-16">
+          <h3 className="text-lg font-semibold mb-4">What colleagues say</h3>
+          <ul className="space-y-6">
+            {profile.recommendations.map((item) => (
+              <li key={item.name}>
+                <figure className="border-l-2 border-[var(--accent)] pl-6">
+                  <blockquote className="font-display text-2xl leading-snug text-[var(--text-primary)]">“{item.quote}”</blockquote>
+                  <figcaption className="mt-3 text-sm text-[var(--text-muted)]">
+                    <span className="font-semibold text-[var(--text-secondary)]">{item.name}</span> · {item.context}
+                  </figcaption>
+                </figure>
+              </li>
+            ))}
+          </ul>
+          <a
+            href="https://www.linkedin.com/in/mrvarma/details/recommendations/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="link mt-6 inline-block text-sm"
+          >
+            Read all recommendations on LinkedIn
+          </a>
+        </div>
+      )}
     </section>
   )
 }

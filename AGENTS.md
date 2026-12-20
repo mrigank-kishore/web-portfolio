@@ -36,25 +36,25 @@ This repository contains a statically exported Next.js 14 portfolio site for Mri
 - Diagrams are SVG in `src/components/diagrams/Diagram.tsx`, drawn with the theme's CSS variables. Keep them generic: no employer names, products or screenshots.
 - Social preview images are generated into `public/og/` by `scripts/generate-og.mjs` before every build (`prebuild`). They're build output and are gitignored. The script needs Node 22.18+.
 - `src/app/sitemap.ts` and `robots.ts` list every page; add new routes there.
-- Analytics is GoatCounter (cookie-less), switched off until `site.analytics.goatcounterCode` in `src/data/site.ts` is set.
+- Analytics is GoatCounter (cookie-less), switched on by `site.analytics.goatcounterCode` in `src/data/site.ts`. An empty value turns it off.
 - Published Medium articles come from `src/data/medium-feed.json`, refreshed by `scripts/fetch-writing.mjs` before every build and by the weekly scheduled CI run. The script keeps older articles and leaves the file alone if Medium can't be reached. Only upcoming or non-Medium writing goes in `profile.writing`.
 - Don't write "what I'd do differently" sections for the owner: that has to be in their own words.
 
 ## Hero, Personality and Build Data
 - The hero is a metro map (`src/components/MetroMap.tsx`) drawn from `src/data/metro.ts`: lines are areas of work, stations are real work and link to evidence, and every line ends at "In production". Current work is a station marked `now`, never the terminus. Phones get the list version.
-- `CommandPalette.tsx` (Ctrl/⌘ + K) and `BlueprintMode.tsx` (Konami code) are the only other client components. Blueprint mode labels anything with a `data-bp` attribute; add one to new sections.
+- `CommandPalette.tsx` (Ctrl/⌘ + K) and `BlueprintMode.tsx` (Konami code) are client components. Blueprint mode labels anything with a `data-bp` attribute; add one to new sections.
 - `src/data/activity.json` ("Last shipped" and build date) and `src/data/medium-feed.json` are refreshed by scripts before every build. `public/favicon.ico` and `public/og/` are generated, not committed.
 - `/resume/` is generated from the same data; keep it free of titles, years and the phone number.
 
 ## Source Of Truth
-All site content lives in `src/data/profile.ts`. There is no second copy to keep in sync.
+Site content lives in `src/data/`: `profile.ts` is the main source, with case-study pages in `case-studies.ts` and the hero map in `metro.ts`. The same facts can appear in more than one of these, so update them together.
 
-Content comes from the LinkedIn profile, `docs/portfolio-plan.md` and dates the owner has confirmed. The old resume PDF was removed because it was out of date. A work-led replacement is planned; if one is added, keep the phone number out of it.
+Content comes from the LinkedIn profile, `docs/portfolio-plan.md` and dates the owner has confirmed. The old resume PDF was removed because it was out of date. Its work-led replacement is the generated `/resume/` page.
 
 ## Content Rules
 - Follow `docs/portfolio-plan.md`.
 - No job titles in the timeline and no years-of-experience figure anywhere. Describe what was built or led.
-- Periods are year ranges until the owner confirms exact dates.
+- Timeline periods use the dates on the owner's LinkedIn profile.
 - No phone number on the site.
 - Current-employer work is described as a pattern only: no product, repo or customer names and no internal numbers without written approval.
 - The 2026 startup stays unnamed.
@@ -67,7 +67,7 @@ Content comes from the LinkedIn profile, `docs/portfolio-plan.md` and dates the 
 - Maintain responsiveness for mobile and desktop.
 - Preserve dark/light theme support.
 - No hide-until-scroll animations: all content must be visible in the static HTML. Keep motion to small hover and transition effects, and respect reduced-motion settings.
-- Sections are server components; only `Navigation.tsx` is a client component. Prefer native HTML (such as `<details>`) over client state.
+- Page sections are server components. The only client components are `Navigation.tsx`, `CommandPalette.tsx`, `BlueprintMode.tsx`, `PrintButton.tsx` and `theme-provider.tsx`. Prefer native HTML (such as `<details>`) over client state.
 - Use the CSS variables and component classes in `src/app/globals.css` (`.card`, `.tag`, `.btn-primary`, `.section-title`) rather than one-off colours.
 - Reuse existing visual patterns before introducing new ones.
 - Avoid generic filler content and placeholder percentages unless they are meaningful.

@@ -28,18 +28,18 @@ Legend: **[me]** = needs something from Mrigank first.
 ## Content
 
 - [ ] "What I'd do differently" section for each case study. **[me]** in your own words.
-- [ ] Quote 2–3 LinkedIn recommendations. **[me]** OK from each recommender.
+- [x] Quote 2–3 LinkedIn recommendations (two in `profile.recommendations`).
 - [x] Optional case study: internal PaaS for microservices at Tech Mahindra.
-- [ ] Case study on the agentic SDLC / code knowledge work, as a pattern only. **[me]** written approval from Comviva first.
+- [ ] On hold: case study on the agentic SDLC / code knowledge work. Don't start or draft it until the owner says so.
 - [ ] Showcase the open-source cross-service impact-analysis project and its benchmark. **[me]** once it's public.
 - [ ] Remove the "Beyond one repo — Starting soon" entry once part 1 is on Medium (the feed then lists parts automatically).
 - [x] New work-led resume (no titles, no years, no phone number) at `/resume/`, generated from the site data, with a "Save as PDF" button; linked from the hero.
-- [ ] Confirm exact periods for Capgemini and the early-career years. **[me]**
+- [x] Exact timeline periods, from LinkedIn.
 - [ ] *Work with me* section (built in the plan, switched off). **[me]** when outside work is approved.
 
 ## Domain and ops
 
-- [ ] Redirect `migbuilds.com` and `www.migbuilds.com` to the portfolio with a Cloudflare Redirect Rule (the bare domain doesn't respond today).
+- [x] Redirect `migbuilds.com` and `www.migbuilds.com` to the portfolio with a Cloudflare Redirect Rule (301, keeps path and query).
 - [ ] Commit `src/data/medium-feed.json` after local builds now and then, so articles older than Medium's ~10-item feed stay in the repo.
 - [ ] Check Search Console in a week: sitemap status "Success", 6+ pages indexed.
 

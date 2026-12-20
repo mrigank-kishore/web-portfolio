@@ -1,7 +1,7 @@
 // Single source of truth for site content.
 // Rules (see docs/portfolio-plan.md): judge by the work, not by titles or years.
 // No job titles in the timeline, no years-of-experience figure, and every number
-// must come from LinkedIn or the resume. Periods are year ranges until confirmed.
+// must come from LinkedIn or the resume. Periods are the LinkedIn dates.
 
 export interface TimelineItem {
   organisation: string
@@ -52,6 +52,12 @@ export interface Certification {
   name: string
   issuer: string
   dates: string
+}
+
+export interface Recommendation {
+  quote: string
+  name: string
+  context: string
 }
 
 export const profile = {
@@ -152,14 +158,14 @@ export const profile = {
   timeline: [
     {
       organisation: 'Comviva',
-      period: '2026 – now',
+      period: 'Nov 2026 – now',
       summary:
         'Building an agentic SDLC platform: AI agents grounded in an engineering knowledge graph, automating delivery from requirements to deployment.',
       achievements: [],
     },
     {
       organisation: 'Early-stage startup (traffic AI)',
-      period: '2026',
+      period: 'Aug – Oct 2026',
       summary:
         'Took an AI-powered traffic-surveillance concept from product vision to working MVPs, combining product strategy, architecture and hands-on engineering.',
       achievements: [
@@ -172,7 +178,7 @@ export const profile = {
     },
     {
       organisation: 'First Advantage (Sterling)',
-      period: '2019 – 2026',
+      period: 'Mar 2019 – Jun 2026',
       summary:
         'Cloud architecture across AWS and Azure for a global background and identity verification company: platforms, migrations, data and the first GenAI work.',
       achievements: [
@@ -187,7 +193,7 @@ export const profile = {
     },
     {
       organisation: 'Tech Mahindra',
-      period: '2017 – 2019',
+      period: 'Oct 2017 – Mar 2019',
       summary:
         'Led an internal PaaS for building and deploying microservices on AWS, and architected cloud-native work for telecom clients.',
       achievements: [
@@ -199,7 +205,7 @@ export const profile = {
     },
     {
       organisation: 'Capgemini',
-      period: 'Until 2017',
+      period: 'Jun 2012 – Oct 2017',
       summary:
         'Solution architecture for the digital transformation service line, on the IBM technology stack.',
       achievements: [
@@ -211,7 +217,7 @@ export const profile = {
     },
     {
       organisation: 'Wipro, Patni & IBM',
-      period: 'From 2008',
+      period: 'Dec 2007 – Feb 2012',
       summary:
         'Enterprise portals and integrations, from developer to subject-matter expert.',
       achievements: [
@@ -278,5 +284,19 @@ export const profile = {
     { name: 'AWS Certified Solutions Architect – Associate', issuer: 'Amazon Web Services', dates: '2020, expired 2023' },
     { name: 'IBM Certified Application Developer – Cloud Platform V1', issuer: 'IBM', dates: '2016' },
   ] as Certification[],
+  // Short, exact quotes from LinkedIn. Public on the profile, so no separate OK is needed (owner's decision, Dec 2026).
+  // While this is empty, the "What colleagues say" section is hidden.
+  recommendations: [
+    {
+      quote: 'Mrigank’s decision-making skills are exemplary—always thoughtful, well-informed, and reliable.',
+      name: 'Prashant Shandilya',
+      context: 'Worked on the same team · LinkedIn, December 2024',
+    },
+    {
+      quote: 'Mrigank has unique way of solving problems and bring innovation in his solution.',
+      name: 'Amit M Gawande',
+      context: 'Worked on the same team · LinkedIn, January 2019',
+    },
+  ] as Recommendation[],
   education: 'BCA, West Bengal University of Technology (2004 – 2007)',
 }

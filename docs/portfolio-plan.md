@@ -133,7 +133,7 @@ Periods are year ranges. Resume and LinkedIn disagree on some dates, so each per
 - **Show:** Databricks Academy Accreditation – AWS Databricks Platform Architect (May 2026); Databricks Fundamentals (May 2026); Data Science Specialization, IIT Roorkee (2021); IBM Certified Application Developer – Cloud Platform (2016).
 - **AWS Certified Solutions Architect – Associate:** issued 2020, expired 2023. Show it with those dates or drop it; never present it as current.
 - Add new certifications only once they're passed.
-- **Recommendations:** 6 received on LinkedIn. Quote 2–3 short ones, with each recommender's OK.
+- **Recommendations:** 6 received on LinkedIn. Quote 2–3 short ones; they're public, so no separate OK is needed.
 
 ### Work with me (built, switched off)
 
@@ -178,5 +178,5 @@ Formats ready for later, with no pricing: advisory session, architecture or cost
 1. **Role line:** A, B or C in section 2 (A recommended)?
 2. **Periods:** confirm the start and end years in the timeline, especially Capgemini and the early-career years.
 3. **Startup demo:** may the site show demo clips or screenshots, or diagrams only?
-4. **Recommendations:** OK to quote 2–3 LinkedIn recommendations, after asking the people who wrote them?
+4. **Recommendations:** decided, quote 2–3 short ones from the public LinkedIn profile.
 5. **Resume PDF:** regenerate it now in the work-led style, as part of Phase 0?
