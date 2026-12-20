@@ -14,7 +14,8 @@ export interface Source {
   text: string
 }
 
-const CURRENT_WORK = /agentic SDLC|knowledge graph/i
+const CURRENT_EMPLOYER = 'Comviva'
+const CURRENT_WORK = /engineering knowledge|agentic SDLC|knowledge graph/i
 const withoutCurrentWork = (text: string) =>
   text
     .replace(/\.$/, '')
@@ -65,7 +66,7 @@ export function assistantSources(): Source[] {
         profile.summary,
         ...profile.strengths,
         ...profile.timeline.map((item) =>
-          CURRENT_WORK.test(item.summary)
+          item.organisation === CURRENT_EMPLOYER
             ? `${item.organisation}, ${item.period}: current work, not covered by this assistant.`
             : `${item.organisation}, ${item.period}: ${item.summary} ${item.achievements.join(' ')}`,
         ),

@@ -41,7 +41,7 @@ Whichever is chosen, the page `<title>` and metadata carry the searchable terms:
 
 **Value line (draft):** From a first MVP to platforms used by 40+ engineering teams, I design and build products, platforms, data and AI systems that hold up in production.
 
-**Status line:** Now: building an agentic SDLC platform at Comviva, with AI agents grounded in an engineering knowledge graph.
+**Status line:** Now: building an engineering knowledge platform at Comviva that helps AI agents understand large software systems.
 
 **Proof strip (work only, no years):** 500+ microservices moved to AWS · up to 80% cloud cost cut · 40+ teams on one platform · TB-scale data in minutes, not hours · 4 working AI MVPs in 3 months
 
@@ -52,7 +52,7 @@ Four pillars, each backed by evidence:
 | Products from zero to one | Product strategy, build-vs-buy, MVPs, first hires | Traffic-AI startup: vision to 4 working MVPs; product leader for an internal PaaS at Tech Mahindra; early portals for the Government of India and Airtel |
 | Platforms that scale and stay governed | Landing zones, IDPs and golden paths, Kubernetes, policy-as-code, FinOps | Multi-cloud platform for 40+ teams; IDP work at First Advantage and Tech Mahindra |
 | Modernisation and cost | Migration waves, multi-region active-active, resilience, cost | 500+ microservices to AWS in 12 months; up to 80% cost cut |
-| Data and AI in production | Real-time data, RAG, agents, MCP, evals, edge and air-gapped AI | TB-scale data platform for 15+ teams; enterprise RAG assistant; visual AI at the edge; agentic SDLC platform; two public AI repos |
+| Data and AI in production | Real-time data, RAG, agents, MCP, evals, edge and air-gapped AI | TB-scale data platform for 15+ teams; enterprise RAG assistant; visual AI at the edge; engineering knowledge platform for AI agents; two public AI repos |
 
 **How I work** (one line under the pillars): hands-on from architecture to code, with pre-sales, client workshops, writing, mentoring and hiring alongside.
 
@@ -121,7 +121,7 @@ Periods are year ranges. Resume and LinkedIn disagree on some dates, so each per
 
 | Period | Organisation | What I built or led |
 | --- | --- | --- |
-| 2026 – now | Comviva | An agentic SDLC platform: AI agents grounded in an engineering knowledge graph, from requirements to deployment |
+| 2026 – now | Comviva | An engineering knowledge platform for AI-assisted software development |
 | 2026 | Stealth startup, traffic AI | Product strategy and architecture, then 4 working MVPs built hands-on: number-plate recognition, visual AI incident detection, video platform, WhatsApp video Q&A. Air-gapped edge-to-cloud design; recruited and led the first engineers |
 | 2019 – 2026 | First Advantage (Sterling) | Multi-cloud platform for 40+ teams; 500+ microservices moved to AWS with up to 80% cost cut; multi-region active-active; TB-scale real-time data platform; enterprise RAG assistant |
 | 2017 – 2019 | Tech Mahindra | Product lead for an internal PaaS for microservices on AWS; architecture for Telia, Verizon and AT&T; pre-sales |

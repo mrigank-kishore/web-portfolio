@@ -32,7 +32,7 @@ Legend: **[me]** = needs something from Mrigank first.
 - [ ] "What I'd do differently" section for each case study. **[me]** in your own words.
 - [x] Quote 2–3 LinkedIn recommendations (three in `profile.recommendations`).
 - [x] Optional case study: internal PaaS for microservices at Tech Mahindra.
-- [ ] On hold: case study on the agentic SDLC / code knowledge work. Don't start or draft it until the owner says so.
+- [ ] On hold: case study on the Comviva engineering knowledge platform. Don't start or draft it until the owner says so. (The short resume entry was updated on 20 Dec 2026.)
 - [ ] Deploy the Worker change that tells Mig which page the visitor is on (`npm run deploy:ask`).
 - [ ] Showcase the open-source cross-service impact-analysis project and its benchmark. **[me]** once it's public.
 - [ ] Remove the "Beyond one repo — Starting soon" entry once part 1 is on Medium (the feed then lists parts automatically).

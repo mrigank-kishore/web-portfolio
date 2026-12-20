@@ -67,7 +67,7 @@ export const profile = {
   tagline:
     'From a first MVP to platforms used by 40+ engineering teams, I design and build products, platforms, data and AI systems that hold up in production.',
   status:
-    'Now: building an agentic SDLC platform at Comviva, with AI agents grounded in an engineering knowledge graph.',
+    'Now: building an engineering knowledge platform at Comviva that helps AI agents understand large software systems.',
   location: 'Pune, India',
   email: 'mrigank.online@gmail.com',
   linkedin: 'https://linkedin.com/in/mrvarma',
@@ -126,7 +126,7 @@ export const profile = {
       title: 'Data and AI in production',
       summary: 'Real-time data and AI systems that work beyond the demo.',
       problems: ['Data that arrives too late to act on', 'Taking RAG and agents from prototype to production', 'AI that must run on-prem or air-gapped'],
-      evidence: 'TB-scale real-time data platform for 15+ teams; enterprise RAG assistant; visual AI at the edge; an agentic SDLC platform.',
+      evidence: 'TB-scale real-time data platform for 15+ teams; enterprise RAG assistant; visual AI at the edge; an engineering knowledge platform for AI agents.',
       skills: ['RAG', 'AI agents', 'LangGraph', 'Azure OpenAI', 'Computer vision', 'Spark', 'Redshift', 'Data lakes'],
     },
   ] as Pillar[],
@@ -160,8 +160,12 @@ export const profile = {
       organisation: 'Comviva',
       period: 'Nov 2026 – now',
       summary:
-        'Building an agentic SDLC platform: AI agents grounded in an engineering knowledge graph, automating delivery from requirements to deployment.',
-      achievements: [],
+        'Designed the architecture of an engineering knowledge platform for AI-assisted software development, and built the first version myself. It connects source code, APIs, events and documentation, so AI agents can find how a system works and what a change affects.',
+      achievements: [
+        'Built code analysis that extracts entry points, call graphs, API contracts and event flows directly from source, not from an LLM’s guess.',
+        'Combined code search, semantic search and a relational knowledge model, kept up to date by automated pipelines.',
+        'Opened it to AI assistants through an MCP server, now available to subject experts for evaluation.',
+      ],
     },
     {
       organisation: 'Early-stage startup (traffic AI)',

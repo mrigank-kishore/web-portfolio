@@ -150,8 +150,8 @@
     --paper: #fff;
     --ink: #111;
     --mute: #333;
-    font-size: 10.5pt;
-    line-height: 1.36;
+    font-size: 10.2pt;
+    line-height: 1.33;
   }
 
   .site:has(.resume) .top-bar,

@@ -22,7 +22,7 @@ enterprise engineering leaders, and the engineering community, and later for con
   and AI in production.
 - Current work is shown as "now", not as where everything leads.
 - Every number comes from a public source (LinkedIn or the resume) and says what it measures.
-- Current-employer work (Comviva) is described as a pattern only, with no product, repo or customer names
+- Current-employer work (Comviva) is described as a pattern only, with no product, repo or customer names and no internal numbers
   and no internal numbers, until written approval.
 - The 2026 startup stays unnamed ("early-stage startup, traffic AI").
 - No phone number on the site or in any published resume.
@@ -56,7 +56,7 @@ enterprise engineering leaders, and the engineering community, and later for con
 
 | Period | Organisation | Work |
 | --- | --- | --- |
-| Nov 2026 – now | Comviva | Building an agentic SDLC platform: AI agents grounded in an engineering knowledge graph, from requirements to deployment |
+| Nov 2026 – now | Comviva | Engineering knowledge platform for AI-assisted software development: connects source code, APIs, events and documentation for AI agents. First version built; available to subject experts for evaluation |
 | Aug – Oct 2026 | Early-stage startup, traffic AI (freelance) | Product strategy, architecture and hands-on build: 4 MVPs (number-plate recognition, visual AI incident detection with NVIDIA Cosmos Reason 2B, video platform, WhatsApp video Q&A); air-gapped, IoT-enabled edge-to-cloud design; campus recruitment |
 | Mar 2019 – Jun 2026 | First Advantage (Sterling) | Multi-cloud platform for 40+ teams; 500+ microservices to AWS in 12 months with up to 80% cost reduction; multi-region active-active; TB-scale real-time data platform (15+ teams, 5–10 min latency); RAG assistant on Azure OpenAI and AI Search; IDP; architecture governance |
 | Oct 2017 – Mar 2019 | Tech Mahindra | Product lead for an internal PaaS for microservices on AWS; architecture for Telia, Verizon, AT&T; pre-sales |
