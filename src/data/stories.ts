@@ -1,4 +1,5 @@
-// The home page's stories: what the problem was, the one decision that mattered, and what happened.
+// The stories: what the problem was, the one decision that mattered, and what happened.
+// The home page tells them in full. Each case study opens with the drawing of its own.
 // Same rules as profile.ts: every fact comes from LinkedIn or the resume, with no employer-internal numbers.
 // Each story is the short version of a case study (case-studies.ts), so change the two together.
 //
@@ -14,7 +15,7 @@ export interface Beat {
 }
 
 export interface Story {
-  /** Which scene plays it (components/home/scenes.ts). */
+  /** Which scene plays it (components/story/scenes.ts). */
   id: string
   /** Its case study. */
   slug: string
@@ -136,6 +137,8 @@ export const shortStories: Story[] = [
     beats: [],
   },
 ]
+
+export const getStory = (slug: string) => [...stories, ...shortStories].find((story) => story.slug === slug)!
 
 // The career staircase: what was added to the work, and where. Dates are the LinkedIn ones, as year-month.
 export const careerSteps = [

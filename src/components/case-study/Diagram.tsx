@@ -1,5 +1,5 @@
-// A tiny SVG kit for architecture diagrams.
-// Everything is drawn with the site's CSS variables, so diagrams follow the light/dark theme.
+// The architecture diagrams, and the small kit they are drawn with.
+// Their colours are in case-study.css, so they follow the light/dark theme.
 // Diagrams are generic by rule: no employer names, products or screenshots.
 
 import type { ReactNode } from 'react'
@@ -15,34 +15,20 @@ interface BoxProps {
   accent?: boolean
 }
 
+const TITLE = 22
+const LINE = 19
+
+/** A box. With `accent` it is solid: the part that was designed and built here. */
 function Box({ x, y, w, h, title, lines = [], accent = false }: BoxProps) {
-  const lineHeight = 18
-  const blockHeight = 20 + lines.length * lineHeight
-  const top = y + (h - blockHeight) / 2 + 14
+  const top = y + (h - TITLE - lines.length * LINE) / 2 + 16
   return (
-    <g>
-      <rect
-        x={x}
-        y={y}
-        width={w}
-        height={h}
-        rx={12}
-        fill={accent ? 'var(--accent-soft)' : 'var(--surface)'}
-        stroke={accent ? 'var(--accent)' : 'var(--text-muted)'}
-        strokeWidth={1.5}
-      />
-      <text x={x + w / 2} y={top} textAnchor="middle" fontSize={15} fontWeight={600} fill="var(--text-primary)">
+    <g className={accent ? 'box solid' : 'box'}>
+      <rect x={x} y={y} width={w} height={h} rx={5} />
+      <text x={x + w / 2} y={top} className="name">
         {title}
       </text>
       {lines.map((line, i) => (
-        <text
-          key={line}
-          x={x + w / 2}
-          y={top + 22 + i * lineHeight}
-          textAnchor="middle"
-          fontSize={12.5}
-          fill="var(--text-secondary)"
-        >
+        <text key={line} x={x + w / 2} y={top + TITLE + i * LINE}>
           {line}
         </text>
       ))}
@@ -50,42 +36,29 @@ function Box({ x, y, w, h, title, lines = [], accent = false }: BoxProps) {
   )
 }
 
-function Group({ x, y, w, h, label }: { x: number; y: number; w: number; h: number; label: string }) {
+/** A boundary around other boxes. One inside another is `inner`. */
+function Group({ x, y, w, h, label, inner }: { x: number; y: number; w: number; h: number; label: string; inner?: boolean }) {
   return (
-    <g>
-      <rect x={x} y={y} width={w} height={h} rx={16} fill="none" stroke="var(--text-muted)" strokeDasharray="6 6" />
-      <text x={x + 16} y={y + 24} fontSize={12.5} fontWeight={600} fill="var(--text-muted)" letterSpacing={1}>
-        {label.toUpperCase()}
+    <g className={inner ? 'group inner' : 'group'}>
+      <rect x={x} y={y} width={w} height={h} rx={8} />
+      <text x={x + 20} y={y + 27}>
+        {label}
       </text>
     </g>
   )
 }
 
-function Arrow({ x1, y1, x2, y2, label }: { x1: number; y1: number; x2: number; y2: number; label?: string }) {
-  return (
-    <g>
-      <line x1={x1} y1={y1} x2={x2} y2={y2} stroke="var(--accent)" strokeWidth={2} markerEnd="url(#arrowhead)" />
-      {label && (
-        <text
-          x={(x1 + x2) / 2}
-          y={(y1 + y2) / 2 - 8}
-          textAnchor="middle"
-          fontSize={12}
-          fill="var(--text-secondary)"
-        >
-          {label}
-        </text>
-      )}
-    </g>
-  )
+function Arrow({ x1, y1, x2, y2 }: { x1: number; y1: number; x2: number; y2: number }) {
+  return <path d={`M${x1} ${y1}L${x2} ${y2}`} className="arrow" markerEnd="url(#arrowhead)" />
 }
 
-function Svg({ title, children, height }: { title: string; children: ReactNode; height: number }) {
+/** The viewBox ends where the drawing does, so that a diagram lines up with the text around it. */
+function Svg({ title, viewBox, children }: { title: string; viewBox: string; children: ReactNode }) {
   return (
-    <svg viewBox={`0 0 880 ${height}`} role="img" aria-label={title} className="w-full h-auto" fontFamily="var(--font-sans), system-ui, sans-serif">
+    <svg viewBox={viewBox} role="img" aria-label={title}>
       <defs>
-        <marker id="arrowhead" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-          <path d="M 0 0 L 10 5 L 0 10 z" fill="var(--accent)" />
+        <marker id="arrowhead" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="15" markerHeight="15" markerUnits="userSpaceOnUse" orient="auto">
+          <path d="M0 0L10 5L0 10z" />
         </marker>
       </defs>
       {children}
@@ -95,7 +68,7 @@ function Svg({ title, children, height }: { title: string; children: ReactNode; 
 
 function EdgeAiDiagram() {
   return (
-    <Svg title="Edge-AI traffic platform architecture" height={430}>
+    <Svg title="Edge-AI traffic platform architecture" viewBox="10 10 867 411">
       <Group x={10} y={10} w={860} h={300} label="Air-gapped deployment" />
       <Box x={30} y={110} w={170} h={110} title="Roadside devices" lines={['Cameras', 'IoT sensors']} />
       <Box x={250} y={90} w={190} h={150} title="Edge AI" lines={['Number-plate recognition', 'Vehicle classification', 'Incident detection']} accent />
@@ -110,38 +83,44 @@ function EdgeAiDiagram() {
       <Arrow x1={600} y1={180} x2={648} y2={250} />
       <Box x={560} y={340} w={290} h={80} title="Responders" lines={['WhatsApp alerts, evidence and video Q&A']} />
       {/* Alerts and evidence go from the command centre to responders */}
-      <path d="M 850 85 L 862 85 L 862 380 L 854 380" fill="none" stroke="var(--accent)" strokeWidth={2} markerEnd="url(#arrowhead)" />
+      <path d="M850 85H875V380H852" className="arrow" markerEnd="url(#arrowhead)" />
     </Svg>
   )
 }
 
 function MigrationDiagram() {
   return (
-    <Svg title="Cloud migration architecture" height={400}>
+    <Svg title="Cloud migration architecture" viewBox="19 10 851 380">
       <Box x={20} y={70} w={170} h={90} title="On-premises" lines={['Data centres']} />
       <Box x={20} y={230} w={170} h={90} title="Azure" lines={['Existing workloads']} />
-      <Arrow x1={190} y1={115} x2={278} y2={180} label="" />
+      <Arrow x1={190} y1={115} x2={278} y2={180} />
       <Arrow x1={190} y1={275} x2={278} y2={215} />
-      <text x={215} y={200} textAnchor="middle" fontSize={12} fill="var(--text-secondary)">500+</text>
-      <text x={215} y={216} textAnchor="middle" fontSize={12} fill="var(--text-secondary)">services</text>
+      <text x={224} y={192}>
+        500+
+      </text>
+      <text x={224} y={210}>
+        services
+      </text>
       <Group x={280} y={10} w={590} h={380} label="AWS, multi-account" />
       <Box x={300} y={50} w={550} h={60} title="Hub: shared networking, central ingress and egress" accent />
-      <Group x={300} y={130} w={265} h={240} label="Region A" />
-      <Group x={585} y={130} w={265} h={240} label="Region B" />
+      <Group x={300} y={130} w={265} h={240} label="Region A" inner />
+      <Group x={585} y={130} w={265} h={240} label="Region B" inner />
       <Box x={320} y={170} w={225} h={80} title="Microservices" lines={['Active']} />
       <Box x={605} y={170} w={225} h={80} title="Microservices" lines={['Active']} />
       <Box x={320} y={270} w={225} h={80} title="Data and cache" lines={['Redis, CDN']} />
       <Box x={605} y={270} w={225} h={80} title="Data and cache" lines={['Redis, CDN']} />
-      <Arrow x1={545} y1={210} x2={603} y2={210} />
-      <Arrow x1={605} y1={220} x2={547} y2={220} />
-      <text x={575} y={200} textAnchor="middle" fontSize={11} fill="var(--text-secondary)">DR</text>
+      <Arrow x1={545} y1={204} x2={603} y2={204} />
+      <Arrow x1={605} y1={226} x2={547} y2={226} />
+      <text x={575} y={189}>
+        DR
+      </text>
     </Svg>
   )
 }
 
 function PlatformDiagram() {
   return (
-    <Svg title="Internal developer platform and landing zones" height={420}>
+    <Svg title="Internal developer platform and landing zones" viewBox="19 19 842 392">
       <Box x={20} y={20} w={840} h={70} title="40+ product teams" lines={['Ship through golden paths, not tickets']} />
       <Arrow x1={440} y1={90} x2={440} y2={118} />
       <Box x={20} y={120} w={840} h={80} title="Internal developer platform" lines={['Self-service infrastructure · CI/CD templates · onboarding']} accent />
@@ -159,7 +138,7 @@ function PlatformDiagram() {
 
 function DataPlatformDiagram() {
   return (
-    <Svg title="Real-time data platform architecture" height={300}>
+    <Svg title="Real-time data platform architecture" viewBox="9 89 862 172">
       <Box x={10} y={90} w={150} h={110} title="Source systems" lines={['Applications', 'Databases']} />
       <Box x={200} y={90} w={160} h={110} title="Capture" lines={['Change capture', 'Streaming']} accent />
       <Box x={400} y={90} w={150} h={110} title="Process" lines={['Transform', 'Validate']} />
@@ -169,7 +148,7 @@ function DataPlatformDiagram() {
       <Arrow x1={360} y1={145} x2={398} y2={145} />
       <Arrow x1={550} y1={145} x2={588} y2={145} />
       <Arrow x1={720} y1={145} x2={758} y2={145} />
-      <text x={440} y={250} textAnchor="middle" fontSize={14} fontWeight={600} fill="var(--accent)">
+      <text x={440} y={252} className="name">
         Around 4 hours → 5–10 minutes, TB-scale daily
       </text>
     </Svg>
@@ -178,7 +157,7 @@ function DataPlatformDiagram() {
 
 function RagDiagram() {
   return (
-    <Svg title="Enterprise RAG assistant architecture" height={360}>
+    <Svg title="Enterprise RAG assistant architecture" viewBox="10 10 860 340">
       <Group x={10} y={10} w={420} h={170} label="Ingestion" />
       <Box x={30} y={60} w={160} h={100} title="Enterprise" lines={['documents']} />
       <Box x={240} y={60} w={170} h={100} title="Prepare and index" lines={['For retrieval']} />
@@ -200,7 +179,7 @@ function RagDiagram() {
 
 function PaasDiagram() {
   return (
-    <Svg title="Internal PaaS for microservices" height={320}>
+    <Svg title="Internal PaaS for microservices" viewBox="9 20 862 280">
       <Box x={10} y={110} w={150} h={100} title="Product teams" lines={['Many tenants']} />
       <Group x={200} y={20} w={420} h={280} label="Internal PaaS" />
       <Box x={225} y={70} w={170} h={90} title="Multi-tenant CI/CD" lines={['Build, test, package']} accent />
@@ -227,11 +206,11 @@ const diagrams: Record<DiagramId, () => JSX.Element> = {
 export default function Diagram({ id, caption }: { id: DiagramId; caption: string }) {
   const Component = diagrams[id]
   return (
-    <figure className="card overflow-x-auto">
-      <div className="min-w-[640px]">
+    <figure className="diagram">
+      <div>
         <Component />
       </div>
-      <figcaption className="mt-4 text-sm text-[var(--text-muted)]">{caption}</figcaption>
+      <figcaption>{caption}</figcaption>
     </figure>
   )
 }
