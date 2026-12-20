@@ -6,9 +6,10 @@ Legend: **[me]** = needs something from Mrigank first.
 
 ## Quick fixes
 
-- [x] Add a favicon and a small "MV" monogram (teal), also used next to the name in the nav. `/favicon.ico` currently returns 404.
+- [x] Add a favicon and a small "MV" monogram. It's navy on orange since the new look.
 - [ ] Add a professional photo, in About or the hero. **[me]** send the photo.
-- [ ] Give the case-study, resume and 404 pages the new home page's look. **[me]** decide.
+- [x] Give the case-study, resume and 404 pages, and the social preview images, the new home page's look.
+- [ ] Delete the previous design's unused components, styles and fonts (listed in `AGENTS.md`). **[me]** decide.
 - [x] Shorten the Work cards on the home page to outcome + one line + link, now that case-study pages exist (the full problem/solution text lives on the case-study page).
 - [x] Fix the hero proof strip being read twice by screen readers (the strip was removed; the metro map carries the numbers).
 
@@ -46,6 +47,7 @@ Legend: **[me]** = needs something from Mrigank first.
 
 ## Done
 
+- [x] One look on every page: case studies open with their drawing from the home page, the resume prints on two sheets, and the 404 page is "still an idea".
 - [x] Home page rebuilt around stories: six systems as drawings that play from idea to running, can be dragged, and work on phones. It replaces the metro-map hero; the old components are kept but unused.
 - [x] Metro theme through the whole site: a line colour per area of work, the timeline and case studies as routes, clearer dark theme.
 

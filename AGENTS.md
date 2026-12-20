@@ -19,7 +19,9 @@ This repository contains a statically exported Next.js 14 portfolio site for Mri
 - `src/app/`
   - App shell, metadata, global styles, and the home page entrypoint.
 - `src/components/`
-  - Shared components, and the home page in `home/`.
+  - `site/`: what every page shares, which is the top bar, the closing section, and the colours and type (`site.css`).
+  - `story/`: the drawings and the player that moves them.
+  - `home/`, `case-study/`, `resume/` and `not-found/`: one folder per kind of page, each with its own style sheet.
 - `src/data/profile.ts`
   - Main in-app profile content source used by the UI.
 - `REQUIREMENTS.md`
@@ -33,25 +35,26 @@ This repository contains a statically exported Next.js 14 portfolio site for Mri
 
 ## Case Studies, SEO and Analytics
 - Case studies live in `src/data/case-studies.ts` and render at `/work/<slug>/`. A project card links to its case study only when one exists.
-- Diagrams are SVG in `src/components/diagrams/Diagram.tsx`, drawn with the theme's CSS variables. Keep them generic: no employer names, products or screenshots.
-- Social preview images are generated into `public/og/` by `scripts/generate-og.mjs` before every build (`prebuild`). They're build output and are gitignored. The script needs Node 22.18+.
+- Each one opens with its drawing from the home page, so it needs a story in `src/data/stories.ts` with the same slug.
+- Architecture diagrams are SVG in `src/components/case-study/Diagram.tsx`, drawn with the theme's CSS variables. Keep them generic: no employer names, products or screenshots.
+- Social preview images are generated into `public/og/` by `scripts/generate-og.mjs` before every build (`prebuild`). They're build output and are gitignored. `scripts/drawings.mjs` runs the site's own drawing components and reads its style sheets, so previews follow the pages. The image renderer knows only simple CSS, so look at the images after changing a drawing or `story.css`. Needs Node 22.18+.
 - `src/app/sitemap.ts` and `robots.ts` list every page; add new routes there.
 - Analytics is GoatCounter (cookie-less), switched on by `site.analytics.goatcounterCode` in `src/data/site.ts`. An empty value turns it off.
 - Published Medium articles come from `src/data/medium-feed.json`, refreshed by `scripts/fetch-writing.mjs` before every build and by the weekly scheduled CI run. The script keeps older articles and leaves the file alone if Medium can't be reached. Only upcoming or non-Medium writing goes in `profile.writing`.
 - Don't write "what I'd do differently" sections for the owner: that has to be in their own words.
 
-## Home Page, Personality and Build Data
-- The home page lives in `src/components/home/`, with its words in `src/data/stories.ts` and its styles in `home.css`. Each system is a drawing that stands on one orange line: an outline is still an idea, a solid shape is running.
+## Look, Stories, Personality and Build Data
+- Every page is wrapped in `src/components/site/Page.tsx`. Its colours are the variables at the top of `site.css`, for light, dark and blueprint mode.
+- Next.js doesn't keep the order in which style sheets are imported. A rule that overrides one in `site.css` or `story.css` has to be more specific, so start it with `.site`.
+- Each system is a drawing that stands on one orange line: an outline is still an idea, a solid shape is running. The words are in `src/data/stories.ts` and the drawings in `src/components/story/`. The home page and the case studies use the same ones.
 - Drawings are server-rendered finished. `StoryPlayer.tsx` then rewinds each one, plays it once while it is in view, and lets people drag the handle, use the arrow keys or press a caption (`engine.ts`). What moves is in `scenes.ts`, and the numbers the server and browser share are in `geometry.ts`. With reduced motion or no scripts, the drawings stay finished.
-- The previous home page (`Hero`, `MetroMap`, `Work`, `WhatIDo`, `Labs`, `Writing`, `About` and `AskMyWork` in `src/components/`) is kept but not used. The line colours below still apply to the case studies.
-- The previous hero is a metro map (`src/components/MetroMap.tsx`) drawn from `src/data/metro.ts`: lines are areas of work, stations are real work and link to evidence, and every line ends at "In production". Current work is a station marked `now`, never the terminus. Phones get the list version.
-- Each area of work keeps its line colour everywhere (map, *What I do*, Work rows, case-study routes): use `lineColor()` from `metro.ts` and the `--line-*` variables. Line colours are for lines and markers, never text; teal `--accent` stays for links, buttons and "now".
+- The previous design is kept but not used: `About`, `AskMyWork`, `Contact`, `Footer`, `Hero`, `Labs`, `MetroMap`, `Monogram`, `Navigation`, `WhatIDo`, `Work` and `Writing` directly in `src/components/`, `src/data/metro.ts`, and most of `globals.css` (teal accent, line colours, `.card`). Don't build on it.
 - `CommandPalette.tsx` (Ctrl/⌘ + K) and `BlueprintMode.tsx` (Konami code) are client components. Blueprint mode labels anything with a `data-bp` attribute; add one to new sections.
 - `src/data/activity.json` ("Last shipped" and build date) and `src/data/medium-feed.json` are refreshed by scripts before every build. `public/favicon.ico` and `public/og/` are generated, not committed.
-- `/resume/` is generated from the same data; keep it free of titles, years and the phone number.
+- `/resume/` is generated from the same data; keep it free of titles, years and the phone number. It prints as a plain white document on two sheets, so check the print preview after changing it.
 
 ## Source Of Truth
-Site content lives in `src/data/`: `profile.ts` is the main source, with case-study pages in `case-studies.ts`, the home page stories in `stories.ts`, the menu in `site.ts` and the metro lines in `metro.ts`. The same facts can appear in more than one of these, so update them together.
+Site content lives in `src/data/`: `profile.ts` is the main source, with case-study pages in `case-studies.ts`, the stories in `stories.ts` and the menu in `site.ts`. The same facts can appear in more than one of these, so update them together.
 
 Content comes from the LinkedIn profile, `docs/portfolio-plan.md` and dates the owner has confirmed. The old resume PDF was removed because it was out of date. Its work-led replacement is the generated `/resume/` page.
 
@@ -70,9 +73,9 @@ Content comes from the LinkedIn profile, `docs/portfolio-plan.md` and dates the 
 ## UI Rules
 - Maintain responsiveness for mobile and desktop.
 - Preserve dark/light theme support.
-- No hide-until-scroll animations: all content must be visible in the static HTML. Keep motion to the home page stories and small hover and transition effects, and respect reduced-motion settings.
-- Page sections are server components. The only client components are `Navigation.tsx`, `CommandPalette.tsx`, `BlueprintMode.tsx`, `AskMyWork.tsx`, `PrintButton.tsx`, `theme-provider.tsx`, and in `home/`: `Header.tsx`, `Ask.tsx`, `StoryPlayer.tsx` and `drawings/Bill.tsx`. Prefer native HTML (such as `<details>`) over client state.
-- Use the CSS variables and component classes in `src/app/globals.css` (`.card`, `.tag`, `.btn-primary`, `.section-title`) rather than one-off colours.
+- No hide-until-scroll animations: all content must be visible in the static HTML. Keep motion to the stories and small hover and transition effects, and respect reduced-motion settings.
+- Page sections are server components. The only client components in use are `CommandPalette.tsx`, `BlueprintMode.tsx`, `PrintButton.tsx`, `theme-provider.tsx`, `site/Header.tsx`, `home/Ask.tsx`, `story/StoryPlayer.tsx` and `story/drawings/Bill.tsx`. Prefer native HTML (such as `<details>`) over client state.
+- Use the CSS variables and classes in `src/components/site/site.css` (`.pad`, `.btn`, `.soft`, `.dotted`, `.idea`) rather than one-off colours. Orange is for the line, whatever it has reached, and the closing section.
 - Reuse existing visual patterns before introducing new ones.
 - Avoid generic filler content and placeholder percentages unless they are meaningful.
 

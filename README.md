@@ -5,8 +5,8 @@ Source for [portfolio.migbuilds.com](https://portfolio.migbuilds.com/), a work-l
 ## What's on the site
 
 - **Home page** (`/`): six systems told as drawings that play, the "Ask my work" assistant, recommendations, career, open source, writing and contact.
-- **Case studies** (`/work/<slug>/`): the problem, approach, architecture diagram and outcome for each piece of work.
-- **Resume** (`/resume/`): generated from the same data as the site, with a "Save as PDF" button.
+- **Case studies** (`/work/<slug>/`): the drawing from the home page, then the problem, approach, architecture diagram and outcome for each piece of work.
+- **Resume** (`/resume/`): generated from the same data as the site, with a "Save as PDF" button. It prints on two sheets.
 - **Command palette**: Ctrl/⌘ + K to jump around, copy the email address or switch theme.
 - **Blueprint mode**: an easter egg showing how the page is built. Enter the Konami code (↑↑↓↓←→←→BA).
 - Light and dark themes, following the system setting by default.
@@ -50,10 +50,9 @@ The dev server runs at `http://localhost:3000`.
 | --- | --- |
 | Profile, timeline, projects, skills, labs and certifications | `src/data/profile.ts` |
 | Case-study pages | `src/data/case-studies.ts` |
-| Home page stories and captions | `src/data/stories.ts` |
-| Case-study line colours | `src/data/metro.ts` |
+| Stories and captions, on the home page and the case studies | `src/data/stories.ts` |
 | Site URL and analytics | `src/data/site.ts` |
-| Colours and shared styles | `src/app/globals.css` |
+| Colours, type and shared styles | `src/components/site/site.css` |
 
 Medium articles appear automatically; only add upcoming or non-Medium writing to `profile.ts`. Read the content rules in [AGENTS.md](AGENTS.md) before editing.
 
@@ -66,7 +65,7 @@ public/              CNAME and other static files
 scripts/             Build-time data and image generators
 src/
 ├── app/             Routes, metadata, sitemap and global styles
-├── components/      Page sections, navigation and diagrams
+├── components/      The shared look, the drawings, and a folder for each kind of page
 └── data/            All site content and settings
 worker/              "Ask my work" assistant (Cloudflare Worker, see its README)
 ```
