@@ -20,7 +20,7 @@ enterprise engineering leaders, and the engineering community, and later for con
 - Not limited to cloud and AI: five areas are products from zero to one, software engineering (microservices,
   APIs, event-driven systems, MCP), platforms that scale and stay governed, modernisation and cost, and data
   and AI in production.
-- Current work is shown as "now", not as where everything leads: on the metro map every line ends "In production".
+- Current work is shown as "now", not as where everything leads.
 - Every number comes from a public source (LinkedIn or the resume) and says what it measures.
 - Current-employer work (Comviva) is described as a pattern only, with no product, repo or customer names
   and no internal numbers, until written approval.

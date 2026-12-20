@@ -19,7 +19,7 @@ This repository contains a statically exported Next.js 14 portfolio site for Mri
 - `src/app/`
   - App shell, metadata, global styles, and the home page entrypoint.
 - `src/components/`
-  - Section components for the one-page portfolio.
+  - Shared components, and the home page in `home/`.
 - `src/data/profile.ts`
   - Main in-app profile content source used by the UI.
 - `REQUIREMENTS.md`
@@ -95,7 +95,7 @@ Because of this:
 - Keep changes modular and localized.
 - Prefer updating existing sections over adding duplicate sections.
 - If content changes affect metadata, update `src/app/layout.tsx`.
-- If navigation labels or anchors change, update `src/components/Navigation.tsx` and the target section ids together.
+- If navigation labels or anchors change, update the menu in `src/data/site.ts` and the target section ids together.
 - If a resume download is added back, verify the link works when served from the domain root.
 
 ## Assistant ("Ask my work")

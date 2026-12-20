@@ -1,6 +1,6 @@
 # Portfolio plan: portfolio.migbuilds.com v2
 
-Draft for review, revised 17 Dec 2026. Status: Phases 0–2 live; Phase 3 built (metro-map hero, five areas, six case studies, writing feed, command palette, blueprint mode, resume page). Open items needing the owner are in `TODO.md`.
+Draft for review, revised 20 Dec 2026. Status: Phases 0–3 live (six case studies, writing feed, command palette, blueprint mode, resume page, assistant). The home page was rebuilt around stories on 20 Dec 2026, so the home page part of section 4 is history: see "Home Page" in `AGENTS.md` for how it works now. Open items needing the owner are in `TODO.md`.
 
 Sources: LinkedIn profile (read 17 Dec 2026), resume PDF in `public/`, public GitHub repos, published Medium articles and LinkedIn posts. Anything not in those sources is marked *confirm*.
 
