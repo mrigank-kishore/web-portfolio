@@ -37,7 +37,7 @@ export default function ResumePage() {
           <p className="leading-relaxed">{profile.summary}</p>
         </section>
 
-        <section className="mb-8">
+        <section id="what-i-do" className="mb-8">
           <h2 className="resume-h2">What I do</h2>
           <ul className="space-y-1.5">
             {profile.pillars.map((pillar) => (

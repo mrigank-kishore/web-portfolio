@@ -1,0 +1,1405 @@
+/* The home page. One orange line runs through it: solid behind the handle, still a plan ahead of it.
+   In every drawing an outline is an idea, and a solid shape is running. Other pages don't load this file. */
+
+/* ---------- Colours ---------- */
+
+.home {
+  --navy: #14213a; /* the same in both themes: anything on orange or white */
+  --orange: #f2511b;
+  --layer-1: #ffc4a8;
+  --layer-2: #ff8f64;
+
+  --ink: #14213a; /* text, and whatever is running */
+  --on-ink: #fff;
+  --etch: #cfdcea; /* fine lines on an ink shape */
+  --mute: #4b5d76;
+  --plan: #6383ac; /* outlines */
+  --faint: #9db3cd;
+  --rule: #c3cfdb;
+
+  --paper: #f3f6f9;
+  --card: #fff;
+  --band: #e3ebf2;
+  --sky: #cde8f5;
+  --sun: #fff;
+  --ground: #1b2d4b;
+  --pit: #3d5a88;
+  --cloud: #27406a;
+
+  --tower: #fff;
+  --tower-windows: #8fb9d4;
+  --tower-far: #e6f4fb;
+  --tower-far-windows: #c3deed;
+  --behind-1: #4b648c;
+  --behind-2: #8fa6c6;
+  --sheet: #cfdcea;
+  --sheet-text: #8fa6c6;
+  --step-2: #9db6d3;
+  --step-3: #4f6d99;
+  --step-2-text: var(--navy);
+  --step-3-text: #fff;
+
+  --bg: var(--paper); /* what a drawing stands on, so outlines can be filled with it */
+
+  /* The names the shared search box and blueprint mode use (globals.css) */
+  --surface: var(--card);
+  --text-primary: var(--ink);
+  --text-secondary: var(--ink);
+  --text-muted: var(--mute);
+  --accent: var(--orange);
+  --accent-soft: var(--band);
+  --border: var(--rule);
+
+  --pad: clamp(20px, 5vw, 96px);
+  --gap: clamp(28px, 6vw, 110px);
+  --air: clamp(56px, 6.4vw, 104px);
+}
+
+.dark .home {
+  --ink: #eef3f8;
+  --on-ink: #14213a;
+  --etch: #2b4064;
+  --mute: #a9bad0;
+  --plan: #6d8db6;
+  --faint: #4a6288;
+  --rule: #30435f;
+
+  --paper: #14213a;
+  --card: #0f1a2e;
+  --band: #1b2c49;
+  --sky: #1d3b59;
+  --sun: #dfe8f4;
+  --ground: #0f1a2e;
+  --pit: #2b4064;
+  --cloud: #24395c;
+
+  --tower: #dbe6f0;
+  --tower-windows: #7d9cbb;
+  --tower-far: #35567a;
+  --tower-far-windows: #4a6f96;
+  --behind-1: #8fa6c6;
+  --behind-2: #4b648c;
+  --sheet: #34496b;
+  --step-2: #4f6d99;
+  --step-3: #9db6d3;
+  --step-2-text: #fff;
+  --step-3-text: var(--navy);
+}
+
+/* Blueprint mode (see globals.css) turns every drawing back into its plan, on the same blue grid. */
+.blueprint .home {
+  --ink: #e0f2fe;
+  --on-ink: #0b2545;
+  --etch: #93c5fd;
+  --mute: #bae6fd;
+  --plan: #93c5fd;
+  --rule: rgba(147, 197, 253, 0.5);
+  --paper: transparent;
+  --card: transparent;
+  --band: transparent;
+  --sky: transparent;
+  --sun: transparent;
+  --tower: transparent;
+  --tower-far: transparent;
+  --surface: #0b2545;
+  --accent-soft: rgba(147, 197, 253, 0.2);
+}
+
+.blueprint .top-bar {
+  background: #0b2545;
+}
+
+.blueprint .on .part,
+.blueprint .on .figure {
+  fill: transparent;
+  stroke: var(--plan);
+}
+
+/* ---------- Page ---------- */
+
+html:has(.home) {
+  --bg-primary: #f3f6f9; /* shows when you scroll past either end */
+  scroll-padding-top: 60px;
+}
+
+.dark:has(.home) {
+  --bg-primary: #14213a;
+}
+
+.home {
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 20px;
+  line-height: 1.45;
+  overflow-x: clip;
+}
+
+.home a {
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 0.2em;
+}
+
+.home :focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+}
+
+.home [role='dialog'] input {
+  outline: none;
+}
+
+.home h1,
+.home h2,
+.home h3 {
+  font-weight: 700;
+  letter-spacing: -0.028em;
+  line-height: 1;
+  text-wrap: balance;
+}
+
+.home h2 {
+  font-size: clamp(35px, 4.7vw, 80px);
+}
+
+.home p {
+  text-wrap: pretty;
+}
+
+.home .pad {
+  padding-inline: var(--pad);
+}
+
+.home .soft {
+  color: var(--mute);
+}
+
+.home .more {
+  display: inline-block;
+  margin-top: 12px;
+  padding: 4px 0;
+  font-weight: 600;
+}
+
+/* A word drawn as an outline: still an idea */
+.home .idea {
+  color: var(--paper);
+  -webkit-text-stroke: 0.05em var(--ink);
+  paint-order: stroke fill;
+  letter-spacing: -0.005em;
+}
+
+.home .btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 50px;
+  padding: 2px 24px 0;
+  border: 2px solid var(--ink);
+  border-radius: 6px;
+  font-size: 19px;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.home .btn:hover,
+.home .btn-main {
+  background: var(--ink);
+  color: var(--on-ink);
+}
+
+.home .btn-main:hover {
+  border-color: var(--orange);
+  background: var(--orange);
+  color: var(--navy);
+}
+
+.home .btn:disabled {
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+.home .actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+/* ---------- Top bar ---------- */
+
+.top-bar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  border-bottom: 1px solid var(--rule);
+  background: var(--paper);
+}
+
+.top-bar > .pad {
+  display: flex;
+  align-items: center;
+  height: 60px;
+  font-size: 18px;
+}
+
+.home .top-bar a {
+  padding: 10px 0;
+  text-decoration: none;
+}
+
+.home .top-bar nav a:hover {
+  text-decoration: underline;
+}
+
+.top-bar .name {
+  margin-right: auto;
+  font-size: clamp(16.5px, 5.2vw, 20px);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+
+.top-bar nav {
+  display: flex;
+  gap: 30px;
+  margin-right: 14px;
+}
+
+.top-bar .tools {
+  display: flex;
+  margin-right: -12px; /* so the last icon, not its button, lines up with the page edge */
+}
+
+.top-bar .tools button {
+  display: grid;
+  place-items: center;
+  min-width: 44px;
+  height: 44px;
+  padding-inline: 12px;
+  border-radius: 6px;
+}
+
+.top-bar .tools button:hover {
+  background: var(--band);
+}
+
+.top-bar .tools .menu-button {
+  display: none;
+  font-weight: 600;
+}
+
+/* ---------- The line, and the drawing that stands on it ---------- */
+
+.stage {
+  position: relative;
+  container-type: inline-size;
+  margin-top: clamp(20px, 2.4vw, 40px);
+  /* Set per drawing: its size (--w by --h), how far down it the line runs (--line-at), and the least height it
+     gets. Below that height the drawing is wider than the screen, and pans. */
+  --line-at: 1;
+  --least: 240px;
+}
+
+.view {
+  height: max(var(--least), 100cqw * var(--h) / var(--w));
+  overflow-x: auto; /* without scripts, a wide drawing can be scrolled by hand */
+  overflow-y: hidden;
+}
+
+.live .view {
+  overflow: hidden;
+}
+
+.view > svg {
+  width: auto;
+  min-width: 100%;
+  max-width: none;
+  height: 100%;
+  aspect-ratio: var(--w) / var(--h);
+  transform: translateX(calc(var(--pan, 0) * -1px));
+}
+
+.line {
+  position: absolute;
+  inset: calc(var(--line-at) * 100%) 0 auto;
+  height: 0;
+  /* Where the handle rests until the player sets --x on the stage: the end of the line. */
+  --end: min(100% - 75px, 100% - 7500% / var(--w));
+}
+
+.line::before {
+  content: '';
+  position: absolute;
+  inset: -24px 0 auto; /* thicker than it looks, so that it is easy to press */
+  height: 48px;
+  background: repeating-linear-gradient(90deg, var(--plan) 0 12px, transparent 12px 22px) center / 100% 4px no-repeat;
+}
+
+.live .line {
+  cursor: pointer;
+}
+
+.line::after {
+  content: '';
+  position: absolute;
+  top: -5px;
+  left: 0;
+  width: var(--x, var(--end));
+  height: 10px;
+  background: var(--orange);
+}
+
+/* For the keyboard and screen readers. A pointer uses the handle itself. */
+.line input {
+  position: absolute;
+  inset: -24px 0 auto;
+  width: 100%;
+  height: 48px;
+  margin: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.stage:not(.live) .line input {
+  display: none;
+}
+
+.handle {
+  position: absolute;
+  top: -21px;
+  left: var(--x, var(--end));
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 150px;
+  height: 42px;
+  margin-left: -75px;
+  padding: 2px 11px 0;
+  border-radius: 21px;
+  box-shadow: 0 0 0 4px var(--bg);
+  background: var(--orange);
+  color: var(--navy);
+  font-size: 18px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.live .handle {
+  cursor: grab;
+  touch-action: pan-y; /* sideways moves the story, up and down still scrolls the page */
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.live .handle:active {
+  cursor: grabbing;
+}
+
+.handle::before,
+.handle::after {
+  content: '';
+  flex: none;
+  width: 8px;
+  height: 8px;
+  margin-top: -2px;
+  border: solid var(--navy);
+  border-width: 0 0 2.5px 2.5px;
+  transform: rotate(45deg);
+}
+
+.handle::after {
+  transform: rotate(225deg);
+}
+
+.line input:focus-visible + .handle {
+  outline: 3px solid var(--ink);
+  outline-offset: 5px;
+}
+
+/* With scripts on, a drawing isn't shown finished only to be rewound when its player is ready. Until then the
+   opening is an idea, in outline, and the ones further down are blank. If no player comes, they all finish. */
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  .stage:not(.live) > *,
+  .opening .stage:not(.live) .handle,
+  .opening .stage:not(.live) .detail {
+    animation: blank 3s step-end;
+  }
+
+  .opening .stage:not(.live) {
+    animation: start 3s step-end;
+  }
+
+  .opening .stage:not(.live) > * {
+    animation: none;
+  }
+
+  .opening .stage:not(.live) .part,
+  .opening .stage:not(.live) .figure {
+    animation: outline 3s step-end;
+  }
+}
+
+@keyframes blank {
+  from,
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes start {
+  from,
+  to {
+    --x: 75px;
+  }
+}
+
+@keyframes outline {
+  from,
+  to {
+    fill: var(--bg);
+    stroke: var(--plan);
+  }
+}
+
+/* Browsers without container units (before 2023) size the drawing by the window instead. */
+@supports not (width: 1cqw) {
+  .view {
+    height: max(var(--least), 100vw * var(--h) / var(--w));
+  }
+
+  .short .view,
+  .short .view > svg {
+    height: auto;
+  }
+}
+
+/* ---------- Captions along the line ---------- */
+
+.beats {
+  display: grid;
+  grid-template-columns: var(--columns);
+  padding-top: 44px;
+}
+
+.beats li {
+  padding-right: clamp(14px, 2vw, 34px);
+}
+
+.beats button {
+  display: block;
+  color: var(--mute);
+  font-size: clamp(17px, 1.35vw, 21px);
+  font-weight: 500;
+  line-height: 1.34;
+  text-align: left;
+  transition: color 0.3s;
+}
+
+.home .beats button:focus-visible {
+  outline-offset: 6px;
+}
+
+.beats button:hover,
+.beats .now button {
+  color: var(--ink);
+}
+
+.beats b {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  margin-bottom: 8px;
+  padding-top: 2px;
+  border-radius: 50%;
+  background: var(--orange);
+  color: var(--navy);
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.beats a {
+  display: block;
+  font-size: clamp(17px, 1.4vw, 22px);
+  font-weight: 600;
+  line-height: 1.22;
+  text-wrap: balance;
+}
+
+.home .beats a {
+  text-decoration-color: var(--plan);
+}
+
+.home .beats a:hover {
+  text-decoration-color: var(--orange);
+}
+
+.note {
+  padding-block: 26px clamp(44px, 5vw, 80px);
+  color: var(--mute);
+  font-size: 16px;
+}
+
+/* ---------- What the drawings are made of (see drawings/kit.tsx) ---------- */
+
+.home .label {
+  fill: var(--mute);
+  font-size: 21px;
+  font-weight: 600;
+}
+
+.home .label.small {
+  font-size: 18.5px;
+}
+
+.home .label.title {
+  fill: var(--ink);
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.home .label.strong {
+  fill: var(--ink);
+}
+
+/* Keeps a label readable while something moves behind it */
+.home .label.clear {
+  stroke: var(--bg);
+  stroke-width: 7;
+  stroke-linejoin: round;
+  paint-order: stroke;
+}
+
+.home .said {
+  font-size: 18.5px;
+  font-weight: 600;
+}
+
+.part {
+  fill: var(--bg);
+  stroke: var(--plan);
+  stroke-width: 2;
+  transition: fill 0.35s, stroke 0.35s;
+}
+
+.on .part {
+  fill: var(--solid, var(--ink));
+  stroke: var(--solid, var(--ink));
+}
+
+.detail,
+.clip {
+  opacity: 0;
+}
+
+.detail {
+  transition: opacity 0.35s;
+}
+
+.on .detail,
+.clip.on {
+  opacity: 1;
+}
+
+.figure {
+  fill: var(--bg);
+  stroke: var(--plan);
+  stroke-width: 4.5;
+  transition: fill 0.35s, stroke 0.35s;
+}
+
+.on .figure {
+  fill: var(--ink);
+  stroke: none;
+}
+
+.pop {
+  opacity: 0;
+  transform: scale(0.7);
+  transform-box: fill-box;
+  transform-origin: 50% 60%;
+  transition: opacity 0.2s, transform 0.35s cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+
+.pop.on {
+  opacity: 1;
+  transform: none;
+}
+
+/* A connection that isn't there yet, and then is */
+.flow path {
+  fill: none;
+  stroke: var(--plan);
+  stroke-width: 2.5;
+  stroke-dasharray: 7 7;
+}
+
+.flow.on path {
+  stroke: var(--orange);
+  stroke-width: 6;
+  stroke-dasharray: none;
+}
+
+/* ---------- Opening ---------- */
+
+.opening .stage {
+  --w: 1440;
+  --h: 200;
+  --least: 110px;
+  margin-top: clamp(26px, 3.4vw, 56px);
+}
+
+.opening .intro {
+  padding-top: clamp(36px, 4.6vw, 76px);
+}
+
+.home h1 {
+  font-size: clamp(45px, 8vw, 136px);
+  letter-spacing: -0.04em;
+  line-height: 0.94;
+}
+
+.home h1 i {
+  color: var(--orange);
+  font-style: normal;
+}
+
+.opening .lead {
+  display: grid;
+  grid-template-columns: minmax(0, 6fr) auto;
+  gap: 22px 60px;
+  align-items: end;
+  margin-top: clamp(20px, 2.2vw, 34px);
+}
+
+.opening .lead p {
+  max-width: 37em;
+  font-size: clamp(19px, 1.6vw, 25px);
+  line-height: 1.4;
+}
+
+.opening .beats {
+  --columns: repeat(6, 203fr) 78fr;
+  padding-top: 38px;
+}
+
+.opening .key {
+  padding-block: 26px clamp(40px, 4vw, 64px);
+  color: var(--mute);
+  font-size: 18px;
+}
+
+/* ---------- Long stories ---------- */
+
+.story {
+  padding-top: var(--air);
+  background: var(--bg);
+  color: var(--ink);
+}
+
+.story .stage {
+  --w: 1440;
+}
+
+.story .head {
+  display: grid;
+  grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+  gap: 20px var(--gap);
+  align-items: end;
+}
+
+.story .head p {
+  color: var(--mute);
+  font-size: clamp(18px, 1.45vw, 22px);
+}
+
+.home p strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.story .below {
+  background: var(--bg);
+  color: var(--ink);
+}
+
+/* The traffic story happens at night, in both themes. */
+.story-road {
+  --bg: #0f1b31;
+  --ground: #0a1426;
+  --ink: #fff;
+  --mute: #b7c7dd;
+  --plan: #5f86c2;
+}
+
+.story-road .stage {
+  --h: 540;
+}
+
+.story-road .line,
+.story-road .below {
+  --bg: var(--ground);
+}
+
+.story-road .beats {
+  --columns: 22fr 19.1fr 19fr 21.9fr 18fr;
+}
+
+.ghost {
+  fill: var(--bg);
+  stroke: #8fb0e6;
+  stroke-width: 2;
+  opacity: 0;
+  transition: opacity 0.4s;
+}
+
+.ghost.on {
+  opacity: 0.75;
+}
+
+.cone {
+  fill: var(--orange);
+  opacity: 0;
+  transition: opacity 0.4s;
+}
+
+.on .cone {
+  opacity: 0.16;
+}
+
+.riser {
+  fill: none;
+  stroke: var(--plan);
+  stroke-width: 2.5;
+  stroke-dasharray: 7 7;
+  transition: stroke 0.3s;
+}
+
+.on .riser {
+  stroke: var(--orange);
+  stroke-width: 7;
+  stroke-dasharray: none;
+}
+
+.num circle {
+  fill: var(--ground);
+  stroke: var(--plan);
+  stroke-width: 2;
+  transition: fill 0.3s, stroke 0.3s;
+}
+
+.num text {
+  fill: var(--plan);
+  font-size: 22px;
+  font-weight: 700;
+  text-anchor: middle;
+}
+
+.num.on circle {
+  fill: var(--orange);
+  stroke: var(--orange);
+}
+
+.num.on text {
+  fill: var(--navy);
+}
+
+.story-bill {
+  --bg: var(--band);
+}
+
+.story-bill .stage {
+  --h: 440;
+}
+
+.story-bill .beats {
+  --columns: 35.2fr 19.4fr 29.3fr 16fr;
+}
+
+.down {
+  opacity: 0;
+}
+
+.failing .down {
+  opacity: 1;
+}
+
+.failing .region-one .part {
+  fill: var(--bg);
+  stroke: var(--plan);
+}
+
+.failing .region-one.flow path {
+  stroke: var(--plan);
+  stroke-width: 2.5;
+  stroke-dasharray: 7 7;
+}
+
+.story-teams {
+  --bg: var(--sky);
+}
+
+.story-teams .stage {
+  --h: 560;
+  --line-at: 0.8929;
+}
+
+.story-teams .line {
+  --bg: var(--ground);
+  --ink: #fff;
+  --plan: #8fb0d6;
+}
+
+.story-teams .below {
+  --bg: var(--ground);
+  --ink: #fff;
+  --mute: #b9c9de;
+  margin-top: -1px;
+}
+
+.story-teams .beats {
+  --columns: 25.5fr 26fr 24.7fr 23.8fr;
+  padding-top: 26px;
+}
+
+.rise {
+  transform: scaleY(0);
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  transition: transform 0.55s cubic-bezier(0.2, 0.9, 0.3, 1.06);
+}
+
+.rise.on {
+  transform: none;
+}
+
+.rise.near {
+  fill: var(--tower);
+}
+
+.rise.far {
+  fill: var(--tower-far);
+}
+
+.rise.passer-by {
+  fill: var(--navy); /* they stand in front of light towers in both themes */
+}
+
+.near .windows {
+  stroke: var(--tower-windows);
+}
+
+.far .windows {
+  stroke: var(--tower-far-windows);
+}
+
+/* ---------- Three short stories on one line ---------- */
+
+.shorts {
+  --bg: var(--card);
+  padding-block: var(--air);
+  background: var(--bg);
+}
+
+.trio {
+  --between: clamp(24px, 3.6vw, 60px);
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  column-gap: var(--between);
+  margin-top: clamp(26px, 3vw, 52px);
+}
+
+.short {
+  min-width: 0;
+}
+
+.short .stage {
+  --w: 440;
+  --h: 330;
+  --least: 0px;
+  margin: 0;
+}
+
+.short .view {
+  overflow: visible;
+}
+
+/* The line carries on between the drawings, and out past both edges of the page (.home clips it). */
+.short .stage::before,
+.short .stage::after {
+  content: '';
+  position: absolute;
+}
+
+.short .stage::before {
+  top: calc(100% - 5px);
+  right: 100%;
+  width: var(--between);
+  height: 10px;
+  background: var(--orange);
+}
+
+.short .stage::after {
+  top: calc(100% - 2px);
+  left: 100%;
+  display: none;
+  width: 100vw;
+  height: 4px;
+  background: repeating-linear-gradient(90deg, var(--plan) 0 12px, transparent 12px 22px);
+}
+
+.short:first-child .stage::before {
+  width: 100vw;
+}
+
+.short:last-child .stage::after {
+  display: block;
+}
+
+.short h3 {
+  padding-top: 46px;
+  font-size: clamp(25px, 2.2vw, 36px);
+}
+
+.short p {
+  margin-top: 12px;
+  color: var(--mute);
+  font-size: clamp(17px, 1.35vw, 21px);
+}
+
+.found.on .part {
+  --solid: var(--orange) !important;
+}
+
+.found.on .detail {
+  stroke: var(--navy);
+}
+
+/* ---------- Ask ---------- */
+
+.plain {
+  padding-block: var(--air);
+}
+
+.ask {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  gap: 34px var(--gap);
+}
+
+.ask h2 + .soft {
+  max-width: 32em;
+  margin-top: 18px;
+}
+
+.suggestions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 26px;
+}
+
+.suggestions button {
+  min-height: 46px;
+  padding: 9px 15px 7px;
+  border: 2px solid var(--rule);
+  border-radius: 6px;
+  font-size: 18px;
+  font-weight: 500;
+  text-align: left;
+}
+
+.suggestions button:hover {
+  border-color: var(--ink);
+}
+
+.talk,
+.exchanges {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.exchanges:empty {
+  display: none;
+}
+
+.question,
+.answer {
+  max-width: 92%;
+  padding: 18px 24px 16px;
+  border-radius: 14px;
+  font-size: clamp(19px, 1.6vw, 24px);
+  line-height: 1.38;
+  overflow-wrap: anywhere;
+}
+
+.question {
+  align-self: flex-end;
+  background: var(--ink);
+  color: var(--on-ink);
+  font-weight: 600;
+}
+
+.answer {
+  align-self: flex-start;
+  background: var(--card);
+  white-space: pre-line;
+}
+
+.answer sup {
+  margin-left: 2px;
+  font-size: 0.62em;
+  font-weight: 700;
+}
+
+.answer .from {
+  margin-top: 12px;
+  color: var(--mute);
+  font-size: 17px;
+}
+
+.answer.waiting {
+  color: var(--mute);
+}
+
+.talk form {
+  display: flex;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.talk input {
+  flex: 1;
+  min-width: 0;
+  padding: 12px 18px 9px;
+  border: 2px solid var(--ink);
+  border-radius: 6px;
+  background: var(--card);
+  font-size: 19px;
+}
+
+.talk input::placeholder {
+  color: var(--mute);
+  opacity: 1;
+}
+
+.small-print {
+  font-size: 16px;
+}
+
+/* ---------- Quotes ---------- */
+
+.quotes {
+  display: grid;
+  grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+  gap: 40px var(--gap);
+  align-items: center;
+  background: var(--card);
+}
+
+.quotes blockquote {
+  font-size: clamp(21px, 1.8vw, 28px);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  line-height: 1.3;
+}
+
+.quotes > figure blockquote {
+  font-size: clamp(29px, 3.3vw, 54px);
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  line-height: 1.1;
+  text-wrap: pretty;
+}
+
+.quotes figcaption {
+  margin-top: 12px;
+  color: var(--mute);
+  font-size: 18px;
+}
+
+.quotes figcaption strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.quotes div figure {
+  margin-bottom: 30px;
+}
+
+/* ---------- About ---------- */
+
+.about {
+  --bg: var(--band);
+}
+
+.about .stage {
+  --h: 290;
+  --least: 170px;
+}
+
+.about .beats {
+  grid-template-rows: auto 1fr;
+  color: var(--mute);
+  font-size: clamp(17px, 1.35vw, 20px);
+  line-height: 1.3;
+}
+
+.about .beats li {
+  grid-row: 1 / span 2;
+  padding-right: 6px;
+}
+
+.about .beats strong {
+  display: block;
+  color: var(--ink);
+  font-weight: 600;
+}
+
+/* The current job stands under the one before it: they start too close together for a column each. */
+.about .beats li:nth-child(5) {
+  grid-row: 1;
+}
+
+.about .beats li:last-child {
+  grid-area: 2 / 5;
+  margin-top: 8px;
+}
+
+.step text {
+  fill: var(--ink);
+  transition: fill 0.35s;
+}
+
+.step-1 {
+  --solid: var(--orange);
+}
+
+.step-2 {
+  --solid: var(--step-2);
+}
+
+.step-3 {
+  --solid: var(--step-3);
+}
+
+.step-1.on text {
+  fill: var(--navy);
+}
+
+.step-2.on text {
+  fill: var(--step-2-text);
+}
+
+.step-3.on text {
+  fill: var(--step-3-text);
+}
+
+.step-4.on text {
+  fill: var(--on-ink);
+}
+
+.lists {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px var(--gap);
+  padding-block: clamp(44px, 5vw, 80px);
+}
+
+.lists h3 {
+  margin-bottom: 14px;
+  font-size: 28px;
+}
+
+.lists li {
+  padding-block: 8px;
+}
+
+.lists li > :first-child {
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.lists li span {
+  display: block;
+  color: var(--mute);
+  font-size: 18px;
+}
+
+/* ---------- Closing: orange in both themes ---------- */
+
+.closing {
+  --ink: var(--navy);
+  --on-ink: #fff;
+  --paper: var(--orange);
+  padding-top: clamp(64px, 8vw, 130px);
+  background: var(--orange);
+  color: var(--ink);
+}
+
+.home .closing h2 {
+  font-size: clamp(45px, 8vw, 136px);
+  letter-spacing: -0.04em;
+  line-height: 0.94;
+}
+
+.closing .actions {
+  margin-top: clamp(24px, 3vw, 44px);
+}
+
+.home .closing .btn-main:hover {
+  border-color: #fff;
+  background: #fff;
+}
+
+.next-line {
+  position: relative;
+  height: 42px;
+  margin-top: clamp(80px, 7.5vw, 120px);
+  background: repeating-linear-gradient(90deg, var(--ink) 0 12px, transparent 12px 22px) 0 50% / 100% 4px no-repeat;
+}
+
+.next-line b {
+  position: absolute;
+  left: var(--pad);
+  display: grid;
+  place-items: center;
+  width: 150px;
+  height: 42px;
+  padding-top: 2px;
+  border-radius: 21px;
+  box-shadow: 0 0 0 4px var(--orange);
+  background: var(--ink);
+  color: #fff;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.closing footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 30px;
+  padding-block: 34px 20px;
+  font-size: 17px;
+}
+
+/* ---------- Small screens: one column, and drawings that pan to follow the handle ---------- */
+
+@media (max-width: 860px) {
+  .opening .lead,
+  .story .head,
+  .ask,
+  .quotes,
+  .lists,
+  .trio {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .stage {
+    --least: 390px;
+  }
+
+  .opening .stage {
+    --least: 132px;
+  }
+
+  .about .stage {
+    --least: 280px;
+  }
+
+  .beats {
+    --columns: 1fr !important;
+    gap: 16px;
+    padding-top: 38px;
+  }
+
+  .about .beats {
+    grid-template-rows: none;
+  }
+
+  .about .beats li:nth-child(n) {
+    grid-area: auto;
+    margin-top: 0;
+  }
+
+  .beats .numbered {
+    display: grid;
+    grid-template-columns: 38px 1fr;
+  }
+
+  .beats b {
+    margin: -3px 0 0;
+  }
+
+  .story-road .beats li:first-child {
+    padding-left: 38px;
+  }
+
+  .trio {
+    row-gap: 54px;
+  }
+
+  .short .stage::before {
+    width: 100vw;
+  }
+
+  .short .stage::after {
+    display: block;
+  }
+}
+
+/* On a tablet, each short story is told beside its drawing, above the same line. */
+@media (min-width: 600px) and (max-width: 860px) {
+  .short {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 1fr auto auto;
+    column-gap: 44px;
+  }
+
+  .short .stage {
+    grid-row: 1 / span 3;
+    align-self: end;
+  }
+
+  .short h3 {
+    align-self: end;
+    padding-top: 0;
+  }
+
+  .short .more {
+    justify-self: start;
+    margin-bottom: 26px;
+  }
+}
+
+@media (max-width: 700px) {
+  .top-bar .tools .wide-only {
+    display: none;
+  }
+
+  .top-bar .tools .menu-button {
+    display: grid;
+  }
+
+  .top-bar nav {
+    position: absolute;
+    inset: 100% 0 auto;
+    display: none;
+    flex-direction: column;
+    gap: 0;
+    margin: 0;
+    padding: 6px var(--pad) 14px;
+    border-block: 1px solid var(--rule);
+    background: var(--paper);
+    font-size: 20px;
+  }
+
+  .top-bar nav.open {
+    display: flex;
+  }
+}

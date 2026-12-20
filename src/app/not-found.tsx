@@ -17,7 +17,7 @@ export default function NotFound() {
         <h1 className="font-display text-4xl font-semibold mb-4">This station isn’t on the map yet</h1>
         <p className="text-lg text-[var(--text-secondary)] mb-8">The line is still being built. Head back and take another route.</p>
         <a href="/" className="btn-primary">
-          Back to the map
+          Back to the home page
         </a>
       </main>
     </>

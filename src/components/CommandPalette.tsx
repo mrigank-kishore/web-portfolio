@@ -45,7 +45,7 @@ export default function CommandPalette() {
       ...[
         ['Work', '/#work'],
         ...(site.assistant.url ? [['Ask my work', '/#ask']] : []),
-        ['What I do', '/#what-i-do'],
+        ['What I do', '/resume/#what-i-do'],
         ['Open source and labs', '/#labs'],
         ['Writing', '/#writing'],
         ['About', '/#about'],

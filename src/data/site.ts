@@ -14,3 +14,12 @@ export const site = {
     url: process.env.NEXT_PUBLIC_ASSISTANT_URL ?? 'https://ask.migbuilds.com',
   },
 }
+
+// The main menu, the same on the home page and everywhere else.
+export const menu = [
+  { name: 'Work', href: '/#work' },
+  ...(site.assistant.url ? [{ name: 'Ask', href: '/#ask' }] : []),
+  { name: 'About', href: '/#about' },
+  { name: 'Resume', href: '/resume/' },
+  { name: 'Contact', href: '/#contact' },
+]

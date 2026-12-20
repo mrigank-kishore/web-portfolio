@@ -4,17 +4,10 @@ import { useTheme } from 'next-themes'
 import { useEffect, useState } from 'react'
 import { Sun, Moon, Menu, X, Search } from 'lucide-react'
 import { profile } from '@/data/profile'
+import { menu } from '@/data/site'
 import Monogram from '@/components/Monogram'
 import CommandPalette, { openPalette } from '@/components/CommandPalette'
 import BlueprintMode from '@/components/BlueprintMode'
-
-const navItems = [
-  { name: 'Work', href: '/#work' },
-  { name: 'What I do', href: '/#what-i-do' },
-  { name: 'Writing', href: '/#writing' },
-  { name: 'About', href: '/#about' },
-  { name: 'Contact', href: '/#contact' },
-]
 
 export default function Navigation() {
   const { resolvedTheme, setTheme } = useTheme()
@@ -45,7 +38,7 @@ export default function Navigation() {
             <span className="hidden sm:inline">{profile.name}</span>
           </a>
           <div className="hidden md:flex space-x-6">
-            {navItems.map((item) => (
+            {menu.map((item) => (
               <a
                 key={item.name}
                 href={item.href}
@@ -96,7 +89,7 @@ export default function Navigation() {
       {menuOpen && (
         <div id="mobile-menu" className="md:hidden border-t border-[var(--border)] bg-[var(--bg-primary)]">
           <div className="px-4 py-2 flex flex-col">
-            {navItems.map((item) => (
+            {menu.map((item) => (
               <a
                 key={item.name}
                 href={item.href}

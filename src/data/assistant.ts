@@ -40,7 +40,7 @@ export function assistantSources(): Source[] {
     })),
     {
       title: 'What I do',
-      url: '/#what-i-do',
+      url: '/resume/#what-i-do',
       text: profile.pillars
         .map((pillar) => `${pillar.title}: ${pillar.summary} Evidence: ${withoutCurrentWork(pillar.evidence)}. Skills: ${pillar.skills.join(', ')}.`)
         .join('\n'),
@@ -59,8 +59,8 @@ export function assistantSources(): Source[] {
       ].join('\n'),
     },
     {
-      title: 'About and timeline',
-      url: '/#about',
+      title: 'Resume and timeline',
+      url: '/resume/',
       text: [
         profile.summary,
         ...profile.strengths,
