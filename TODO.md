@@ -28,7 +28,7 @@ Legend: **[me]** = needs something from Mrigank first.
 ## Content
 
 - [ ] "What I'd do differently" section for each case study. **[me]** in your own words.
-- [x] Quote 2–3 LinkedIn recommendations (two in `profile.recommendations`).
+- [x] Quote 2–3 LinkedIn recommendations (three in `profile.recommendations`).
 - [x] Optional case study: internal PaaS for microservices at Tech Mahindra.
 - [ ] On hold: case study on the agentic SDLC / code knowledge work. Don't start or draft it until the owner says so.
 - [ ] Showcase the open-source cross-service impact-analysis project and its benchmark. **[me]** once it's public.

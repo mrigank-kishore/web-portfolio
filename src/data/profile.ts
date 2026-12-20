@@ -297,6 +297,11 @@ export const profile = {
       name: 'Amit M Gawande',
       context: 'Worked on the same team · LinkedIn, January 2019',
     },
+    {
+      quote: 'Mrigank knows his trade well, is grounded and immensely patient.',
+      name: 'Rohan Hood',
+      context: 'Senior colleague at Tech Mahindra · LinkedIn, January 2019',
+    },
   ] as Recommendation[],
   education: 'BCA, West Bengal University of Technology (2004 – 2007)',
 }
