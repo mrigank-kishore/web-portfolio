@@ -22,7 +22,7 @@
     "react-dom": "^18"
   },
   "devDependencies": {
-    "@fontsource/inter": "^5.3.2",
+    "@fontsource/anek-latin": "^5.3.1",
     "@resvg/resvg-js": "^2.6.2",
     "@types/node": "^20",
     "@types/react": "^18",
