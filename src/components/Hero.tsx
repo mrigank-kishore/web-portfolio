@@ -17,11 +17,11 @@ export default function Hero() {
             <span>{profile.status}</span>
           </p>
           <div className="flex flex-wrap gap-2">
-            <a href="#work" className="btn-primary max-sm:px-4 max-sm:text-sm">
+            <a href="#work" className="btn-primary max-sm:px-3 max-sm:text-sm lg:max-xl:px-4 lg:max-xl:text-sm">
               See the work
               <ArrowRight size={18} aria-hidden="true" />
             </a>
-            <a href="/resume/" className="btn-secondary max-sm:px-4 max-sm:text-sm" data-goatcounter-click="hero-resume">
+            <a href="/resume/" className="btn-secondary max-sm:px-3 max-sm:text-sm lg:max-xl:px-4 lg:max-xl:text-sm" data-goatcounter-click="hero-resume">
               <FileText size={18} aria-hidden="true" className="max-sm:hidden" />
               Resume
             </a>
@@ -29,7 +29,7 @@ export default function Hero() {
               href={profile.linkedin}
               target="_blank"
               rel="noopener noreferrer"
-              className="btn-secondary !px-3 max-sm:!px-2.5"
+              className="btn-secondary !px-3 max-sm:!px-2.5 lg:max-xl:!px-2.5"
               data-goatcounter-click="hero-linkedin"
               aria-label="LinkedIn"
             >
@@ -39,7 +39,7 @@ export default function Hero() {
               href={profile.github}
               target="_blank"
               rel="noopener noreferrer"
-              className="btn-secondary !px-3 max-sm:!px-2.5"
+              className="btn-secondary !px-3 max-sm:!px-2.5 lg:max-xl:!px-2.5"
               data-goatcounter-click="hero-github"
               aria-label="GitHub"
             >
