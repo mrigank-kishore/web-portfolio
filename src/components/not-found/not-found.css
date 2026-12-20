@@ -1,0 +1,86 @@
+/* The 404 page, on top of site.css. The orange line runs as far as the handle, and the rest is still a plan. */
+
+.not-found {
+  padding: clamp(40px, 6vw, 100px) 0 clamp(64px, 6vw, 96px);
+}
+
+.site .not-found h1 {
+  max-width: 11em;
+  font-size: clamp(45px, 8vw, 136px);
+  letter-spacing: -0.04em;
+  line-height: 0.94;
+}
+
+.not-found p {
+  max-width: 34em;
+  margin: clamp(20px, 2.2vw, 34px) 0;
+  font-size: clamp(19px, 1.6vw, 25px);
+}
+
+.unbuilt {
+  --at: max(27vw, 207px); /* between the last thing that was built and the first that wasn't */
+  position: relative;
+  margin-top: clamp(40px, 5vw, 80px);
+}
+
+.unbuilt::before,
+.unbuilt::after {
+  content: '';
+  position: absolute;
+  left: 0;
+}
+
+.unbuilt::before {
+  top: calc(100% - 2px);
+  width: 100%;
+  height: 4px;
+  background: repeating-linear-gradient(90deg, var(--plan) 0 12px, transparent 12px 22px);
+}
+
+.unbuilt::after {
+  top: calc(100% - 5px);
+  width: var(--at);
+  height: 10px;
+  background: var(--orange);
+}
+
+.unbuilt b {
+  position: absolute;
+  top: calc(100% - 21px);
+  left: calc(var(--at) - 45px);
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 90px;
+  height: 42px;
+  padding-top: 2px;
+  border-radius: 21px;
+  box-shadow: 0 0 0 4px var(--paper);
+  background: var(--orange);
+  color: var(--navy);
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.unbuilt svg {
+  display: block;
+  width: 100%;
+  height: clamp(110px, 14vw, 250px);
+}
+
+.unbuilt .built {
+  fill: var(--ink);
+}
+
+.unbuilt .windows {
+  stroke: var(--etch);
+  stroke-width: 7;
+  stroke-dasharray: 9 11;
+}
+
+.unbuilt .planned {
+  fill: none;
+  stroke: var(--plan);
+  stroke-width: 2;
+  stroke-dasharray: 7 6;
+}

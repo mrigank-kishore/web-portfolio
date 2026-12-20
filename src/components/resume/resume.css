@@ -1,0 +1,238 @@
+/* The resume, on top of site.css: a page on screen, and a plain document on paper. Next.js may load the two in any
+   order, so a rule here that overrides one there has to be the more specific of the two. */
+
+.resume .role {
+  margin-top: 12px;
+  font-size: clamp(21px, 1.8vw, 28px);
+  font-weight: 600;
+}
+
+.resume .contact {
+  margin-top: 10px;
+  color: var(--mute);
+  font-size: 18px;
+}
+
+.resume .range {
+  white-space: nowrap;
+}
+
+.resume ol ul {
+  list-style: square;
+}
+
+.resume ol ul li::marker {
+  color: var(--orange);
+}
+
+@media screen {
+  .resume header {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: clamp(26px, 3vw, 48px) 40px;
+    align-items: end;
+    padding-block: clamp(36px, 4.6vw, 76px) clamp(40px, 4.8vw, 80px);
+  }
+
+  .site .resume h1 {
+    font-size: clamp(40px, 6.2vw, 106px);
+    letter-spacing: -0.04em;
+    line-height: 0.96;
+  }
+
+  .resume .summary {
+    grid-column: 1 / -1;
+    max-width: 40em;
+    font-size: clamp(20px, 1.7vw, 26px);
+    line-height: 1.4;
+  }
+
+  .resume .body {
+    display: grid;
+    gap: clamp(44px, 5vw, 84px);
+    padding-block: clamp(44px, 5.4vw, 92px);
+    background: var(--card);
+  }
+
+  .resume section {
+    display: grid;
+    grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
+    gap: 18px var(--gap);
+    scroll-margin-top: 24px; /* on top of the page's own room for the top bar */
+  }
+
+  .site .resume h2 {
+    position: sticky; /* stays beside a long list while it scrolls */
+    top: 84px;
+    align-self: start;
+    font-size: clamp(29px, 2.7vw, 46px);
+  }
+
+  .resume section > :last-child {
+    max-width: 38em;
+    font-size: clamp(18px, 1.4vw, 21px);
+  }
+
+  .resume .points {
+    display: grid;
+    gap: 12px;
+  }
+
+  .resume .points,
+  .resume .jobs li {
+    color: var(--mute);
+  }
+
+  .resume strong {
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  .resume section:nth-of-type(5) .points {
+    color: var(--ink);
+  }
+
+  .resume .points span {
+    color: var(--mute);
+  }
+
+  .resume .jobs {
+    display: grid;
+    gap: 40px;
+  }
+
+  .resume .jobs div {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 2px 20px;
+    color: var(--mute);
+  }
+
+  .site .resume h3 {
+    color: var(--ink);
+    font-size: clamp(22px, 1.8vw, 28px);
+  }
+
+  .resume .jobs p {
+    margin-top: 8px;
+    color: var(--ink);
+  }
+
+  .resume ol ul {
+    display: grid;
+    gap: 8px;
+    margin-top: 12px;
+    padding-left: 20px;
+  }
+}
+
+@media screen and (max-width: 860px) {
+  .resume header,
+  .resume section {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .resume header .btn {
+    justify-self: start;
+  }
+
+  .site .resume h2 {
+    position: static;
+  }
+}
+
+/* ---------- On paper: black on white, without the rest of the site ---------- */
+
+@media print {
+  .site:has(.resume) {
+    --paper: #fff;
+    --ink: #111;
+    --mute: #333;
+    font-size: 10.5pt;
+    line-height: 1.36;
+  }
+
+  .site:has(.resume) .top-bar,
+  .site:has(.resume) .closing {
+    display: none;
+  }
+
+  .site .resume .pad {
+    padding: 0;
+  }
+
+  /* Normal letter spacing: tight headings lose their spaces when a PDF's text is read by software. */
+  .site .resume h1,
+  .site .resume h2,
+  .site .resume h3 {
+    letter-spacing: 0;
+    break-after: avoid;
+  }
+
+  .site .resume h1 {
+    font-size: 27pt;
+  }
+
+  .resume header {
+    padding-bottom: 11pt !important;
+    border-bottom: 3pt solid var(--orange);
+  }
+
+  .resume .role {
+    margin-top: 3pt;
+    font-size: 13pt;
+  }
+
+  .resume .contact {
+    margin-top: 3pt;
+    color: var(--ink);
+    font-size: 10pt;
+  }
+
+  .resume .summary {
+    margin-top: 9pt;
+  }
+
+  .site .resume h2 {
+    margin: 13pt 0 4pt;
+    font-size: 14pt;
+  }
+
+  .site .resume h3 {
+    font-size: 11.5pt;
+  }
+
+  .site .resume a {
+    text-decoration: none;
+  }
+
+  .resume strong {
+    font-weight: 700;
+  }
+
+  .resume .points li,
+  .resume ol ul li {
+    margin-top: 2pt;
+    break-inside: avoid;
+  }
+
+  .resume .jobs > li + li {
+    margin-top: 9pt;
+  }
+
+  .resume .jobs div {
+    display: flex;
+    justify-content: space-between;
+    break-after: avoid;
+  }
+
+  .resume .jobs p {
+    break-after: avoid;
+  }
+
+  .resume ol ul {
+    padding-left: 13pt;
+  }
+}
