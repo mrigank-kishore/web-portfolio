@@ -1,4 +1,4 @@
-// The small kit every drawing on the home page is made from. Server components: plain SVG, no JavaScript.
+// The small kit every drawing is made from. Server components: plain SVG, no JavaScript.
 //
 // A .part is an outline until it is running, then solid in its own colour. A .detail only shows on a running part.
 // The server draws the end of each story, so a part is on unless it has gone by then.

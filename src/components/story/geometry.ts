@@ -1,4 +1,4 @@
-// The numbers behind the home page's drawings. The server uses them to draw each finished picture into the HTML,
+// The numbers behind the drawings. The server uses them to draw each finished picture into the HTML,
 // and the browser uses the same ones to play it, so the two always agree. Keep everything here pure.
 
 import activity from '@/data/activity.json'

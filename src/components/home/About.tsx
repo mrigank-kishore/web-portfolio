@@ -2,9 +2,9 @@ import type { CSSProperties } from 'react'
 import { profile } from '@/data/profile'
 import { jobs, labLines } from '@/data/stories'
 import mediumFeed from '@/data/medium-feed.json'
-import Stage from './Stage'
-import Career from './drawings/Career'
-import { moment, round } from './geometry'
+import Stage from '../story/Stage'
+import Career from '../story/drawings/Career'
+import { moment, round } from '../story/geometry'
 
 // Each caption stands under the step it belongs to. The last two jobs start too close together, so they share a column.
 const starts = jobs.slice(0, 4).map(({ from }) => moment(from))

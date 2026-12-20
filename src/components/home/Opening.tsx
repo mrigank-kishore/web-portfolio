@@ -1,7 +1,7 @@
 import { profile } from '@/data/profile'
 import { shortStories, stories } from '@/data/stories'
-import Stage from './Stage'
-import Systems from './drawings/Systems'
+import Stage from '../story/Stage'
+import Systems from '../story/drawings/Systems'
 
 export default function Opening() {
   return (

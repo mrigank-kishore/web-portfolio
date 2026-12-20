@@ -7,7 +7,7 @@ import { HALF, clamp, mix } from './geometry'
 export interface Scene {
   /** How long it takes to play, in milliseconds. */
   ms: number
-  /** A pause before it plays, so drawings that sit side by side take turns. */
+  /** A pause before it plays, so drawings that sit side by side take turns. Alone, it's half a second at most. */
   wait?: number
   /** Where a narrow screen settles after playing, so that the result is what stays in view. */
   rest?: number
@@ -35,7 +35,7 @@ export function run(root: HTMLElement, build: SceneBuilder): () => void {
   const scene = build(svg)
   const width = svg.viewBox.baseVal.width
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches
-  const stacked = matchMedia('(max-width: 860px)').matches
+  const takesTurns = root.closest('.trio') && matchMedia('(min-width: 861px)').matches
 
   const marks = Array.from(svg.querySelectorAll<SVGElement>('[data-on]'), (el) => ({
     el,
@@ -210,7 +210,7 @@ export function run(root: HTMLElement, build: SceneBuilder): () => void {
       inView = isIntersecting
       if (state !== 'waiting' || intersectionRatio < enough - 0.01) return
       state = 'playing'
-      timer = window.setTimeout(play, stacked ? Math.min(scene.wait ?? 0, 500) : scene.wait)
+      timer = window.setTimeout(play, takesTurns ? scene.wait : Math.min(scene.wait ?? 0, 500))
     },
     { threshold: [0, enough] },
   )

@@ -19,7 +19,7 @@ export default function Header() {
           <a href="/#top" className="name">
             {profile.name}
           </a>
-          <nav id="home-menu" aria-label="Main" className={open ? 'open' : undefined}>
+          <nav id="main-menu" aria-label="Main" className={open ? 'open' : undefined}>
             {menu.map(({ name, href }) => (
               <a key={name} href={href} onClick={() => setOpen(false)}>
                 {name}
@@ -39,7 +39,7 @@ export default function Header() {
               <Moon size={20} aria-hidden="true" className="dark:hidden" />
               <Sun size={20} aria-hidden="true" className="hidden dark:block" />
             </button>
-            <button type="button" onClick={() => setOpen(!open)} aria-expanded={open} aria-controls="home-menu" className="menu-button">
+            <button type="button" onClick={() => setOpen(!open)} aria-expanded={open} aria-controls="main-menu" className="menu-button">
               Menu
             </button>
           </div>

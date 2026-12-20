@@ -1,0 +1,402 @@
+/* The site's look: colours, type, the top bar, buttons and the closing section. Every page inside <Page> gets it.
+   Orange is the line and whatever it has reached. An outline is still an idea. */
+
+/* ---------- Colours ---------- */
+
+.site {
+  --navy: #14213a; /* the same in both themes: anything on orange or white */
+  --orange: #f2511b;
+  --layer-1: #ffc4a8;
+  --layer-2: #ff8f64;
+
+  --ink: #14213a; /* text, and whatever is running */
+  --on-ink: #fff;
+  --etch: #cfdcea; /* fine lines on an ink shape */
+  --mute: #4b5d76;
+  --plan: #6383ac; /* outlines */
+  --faint: #9db3cd;
+  --rule: #c3cfdb;
+
+  --paper: #f3f6f9;
+  --card: #fff;
+  --band: #e3ebf2;
+  --sky: #cde8f5;
+  --sun: #fff;
+  --ground: #1b2d4b;
+  --pit: #3d5a88;
+  --cloud: #27406a;
+
+  --tower: #fff;
+  --tower-windows: #8fb9d4;
+  --tower-far: #e6f4fb;
+  --tower-far-windows: #c3deed;
+  --behind-1: #4b648c;
+  --behind-2: #8fa6c6;
+  --sheet: #cfdcea;
+  --sheet-text: #8fa6c6;
+  --step-2: #9db6d3;
+  --step-3: #4f6d99;
+  --step-2-text: var(--navy);
+  --step-3-text: #fff;
+
+  --bg: var(--paper); /* what a drawing stands on, so outlines can be filled with it */
+
+  /* The names the shared search box and blueprint mode use (globals.css) */
+  --surface: var(--card);
+  --text-primary: var(--ink);
+  --text-secondary: var(--ink);
+  --text-muted: var(--mute);
+  --accent: var(--orange);
+  --accent-soft: var(--band);
+  --border: var(--rule);
+
+  --pad: clamp(20px, 5vw, 96px);
+  --gap: clamp(28px, 6vw, 110px);
+  --air: clamp(56px, 6.4vw, 104px);
+}
+
+/* On paper both themes print light. */
+@media screen {
+  .dark .site {
+    --ink: #eef3f8;
+    --on-ink: #14213a;
+    --etch: #2b4064;
+    --mute: #a9bad0;
+    --plan: #6d8db6;
+    --faint: #4a6288;
+    --rule: #30435f;
+
+    --paper: #14213a;
+    --card: #0f1a2e;
+    --band: #1b2c49;
+    --sky: #1d3b59;
+    --sun: #dfe8f4;
+    --ground: #0f1a2e;
+    --pit: #2b4064;
+    --cloud: #24395c;
+
+    --tower: #dbe6f0;
+    --tower-windows: #7d9cbb;
+    --tower-far: #35567a;
+    --tower-far-windows: #4a6f96;
+    --behind-1: #8fa6c6;
+    --behind-2: #4b648c;
+    --sheet: #34496b;
+    --step-2: #4f6d99;
+    --step-3: #9db6d3;
+    --step-2-text: #fff;
+    --step-3-text: var(--navy);
+  }
+}
+
+/* Blueprint mode (see globals.css) turns every drawing back into its plan, on the same blue grid. */
+.blueprint .site {
+  --ink: #e0f2fe;
+  --on-ink: #0b2545;
+  --etch: #93c5fd;
+  --mute: #bae6fd;
+  --plan: #93c5fd;
+  --rule: rgba(147, 197, 253, 0.5);
+  --paper: transparent;
+  --card: transparent;
+  --band: transparent;
+  --sky: transparent;
+  --sun: transparent;
+  --tower: transparent;
+  --tower-far: transparent;
+  --surface: #0b2545;
+  --accent-soft: rgba(147, 197, 253, 0.2);
+}
+
+.blueprint .top-bar {
+  background: #0b2545;
+}
+
+.blueprint .on .part,
+.blueprint .on .figure {
+  fill: transparent;
+  stroke: var(--plan);
+}
+
+/* ---------- Page ---------- */
+
+html:has(.site) {
+  --bg-primary: #f3f6f9; /* shows when you scroll past either end */
+  scroll-padding-top: 60px;
+}
+
+.dark:has(.site) {
+  --bg-primary: #14213a;
+}
+
+.site {
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 20px;
+  line-height: 1.45;
+  overflow-x: clip;
+}
+
+.site a {
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 0.2em;
+}
+
+.site :focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+}
+
+.site [role='dialog'] input {
+  outline: none;
+}
+
+.site h1,
+.site h2,
+.site h3 {
+  font-weight: 700;
+  letter-spacing: -0.028em;
+  line-height: 1;
+  text-wrap: balance;
+}
+
+.site h2 {
+  font-size: clamp(35px, 4.7vw, 80px);
+}
+
+.site p {
+  text-wrap: pretty;
+}
+
+.site p strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.site .pad {
+  padding-inline: var(--pad);
+}
+
+.site .soft {
+  color: var(--mute);
+}
+
+.site .more {
+  display: inline-block;
+  margin-top: 12px;
+  padding: 4px 0;
+  font-weight: 600;
+}
+
+/* A list in running text: the dot stays with the item before it. */
+.dotted li {
+  display: inline-block;
+}
+
+.dotted li:not(:last-child)::after {
+  content: '·';
+  margin-inline: 0.3em;
+  color: var(--mute);
+}
+
+/* A word drawn as an outline: still an idea */
+.site .idea {
+  color: var(--paper);
+  -webkit-text-stroke: 0.05em var(--ink);
+  paint-order: stroke fill;
+  letter-spacing: -0.005em;
+}
+
+.site .btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 50px;
+  padding: 2px 24px 0;
+  border: 2px solid var(--ink);
+  border-radius: 6px;
+  font-size: 19px;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.site .btn:hover,
+.site .btn-main {
+  background: var(--ink);
+  color: var(--on-ink);
+}
+
+.site .btn-main:hover {
+  border-color: var(--orange);
+  background: var(--orange);
+  color: var(--navy);
+}
+
+.site .btn:disabled {
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+.site .actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+/* ---------- Top bar ---------- */
+
+.top-bar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  border-bottom: 1px solid var(--rule);
+  background: var(--paper);
+}
+
+.top-bar > .pad {
+  display: flex;
+  align-items: center;
+  height: 60px;
+  font-size: 18px;
+}
+
+.site .top-bar a {
+  padding: 10px 0;
+  text-decoration: none;
+}
+
+.site .top-bar nav a:hover {
+  text-decoration: underline;
+}
+
+.top-bar .name {
+  margin-right: auto;
+  font-size: clamp(16.5px, 5.2vw, 20px);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+
+.top-bar nav {
+  display: flex;
+  gap: 30px;
+  margin-right: 14px;
+}
+
+.top-bar .tools {
+  display: flex;
+  margin-right: -12px; /* so the last icon, not its button, lines up with the page edge */
+}
+
+.top-bar .tools button {
+  display: grid;
+  place-items: center;
+  min-width: 44px;
+  height: 44px;
+  padding-inline: 12px;
+  border-radius: 6px;
+}
+
+.top-bar .tools button:hover {
+  background: var(--band);
+}
+
+.top-bar .tools .menu-button {
+  display: none;
+  font-weight: 600;
+}
+
+@media (max-width: 700px) {
+  .top-bar .tools .wide-only {
+    display: none;
+  }
+
+  .top-bar .tools .menu-button {
+    display: grid;
+  }
+
+  .top-bar nav {
+    position: absolute;
+    inset: 100% 0 auto;
+    display: none;
+    flex-direction: column;
+    gap: 0;
+    margin: 0;
+    padding: 6px var(--pad) 14px;
+    border-block: 1px solid var(--rule);
+    background: var(--paper);
+    font-size: 20px;
+  }
+
+  .top-bar nav.open {
+    display: flex;
+  }
+}
+
+/* ---------- Closing: orange in both themes ---------- */
+
+.closing {
+  --ink: var(--navy);
+  --on-ink: #fff;
+  --paper: var(--orange);
+  padding-top: clamp(64px, 8vw, 130px);
+  background: var(--orange);
+  color: var(--ink);
+}
+
+.site .closing h2 {
+  font-size: clamp(45px, 8vw, 136px);
+  letter-spacing: -0.04em;
+  line-height: 0.94;
+}
+
+.closing .actions {
+  margin-top: clamp(24px, 3vw, 44px);
+}
+
+.site .closing .btn-main:hover {
+  border-color: #fff;
+  background: #fff;
+}
+
+.next-line {
+  position: relative;
+  height: 42px;
+  margin-top: clamp(80px, 7.5vw, 120px);
+  background: repeating-linear-gradient(90deg, var(--ink) 0 12px, transparent 12px 22px) 0 50% / 100% 4px no-repeat;
+}
+
+.next-line b {
+  position: absolute;
+  left: var(--pad);
+  display: grid;
+  place-items: center;
+  width: 150px;
+  height: 42px;
+  padding-top: 2px;
+  border-radius: 21px;
+  box-shadow: 0 0 0 4px var(--orange);
+  background: var(--ink);
+  color: #fff;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.closing footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 30px;
+  padding-block: 34px 20px;
+  font-size: 17px;
+}
+
+/* ---------- On paper: in colour, and light in both themes ---------- */
+
+@media print {
+  .site {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}

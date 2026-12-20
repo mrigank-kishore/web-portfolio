@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react'
+import './story.css'
 
 // The frame around every drawing: the line it stands on, and the handle that moves along the line.
 // The handle is a real range input, so it can be dragged, focused and moved with the arrow keys.
