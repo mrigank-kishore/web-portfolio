@@ -1,0 +1,21 @@
+{
+  // "Ask my work" assistant. See README.md for how to test and deploy it.
+  "$schema": "https://unpkg.com/wrangler@4.176.0/config-schema.json",
+  "name": "ask-my-work",
+  "main": "index.mjs",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [{ "pattern": "ask.migbuilds.com", "custom_domain": true }],
+  "ai": { "binding": "AI" },
+  "vars": {
+    "SITE_URL": "https://portfolio.migbuilds.com",
+    "ALLOWED_ORIGINS": "https://portfolio.migbuilds.com",
+    "MODEL": "@cf/google/gemma-4-26b-a4b-it"
+  },
+  // Approximate, per Cloudflare location. The free plan's daily AI allowance is the hard stop.
+  "ratelimits": [
+    { "name": "VISITOR_LIMIT", "namespace_id": "7101", "simple": { "limit": 5, "period": 60 } },
+    { "name": "TOTAL_LIMIT", "namespace_id": "7102", "simple": { "limit": 20, "period": 60 } }
+  ]
+}

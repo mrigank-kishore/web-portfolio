@@ -7,6 +7,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { useTheme } from 'next-themes'
 import { profile } from '@/data/profile'
 import { caseStudies } from '@/data/case-studies'
+import { site } from '@/data/site'
 
 interface Command {
   id: string
@@ -43,6 +44,7 @@ export default function CommandPalette() {
     return [
       ...[
         ['Work', '/#work'],
+        ...(site.assistant.url ? [['Ask my work', '/#ask']] : []),
         ['What I do', '/#what-i-do'],
         ['Open source and labs', '/#labs'],
         ['Writing', '/#writing'],

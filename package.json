@@ -10,7 +10,9 @@
     "og": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/generate-og.mjs",
     "prebuild": "npm run writing && npm run activity && npm run og",
     "writing": "node scripts/fetch-writing.mjs",
-    "activity": "node scripts/fetch-activity.mjs"
+    "activity": "node scripts/fetch-activity.mjs",
+    "test:ask": "node --test worker/index.test.mjs",
+    "deploy:ask": "npx wrangler@4.176.0 deploy --config worker/wrangler.jsonc"
   },
   "dependencies": {
     "lucide-react": "^0.294.0",

@@ -2,11 +2,13 @@ import Navigation from '@/components/Navigation'
 import Hero from '@/components/Hero'
 import WhatIDo from '@/components/WhatIDo'
 import Work from '@/components/Work'
+import AskMyWork from '@/components/AskMyWork'
 import Labs from '@/components/Labs'
 import Writing from '@/components/Writing'
 import About from '@/components/About'
 import Contact from '@/components/Contact'
 import { profile } from '@/data/profile'
+import { site } from '@/data/site'
 
 // Structured data so search engines understand who the site is about.
 const personJsonLd = {
@@ -34,6 +36,7 @@ export default function Home() {
       <main id="main" className="min-h-screen">
         <Hero />
         <Work />
+        {site.assistant.url && <AskMyWork endpoint={site.assistant.url} />}
         <WhatIDo />
         <Labs />
         <Writing />

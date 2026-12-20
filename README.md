@@ -37,9 +37,10 @@ The dev server runs at `http://localhost:3000`.
 | `npm run build` | Refreshes the generated data, then builds the static site into `out/` |
 | `npm run writing` | Updates `src/data/medium-feed.json` from the Medium feed |
 | `npm run activity` | Updates `src/data/activity.json` with the latest public GitHub activity and build date |
+| `npm run test:ask` | Tests the "Ask my work" assistant service |
 | `npm run og` | Generates `public/og/` and `public/favicon.ico` |
 
-`npm run build` runs the last three automatically. If Medium or GitHub can't be reached, the saved data is kept and the build carries on. The two JSON files are committed, so a local build can leave them modified; the images and favicon are gitignored.
+`npm run build` runs `writing`, `activity` and `og` automatically. If Medium or GitHub can't be reached, the saved data is kept and the build carries on. The two JSON files are committed, so a local build can leave them modified; the images and favicon are gitignored.
 
 `npm start` doesn't work with a static export. To preview a build, serve `out/` with any static file server.
 
@@ -66,6 +67,7 @@ src/
 ├── app/             Routes, metadata, sitemap and global styles
 ├── components/      Page sections, navigation and diagrams
 └── data/            All site content and settings
+worker/              "Ask my work" assistant (Cloudflare Worker, see its README)
 ```
 
 ## Deployment

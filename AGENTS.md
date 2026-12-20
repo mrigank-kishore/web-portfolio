@@ -68,7 +68,7 @@ Content comes from the LinkedIn profile, `docs/portfolio-plan.md` and dates the 
 - Maintain responsiveness for mobile and desktop.
 - Preserve dark/light theme support.
 - No hide-until-scroll animations: all content must be visible in the static HTML. Keep motion to small hover and transition effects, and respect reduced-motion settings.
-- Page sections are server components. The only client components are `Navigation.tsx`, `CommandPalette.tsx`, `BlueprintMode.tsx`, `PrintButton.tsx` and `theme-provider.tsx`. Prefer native HTML (such as `<details>`) over client state.
+- Page sections are server components. The only client components are `Navigation.tsx`, `CommandPalette.tsx`, `BlueprintMode.tsx`, `AskMyWork.tsx`, `PrintButton.tsx` and `theme-provider.tsx`. Prefer native HTML (such as `<details>`) over client state.
 - Use the CSS variables and component classes in `src/app/globals.css` (`.card`, `.tag`, `.btn-primary`, `.section-title`) rather than one-off colours.
 - Reuse existing visual patterns before introducing new ones.
 - Avoid generic filler content and placeholder percentages unless they are meaningful.
@@ -95,8 +95,11 @@ Because of this:
 - If navigation labels or anchors change, update `src/components/Navigation.tsx` and the target section ids together.
 - If a resume download is added back, verify the link works when served from the domain root.
 
-## Chatbot
-The keyword chatbot was removed in Phase 0. Don't bring back a fake assistant. A real one grounded on the site content is an optional later phase and needs a small serverless endpoint.
+## Assistant ("Ask my work")
+The old keyword chatbot was removed in Phase 0; don't bring back a fake assistant. "Ask my work" is a real one: `AskMyWork.tsx` calls the Cloudflare Worker in `worker/`, which answers only from `src/data/assistant.ts` and cites its sources. See `worker/README.md`.
+- It is hidden until `site.assistant.url` in `src/data/site.ts` is set.
+- Keep current-employer work out of `assistant.ts`.
+- Run `npm run test:ask` after changing `worker/`.
 
 ## Verification
 Before finishing substantial changes, run these when available:
