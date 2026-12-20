@@ -19,7 +19,7 @@ Legend: **[me]** = needs something from Mrigank first.
 
 ## Personality
 
-- [ ] **Ask my work**: built (`worker/`, `AskMyWork.tsx`) and hidden. Left: test with the real model, deploy to `ask.migbuilds.com`, then set `site.assistant.url`. **[me]** `npx wrangler login`.
+- [x] **Ask my work**: live at `ask.migbuilds.com`, see `worker/README.md`.
 - [x] Command palette (Ctrl/⌘ + K): jump to sections and case studies, copy email, switch theme.
 - [x] Blueprint mode easter egg: the Konami code (↑↑↓↓←→←→BA) switches the site to a blueprint view (grid paper, outlines, labels showing how the page is built). Nod to "coder and gamer".
 - [x] "Last shipped" line, generated at build time: latest public GitHub activity and newest Medium post; refreshed by the weekly rebuild.

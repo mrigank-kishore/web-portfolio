@@ -29,6 +29,6 @@ npx wrangler@4.176.0 login
 npm run deploy:ask
 ```
 
-The first deploy creates the `ask.migbuilds.com` DNS record. Then set `assistant.url` in `src/data/site.ts` to show the section; empty it to hide the section again.
+This updates the live service at `ask.migbuilds.com` straight away. Pushing to `main` does not deploy it. To hide the section on the site, empty `assistant.url` in `src/data/site.ts`.
 
 To try another model, change `MODEL` in `wrangler.jsonc` and deploy again.

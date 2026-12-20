@@ -97,7 +97,7 @@ Because of this:
 
 ## Assistant ("Ask my work")
 The old keyword chatbot was removed in Phase 0; don't bring back a fake assistant. "Ask my work" is a real one: `AskMyWork.tsx` calls the Cloudflare Worker in `worker/`, which answers only from `src/data/assistant.ts` and cites its sources. See `worker/README.md`.
-- It is hidden until `site.assistant.url` in `src/data/site.ts` is set.
+- Emptying `site.assistant.url` in `src/data/site.ts` hides it.
 - Keep current-employer work out of `assistant.ts`.
 - Run `npm run test:ask` after changing `worker/`.
 
