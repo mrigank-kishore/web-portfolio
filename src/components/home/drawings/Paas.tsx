@@ -43,10 +43,10 @@ export default function Paas() {
         Old version
       </text>
       <At t={0} until={lastUserMoved}>
-        <rect className="part" style={solid('var(--sheet)')} x="326" y="28" width="114" height="102" />
+        <rect className="part" style={solid('var(--sheet)')} x="326" y="28" width="112" height="102" />
       </At>
       <At t={0.4}>
-        <rect className="part" style={solid('var(--orange)')} x="326" y="196" width="114" height="102" />
+        <rect className="part" style={solid('var(--orange)')} x="326" y="196" width="112" height="102" />
       </At>
       <g fill="var(--ink)">
         {userSpots(1).map(({ x, y }) => (

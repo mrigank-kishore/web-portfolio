@@ -193,6 +193,8 @@ export function run(root: HTMLElement, build: SceneBuilder): () => void {
     el.querySelector('button')?.addEventListener('click', () => (takeOver(), go(to, PRESS_MS)), { signal })
   })
 
+  window.addEventListener('beforeprint', () => (takeOver(), set(1)), { signal })
+
   measure()
   set(still ? (isNarrow() ? scene.rest ?? 1 : 1) : 0)
   stage.classList.add('live')

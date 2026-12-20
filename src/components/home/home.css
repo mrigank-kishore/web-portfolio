@@ -55,35 +55,38 @@
   --air: clamp(56px, 6.4vw, 104px);
 }
 
-.dark .home {
-  --ink: #eef3f8;
-  --on-ink: #14213a;
-  --etch: #2b4064;
-  --mute: #a9bad0;
-  --plan: #6d8db6;
-  --faint: #4a6288;
-  --rule: #30435f;
+/* On paper both themes print light. */
+@media screen {
+  .dark .home {
+    --ink: #eef3f8;
+    --on-ink: #14213a;
+    --etch: #2b4064;
+    --mute: #a9bad0;
+    --plan: #6d8db6;
+    --faint: #4a6288;
+    --rule: #30435f;
 
-  --paper: #14213a;
-  --card: #0f1a2e;
-  --band: #1b2c49;
-  --sky: #1d3b59;
-  --sun: #dfe8f4;
-  --ground: #0f1a2e;
-  --pit: #2b4064;
-  --cloud: #24395c;
+    --paper: #14213a;
+    --card: #0f1a2e;
+    --band: #1b2c49;
+    --sky: #1d3b59;
+    --sun: #dfe8f4;
+    --ground: #0f1a2e;
+    --pit: #2b4064;
+    --cloud: #24395c;
 
-  --tower: #dbe6f0;
-  --tower-windows: #7d9cbb;
-  --tower-far: #35567a;
-  --tower-far-windows: #4a6f96;
-  --behind-1: #8fa6c6;
-  --behind-2: #4b648c;
-  --sheet: #34496b;
-  --step-2: #4f6d99;
-  --step-3: #9db6d3;
-  --step-2-text: #fff;
-  --step-3-text: var(--navy);
+    --tower: #dbe6f0;
+    --tower-windows: #7d9cbb;
+    --tower-far: #35567a;
+    --tower-far-windows: #4a6f96;
+    --behind-1: #8fa6c6;
+    --behind-2: #4b648c;
+    --sheet: #34496b;
+    --step-2: #4f6d99;
+    --step-3: #9db6d3;
+    --step-2-text: #fff;
+    --step-3-text: var(--navy);
+  }
 }
 
 /* Blueprint mode (see globals.css) turns every drawing back into its plan, on the same blue grid. */
@@ -879,6 +882,11 @@ html:has(.home) {
   fill: var(--tower);
 }
 
+.near path:first-child {
+  stroke: var(--tower); /* covers the outline it was planned with */
+  stroke-width: 2;
+}
+
 .rise.far {
   fill: var(--tower-far);
 }
@@ -1401,5 +1409,24 @@ html:has(.home) {
 
   .top-bar nav.open {
     display: flex;
+  }
+}
+
+/* ---------- On paper: in colour, with every drawing finished and whole ---------- */
+
+@media print {
+  .home {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .stage {
+    --least: 0px !important;
+    --x: initial !important; /* the player sets this for the screen's width */
+    break-inside: avoid;
+  }
+
+  .view > svg {
+    transform: none;
   }
 }

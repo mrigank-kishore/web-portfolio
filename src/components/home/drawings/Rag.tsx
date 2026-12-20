@@ -48,14 +48,14 @@ export default function Rag() {
         <path d="M396 92V166" />
         <path d="M386 157l10 11 10-11" />
       </At>
-      <text x="440" y="196" textAnchor="end" className="label small strong">
+      <text x="440" y="190" textAnchor="end" className="label small strong">
         Production team
       </text>
-      <path d="M318 296H440" stroke="var(--ink)" strokeWidth={5} />
+      <path d="M318 290H440" stroke="var(--ink)" strokeWidth={5} />
       {[0, 1, 2].map((i) => (
         <At key={i} t={round(0.861 + i * 0.05, 3)}>
           <g className="figure">
-            <Person x={334 + i * 37} y={220} height={74} />
+            <Person x={334 + i * 37} y={214} height={74} />
           </g>
         </At>
       ))}

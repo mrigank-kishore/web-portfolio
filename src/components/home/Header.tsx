@@ -26,7 +26,7 @@ export default function Header() {
               </a>
             ))}
           </nav>
-          <div className="tools">
+          <div className="tools no-print">
             <button type="button" onClick={openPalette} aria-label="Search this site" title="Search (Ctrl K)" className="wide-only">
               <Search size={20} aria-hidden="true" />
             </button>
