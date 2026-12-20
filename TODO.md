@@ -21,7 +21,7 @@ Legend: **[me]** = needs something from Mrigank first.
 
 ## Personality
 
-- [x] **Ask my work**: live at `ask.migbuilds.com`, see `worker/README.md`.
+- [x] **Mig** ("Ask my work"): a chat on every page. The service is at `ask.migbuilds.com`, see `worker/README.md`.
 - [x] Command palette (Ctrl/⌘ + K): jump to sections and case studies, copy email, switch theme.
 - [x] Blueprint mode easter egg: the Konami code (↑↑↓↓←→←→BA) switches the site to a blueprint view (grid paper, outlines, labels showing how the page is built). Nod to "coder and gamer".
 - [x] "Last shipped" line, generated at build time: latest public GitHub activity and newest Medium post; refreshed by the weekly rebuild.
@@ -33,6 +33,7 @@ Legend: **[me]** = needs something from Mrigank first.
 - [x] Quote 2–3 LinkedIn recommendations (three in `profile.recommendations`).
 - [x] Optional case study: internal PaaS for microservices at Tech Mahindra.
 - [ ] On hold: case study on the agentic SDLC / code knowledge work. Don't start or draft it until the owner says so.
+- [ ] Deploy the Worker change that tells Mig which page the visitor is on (`npm run deploy:ask`).
 - [ ] Showcase the open-source cross-service impact-analysis project and its benchmark. **[me]** once it's public.
 - [ ] Remove the "Beyond one repo — Starting soon" entry once part 1 is on Medium (the feed then lists parts automatically).
 - [x] New work-led resume (no titles, no years, no phone number) at `/resume/`, generated from the site data, with a "Save as PDF" button; linked from the hero.

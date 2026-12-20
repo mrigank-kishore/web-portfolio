@@ -1,8 +1,10 @@
 // Runs one story. Its drawing has a single moment, t: 0 is an idea, 1 is running.
 // The server draws every story at 1. Here it goes back to 0, plays once when it comes into view, and can then be
-// dragged, stepped with the arrow keys, or moved by pressing a caption. With reduced motion it stays finished.
+// dragged, stepped with the arrow keys, moved by pressing a caption, or played again (replay.ts). With reduced motion it
+// stays finished.
 
 import { HALF, clamp, mix } from './geometry'
+import { REPLAY } from './replay'
 
 export interface Scene {
   /** How long it takes to play, in milliseconds. */
@@ -35,7 +37,7 @@ export function run(root: HTMLElement, build: SceneBuilder): () => void {
   const scene = build(svg)
   const width = svg.viewBox.baseVal.width
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches
-  const takesTurns = root.closest('.trio') && matchMedia('(min-width: 861px)').matches
+  let takesTurns = root.closest('.trio') && matchMedia('(min-width: 861px)').matches
 
   const marks = Array.from(svg.querySelectorAll<SVGElement>('[data-on]'), (el) => ({
     el,
@@ -195,8 +197,9 @@ export function run(root: HTMLElement, build: SceneBuilder): () => void {
 
   window.addEventListener('beforeprint', () => (takeOver(), set(1)), { signal })
 
+  const start = () => set(still ? (isNarrow() ? scene.rest ?? 1 : 1) : 0)
   measure()
-  set(still ? (isNarrow() ? scene.rest ?? 1 : 1) : 0)
+  start()
   stage.classList.add('live')
 
   const resized = new ResizeObserver(() => (measure(), set(t)))
@@ -215,6 +218,18 @@ export function run(root: HTMLElement, build: SceneBuilder): () => void {
     { threshold: [0, enough] },
   )
   watched.observe(stage)
+
+  const again = () => {
+    stop()
+    start()
+    if (still) return
+    state = 'waiting'
+    takesTurns = false
+    // Looks afresh, so that it also plays when it is in view already.
+    watched.unobserve(stage)
+    watched.observe(stage)
+  }
+  root.addEventListener(REPLAY, again, { signal })
 
   return () => {
     stop()

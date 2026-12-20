@@ -35,7 +35,7 @@ function Opening({ study }: { study: CaseStudy }) {
   )
 
   return long ? (
-    <section data-story={story.id} data-bp="<Opening /> · drawn at build time" className={`story story-${story.id} case-opening`}>
+    <section id={`work-${story.slug}`} data-story={story.id} data-bp="<Opening /> · drawn at build time" className={`story story-${story.id} case-opening`}>
       <div className="head pad">
         {title}
         {summary}
@@ -44,7 +44,7 @@ function Opening({ study }: { study: CaseStudy }) {
       <Captions story={story} />
     </section>
   ) : (
-    <section data-story={story.id} data-bp="<Opening /> · drawn at build time" className="case-opening case-beside pad">
+    <section id={`work-${story.slug}`} data-story={story.id} data-bp="<Opening /> · drawn at build time" className="case-opening case-beside pad">
       <div className="words">
         {title}
         {summary}

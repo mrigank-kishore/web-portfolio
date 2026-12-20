@@ -4,7 +4,8 @@
 export const NOT_FOUND =
   'I can’t answer that from what’s on this site. Try asking about a project, a technology or an area of work, or email Mrigank directly.'
 
-export function buildMessages(sources, question, previous) {
+// page is the address the visitor is asking from. It is only compared with the sources, never passed on.
+export function buildMessages(sources, question, previous, page) {
   const system = `You answer visitors' questions about Mrigank Kishore Varma's work, using only the numbered sources below.
 
 Rules:
@@ -19,9 +20,14 @@ Sources:
 ${sources.map((source, i) => `[${i + 1}] ${source.title}\n${source.text}`).join('\n\n')}`
 
   const context = previous.length ? `Earlier questions, for context only:\n${previous.map((q) => `- ${q}`).join('\n')}\n\n` : ''
+  const reading = sources.findIndex(({ url }) => url === page)
+  const place =
+    reading < 0
+      ? ''
+      : `The visitor is reading [${reading + 1}] ${sources[reading].title}. Words like "this", "it" or "here" mean that. If the question is about something else, answer it without mentioning what the visitor is reading.\n\n`
   return [
     { role: 'system', content: system },
-    { role: 'user', content: `${context}Question: ${question}` },
+    { role: 'user', content: `${place}${context}Question: ${question}` },
   ]
 }
 

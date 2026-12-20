@@ -37,7 +37,7 @@ export default function BlueprintMode() {
 
   if (!on) return null
   return (
-    <div role="status" className="fixed bottom-4 right-4 z-[55] rounded-lg border border-[var(--accent)] bg-[var(--surface)] px-4 py-3 font-mono text-xs text-[var(--text-primary)] shadow-lg">
+    <div role="status" className="fixed bottom-4 left-4 z-[55] rounded-lg border border-[var(--accent)] bg-[var(--surface)] px-4 py-3 font-mono text-xs text-[var(--text-primary)] shadow-lg">
       Blueprint mode: how this page is built.{' '}
       <button type="button" className="link" onClick={() => setOn(false)}>
         Exit (Esc)

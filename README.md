@@ -4,7 +4,8 @@ Source for [portfolio.migbuilds.com](https://portfolio.migbuilds.com/), a work-l
 
 ## What's on the site
 
-- **Home page** (`/`): six systems told as drawings that play, the "Ask my work" assistant, recommendations, career, open source, writing and contact.
+- **Home page** (`/`): six systems told as drawings that play, an introduction to the assistant, recommendations, career, open source, writing and contact.
+- **Mig** (every page): an AI assistant that answers from this site only, links its sources and can play the matching drawing.
 - **Case studies** (`/work/<slug>/`): the drawing from the home page, then the problem, approach, architecture diagram and outcome for each piece of work.
 - **Resume** (`/resume/`): generated from the same data as the site, with a "Save as PDF" button. It prints on two sheets.
 - **Command palette**: Ctrl/⌘ + K to jump around, copy the email address or switch theme.

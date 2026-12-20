@@ -17,7 +17,7 @@ export default function HomePage() {
       <Symbols />
       <Opening />
       <Work />
-      {site.assistant.url && <Ask endpoint={site.assistant.url} />}
+      {site.assistant.url && <Ask />}
       <Quotes />
       <About />
       <StoryPlayer />

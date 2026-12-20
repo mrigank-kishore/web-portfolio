@@ -5,13 +5,17 @@
 
 import { useEffect } from 'react'
 import { run } from './engine'
+import { PLAY, replay } from './replay'
 import { scenes } from './scenes'
 
 export default function StoryPlayer() {
   useEffect(() => {
-    const stops = Array.from(document.querySelectorAll<HTMLElement>('[data-story]'), (root) =>
-      run(root, scenes[root.dataset.story!]),
-    )
+    const stories = Array.from(document.querySelectorAll<HTMLElement>('[data-story]'))
+    const stops = stories.map((root) => run(root, scenes[root.dataset.story!]))
+    if (window.location.hash === PLAY && stories.length) {
+      window.history.replaceState(window.history.state, '', window.location.pathname) // only this once
+      replay(stories[0])
+    }
     return () => stops.forEach((stop) => stop())
   }, [])
 

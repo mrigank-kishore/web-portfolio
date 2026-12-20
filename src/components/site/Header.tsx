@@ -7,6 +7,7 @@ import BlueprintMode from '@/components/BlueprintMode'
 import CommandPalette, { openPalette } from '@/components/CommandPalette'
 import { profile } from '@/data/profile'
 import { menu } from '@/data/site'
+import { openMig } from '../mig/open'
 
 export default function Header() {
   const { resolvedTheme, setTheme } = useTheme()
@@ -21,7 +22,16 @@ export default function Header() {
           </a>
           <nav id="main-menu" aria-label="Main" className={open ? 'open' : undefined}>
             {menu.map(({ name, href }) => (
-              <a key={name} href={href} onClick={() => setOpen(false)}>
+              <a
+                key={name}
+                href={href}
+                onClick={(event) => {
+                  setOpen(false)
+                  if (name !== 'Ask') return
+                  event.preventDefault() // the link is for when scripts are off
+                  openMig()
+                }}
+              >
                 {name}
               </a>
             ))}

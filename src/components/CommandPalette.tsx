@@ -8,6 +8,7 @@ import { useTheme } from 'next-themes'
 import { profile } from '@/data/profile'
 import { caseStudies } from '@/data/case-studies'
 import { site } from '@/data/site'
+import { openMig } from './mig/open'
 
 interface Command {
   id: string
@@ -42,9 +43,21 @@ export default function CommandPalette() {
       window.open(href, '_blank', 'noopener,noreferrer')
     }
     return [
+      ...(site.assistant.url
+        ? [
+            {
+              id: 'ask',
+              label: 'Ask Mig about my work',
+              group: 'Assistant',
+              run: () => {
+                close()
+                openMig()
+              },
+            },
+          ]
+        : []),
       ...[
         ['Work', '/#work'],
-        ...(site.assistant.url ? [['Ask my work', '/#ask']] : []),
         ['What I do', '/resume/#what-i-do'],
         ['Open source and labs', '/#labs'],
         ['Writing', '/#writing'],

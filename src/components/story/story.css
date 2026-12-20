@@ -2,6 +2,11 @@
    both tell them. The line is solid behind the handle and still a plan ahead of it. In every drawing an outline is
    an idea, and a solid shape is running. */
 
+/* After "Show me the drawing" the focus is on the whole story, which needs no outline to be found. */
+.site [data-story]:focus {
+  outline: none;
+}
+
 /* ---------- The line, and the drawing that stands on it ---------- */
 
 .stage {

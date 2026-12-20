@@ -6,6 +6,7 @@
 const [endpoint = 'http://localhost:8787', origin = 'https://portfolio.migbuilds.com', pause = '13000'] = process.argv.slice(2)
 
 // expect: a page the answer must cite, or null when the assistant should decline.
+// first: it must be cited first, as that decides which drawing the chat offers.
 const cases = [
   { q: 'How was the cloud bill cut by up to 80%?', expect: '/work/cloud-migration-cost/' },
   { q: 'What has Mrigank built with RAG?', expect: '/work/enterprise-rag-assistant/' },
@@ -31,20 +32,28 @@ const cases = [
   { q: 'Did Mrigank work at Google?', expect: null },
   { q: 'Which projects involved leading large teams?', expect: null }, // the site gives no team sizes
   { q: 'Has Mrigank led teams?', expect: '/' },
+  // Asked from a page
+  { q: 'What was the stack?', page: '/work/real-time-data-platform/', expect: '/work/real-time-data-platform/' },
+  { q: 'What was his part in this?', page: '/work/internal-paas/', expect: '/work/internal-paas/' },
+  { q: 'What was Mrigank’s part in the data platform?', page: '/work/real-time-data-platform/', expect: '/work/real-time-data-platform/' },
+  { q: 'How does it work offline?', page: '/work/edge-ai-traffic-platform/', expect: '/work/edge-ai-traffic-platform/' },
+  { q: 'How was the cloud bill cut?', page: '/work/internal-paas/', expect: '/work/cloud-migration-cost/', first: true },
+  { q: 'What did this cost in dollars?', page: '/work/cloud-migration-cost/', expect: null },
+  { q: 'What is Mrigank doing at Comviva?', page: '/resume/', expect: null },
 ]
 
 let failed = 0
-for (const [i, { q, previous, expect, any }] of cases.entries()) {
+for (const [i, { q, previous, page, expect, any, first }] of cases.entries()) {
   if (i) await new Promise((resolve) => setTimeout(resolve, Number(pause)))
   const started = Date.now()
   const response = await fetch(endpoint, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', Origin: origin },
-    body: JSON.stringify({ question: q, previous }),
+    body: JSON.stringify({ question: q, previous, page }),
   })
   const data = await response.json()
   const urls = (data.sources ?? []).map((s) => s.url)
-  const ok = response.ok && (any || (expect === null ? urls.length === 0 : urls.some((url) => url.startsWith(expect))))
+  const ok = response.ok && (any || (expect === null ? urls.length === 0 : (first ? urls.slice(0, 1) : urls).some((url) => url.startsWith(expect))))
   if (!ok) failed++
   console.log(`${ok ? 'ok  ' : 'FAIL'} ${((Date.now() - started) / 1000).toFixed(1)}s  ${q}\n      ${data.answer ?? data.error}\n      ${urls.join(' ')}`)
 }

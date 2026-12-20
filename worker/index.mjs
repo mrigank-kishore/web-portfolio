@@ -1,5 +1,5 @@
 // "Ask my work": answers questions about the portfolio, using only the site's own content.
-// POST { question, previous?: string[] } -> { answer, sources: [{ n, title, url }] }
+// POST { question, previous?: string[], page?: string } -> { answer, sources: [{ n, title, url }] }
 //
 // Guards: allowed origins, size limits, rate limits, answers must cite a real source, and every
 // number in an answer must appear on the site. Questions are not logged or stored.
@@ -49,12 +49,14 @@ export default {
 
     let question
     let previous
+    let page
     try {
       const body = await request.text()
       if (body.length > MAX_BODY) return json({ error: 'That question is too long.' }, 413, cors)
       const data = JSON.parse(body)
       question = clean(data?.question)
       previous = (Array.isArray(data?.previous) ? data.previous : []).map(clean).filter(Boolean).slice(-MAX_PREVIOUS).map((q) => q.slice(0, MAX_QUESTION))
+      page = data?.page
     } catch {
       return json({ error: 'Please send a question.' }, 400, cors)
     }
@@ -64,7 +66,7 @@ export default {
     try {
       const sources = await loadSources(env)
       const result = await env.AI.run(env.MODEL, {
-        messages: buildMessages(sources, question, previous),
+        messages: buildMessages(sources, question, previous, page),
         max_tokens: 500,
         temperature: 0.1,
         // Otherwise the model spends the whole reply on hidden reasoning and never answers.

@@ -145,100 +145,19 @@
   margin-top: 18px;
 }
 
-.suggestions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
+.ask .suggestions {
   margin-top: 26px;
 }
 
-.suggestions button {
-  min-height: 46px;
-  padding: 9px 15px 7px;
-  border: 2px solid var(--rule);
-  border-radius: 6px;
-  font-size: 18px;
-  font-weight: 500;
-  text-align: left;
-}
-
-.suggestions button:hover {
-  border-color: var(--ink);
-}
-
-.talk,
-.exchanges {
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-}
-
-.exchanges:empty {
-  display: none;
-}
-
-.question,
-.answer {
-  max-width: 92%;
-  padding: 18px 24px 16px;
-  border-radius: 14px;
-  font-size: clamp(19px, 1.6vw, 24px);
-  line-height: 1.38;
-  overflow-wrap: anywhere;
-}
-
-.question {
+.ask .talk .btn {
   align-self: flex-end;
-  background: var(--ink);
-  color: var(--on-ink);
-  font-weight: 600;
 }
 
-.answer {
-  align-self: flex-start;
-  background: var(--card);
-  white-space: pre-line;
-}
-
-.answer sup {
-  margin-left: 2px;
-  font-size: 0.62em;
-  font-weight: 700;
-}
-
-.answer .from {
-  margin-top: 12px;
-  color: var(--mute);
-  font-size: 17px;
-}
-
-.answer.waiting {
-  color: var(--mute);
-}
-
-.talk form {
-  display: flex;
-  gap: 10px;
-  margin-top: 8px;
-}
-
-.talk input {
-  flex: 1;
-  min-width: 0;
-  padding: 12px 18px 9px;
-  border: 2px solid var(--ink);
-  border-radius: 6px;
-  background: var(--card);
-  font-size: 19px;
-}
-
-.talk input::placeholder {
-  color: var(--mute);
-  opacity: 1;
-}
-
-.small-print {
-  font-size: 16px;
+/* These only open the chat, which needs scripts. */
+@media (scripting: none) {
+  .site .scripted {
+    display: none;
+  }
 }
 
 /* ---------- Quotes ---------- */
