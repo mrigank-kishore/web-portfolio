@@ -52,7 +52,8 @@ export default function AskMig({ endpoint }: { endpoint: string }) {
     return () => window.removeEventListener(OPEN, onOpen)
   }, [show])
 
-  // The handle of a story ends up in the same corner, so the button makes way for it.
+  // The handle of a story ends up in the same corner, so the button makes way for it,
+  // and for the opening's list of stories, which on a phone runs under it.
   useEffect(() => {
     const near = new Set<Element>()
     let watched: IntersectionObserver | undefined
@@ -66,7 +67,7 @@ export default function AskMig({ endpoint }: { endpoint: string }) {
         },
         { rootMargin: `${Math.min(0, ROOM - window.innerHeight)}px 0px 0px` },
       )
-      document.querySelectorAll('.stage .line').forEach((line) => watched!.observe(line))
+      document.querySelectorAll('.stage .line, .opening .beats').forEach((line) => watched!.observe(line))
     }
     watch()
     window.addEventListener('resize', watch)

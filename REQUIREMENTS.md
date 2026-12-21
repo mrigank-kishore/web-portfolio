@@ -22,7 +22,7 @@ enterprise engineering leaders, and the engineering community, and later for con
   and AI in production.
 - Current work is shown as "now", not as where everything leads.
 - Every number comes from a public source (LinkedIn or the resume) and says what it measures.
-- Current-employer work (Comviva) is described as a pattern only, with no product, repo or customer names and no internal numbers
+- Current-employer work (Comviva) is described as a pattern only, with no product, repo or customer names
   and no internal numbers, until written approval.
 - The 2026 startup stays unnamed ("early-stage startup, traffic AI").
 - No phone number on the site or in any published resume.

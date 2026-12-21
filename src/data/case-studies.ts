@@ -300,7 +300,7 @@ export const caseStudies: CaseStudy[] = [
       'Make releases safer as services multiply.',
     ],
     myPart: [
-      'Product leader for the platform: ideation, design, coding, deployment, team mentoring, presentations and adoption.',
+      'Owned the platform as a product: ideation, design, coding, deployment, team mentoring, presentations and adoption.',
       'Defined the roadmap and the framework it was built on.',
     ],
     approach: [

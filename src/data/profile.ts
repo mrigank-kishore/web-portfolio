@@ -201,8 +201,8 @@ export const profile = {
       summary:
         'Led an internal PaaS for building and deploying microservices on AWS, and architected cloud-native work for telecom clients.',
       achievements: [
-        'Product lead for the internal PaaS: ideation, design, coding, deployment, mentoring and adoption, with multi-tenant CI/CD automation.',
-        'Architect for microservices and cloud adoption at Telia, Verizon and AT&T.',
+        'Owned the internal PaaS as a product: ideation, design, coding, deployment, mentoring and adoption, with multi-tenant CI/CD automation.',
+        'Architected microservices and cloud adoption for Telia, Verizon and AT&T.',
         'Established containerisation, DevOps practices, streaming data sync, and blue-green and canary deployments.',
         'Pre-sales solution architecture, client demos and presentations.',
       ],
@@ -297,7 +297,7 @@ export const profile = {
       context: 'Worked on the same team · LinkedIn, December 2024',
     },
     {
-      quote: 'Mrigank has unique way of solving problems and bring innovation in his solution.',
+      quote: 'It’s my pleasure to work with and learn from him.',
       name: 'Amit M Gawande',
       context: 'Worked on the same team · LinkedIn, January 2019',
     },
