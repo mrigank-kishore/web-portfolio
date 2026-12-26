@@ -2,7 +2,7 @@
 // Parts that only switch on say when in the drawing itself (see At in drawings/kit.tsx).
 
 import type { SceneBuilder } from './engine'
-import { HALF, STEP, WIDE, billPaths, dataPaths, ease, mix, pullPath, reach, regionDown, span, userSpots, usersMoved, yearAt } from './geometry'
+import { HALF, STEP, WIDE, billPaths, dataPaths, ease, mix, pullPath, reach, regionDown, span, yearAt } from './geometry'
 
 const part = (svg: SVGSVGElement, name: string) => svg.querySelector<SVGElement>(`[data-el="${name}"]`)!
 const parts = (svg: SVGSVGElement, name: string) => Array.from(svg.querySelectorAll<SVGElement>(`[data-el="${name}"]`))
@@ -96,22 +96,19 @@ export const scenes: Record<string, SceneBuilder> = {
     return {
       ms: 6000,
       wait: 1400,
-      grip: (t) => (t < 0.2 ? 'Asked' : t < 0.6 ? 'Searching' : t < 0.8 ? 'Answered' : 'Handed over'),
+      grip: (t) => (t < 0.2 ? 'Asked' : t < 0.6 ? 'Searching' : t < 0.74 ? 'Answered' : t < 0.88 ? 'In production' : 'Handed over'),
       draw: (t) => pull.setAttribute('d', pullPath(t)),
     }
   },
 
   paas: (svg) => {
     const rail = part(svg, 'rail')
-    const users = parts(svg, 'user')
     return {
       ms: 6500,
       wait: 2600,
-      grip: (t) => (t < 0.48 ? 'Building' : `${usersMoved(t) * 10}% moved`),
-      draw(t) {
-        rail.style.strokeDashoffset = String(1 - span(t, 0.06, 0.4))
-        userSpots(t).forEach(({ y }, i) => users[i].setAttribute('y', String(y)))
-      },
+      grip: (t) => (t < 0.3 ? 'Requested' : t < 0.52 ? 'Approved' : t < 0.95 ? 'Setting up' : 'Ready'),
+      // The request waits at the approval, about a quarter of the way along, before it goes on.
+      draw: (t) => (rail.style.strokeDashoffset = String(1 - 0.25 * span(t, 0.06, 0.26) - 0.75 * span(t, 0.38, 0.54))),
     }
   },
 

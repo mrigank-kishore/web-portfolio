@@ -26,7 +26,7 @@ const byPage: Record<string, string[]> = {
   ],
   '/work/enterprise-rag-assistant/': [
     'How does the RAG assistant work?',
-    'What happened to the RAG prototype?',
+    'Who uses the RAG assistant?',
     'What is the RAG assistant built with?',
   ],
   '/work/internal-paas/': [

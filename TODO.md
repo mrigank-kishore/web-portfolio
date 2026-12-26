@@ -7,9 +7,9 @@ Legend: **[me]** = needs something from Mrigank first.
 ## Quick fixes
 
 - [x] Add a favicon and a small "MV" monogram. It's navy on orange since the new look.
-- [ ] Add a professional photo, in About or the hero. **[me]** send the photo.
+- [x] Add a professional photo, in About.
 - [x] Give the case-study, resume and 404 pages, and the social preview images, the new home page's look.
-- [ ] Delete the previous design's unused components, styles and fonts (listed in `AGENTS.md`). **[me]** decide.
+- [x] Retell the internal PaaS story: infrastructure on demand without a ticket, on Kubernetes. Retell the RAG assistant story: in production for internal operations, then handed over.
 - [x] Shorten the Work cards on the home page to outcome + one line + link, now that case-study pages exist (the full problem/solution text lives on the case-study page).
 - [x] Fix the hero proof strip being read twice by screen readers (the strip was removed; the metro map carries the numbers).
 
@@ -33,7 +33,7 @@ Legend: **[me]** = needs something from Mrigank first.
 - [x] Quote 2–3 LinkedIn recommendations (three in `profile.recommendations`).
 - [x] Optional case study: internal PaaS for microservices at Tech Mahindra.
 - [ ] On hold: case study on the Comviva engineering knowledge platform. Don't start or draft it until the owner says so. (The short resume entry was updated on 20 Dec 2026.)
-- [ ] Deploy the Worker change that tells Mig which page the visitor is on (`npm run deploy:ask`).
+- [x] Deploy the Worker change that tells Mig which page the visitor is on (`npm run deploy:ask`).
 - [ ] Showcase the open-source cross-service impact-analysis project and its benchmark. **[me]** once it's public.
 - [ ] Remove the "Beyond one repo — Starting soon" entry once part 1 is on Medium (the feed then lists parts automatically).
 - [x] New work-led resume (no titles, no years, no phone number) at `/resume/`, generated from the site data, with a "Save as PDF" button; linked from the hero.

@@ -9,7 +9,7 @@ export const site = {
     goatcounterCode: 'mrigank',
   },
   assistant: {
-    // "Ask my work" (the Worker in worker/). Empty = the section and its command are hidden.
+    // "Ask my work" (the Worker in worker/). Empty = the button, the menu item and its command are hidden.
     // The environment variable is for local testing.
     url: process.env.NEXT_PUBLIC_ASSISTANT_URL ?? 'https://ask.migbuilds.com',
   },
@@ -18,7 +18,8 @@ export const site = {
 // The main menu, the same on the home page and everywhere else.
 export const menu = [
   { name: 'Work', href: '/#work' },
-  ...(site.assistant.url ? [{ name: 'Ask', href: '/#ask' }] : []),
+  // Opens the chat (Header.tsx). Without scripts it goes to what Mig is.
+  ...(site.assistant.url ? [{ name: 'Ask', href: '/#labs' }] : []),
   { name: 'About', href: '/#about' },
   { name: 'Resume', href: '/resume/' },
   { name: 'Contact', href: '/#contact' },

@@ -235,24 +235,25 @@ export const caseStudies: CaseStudy[] = [
     slug: 'enterprise-rag-assistant',
     title: 'Enterprise RAG assistant',
     summary:
-      'Building a GenAI knowledge assistant on Azure OpenAI and AI Search, from ingestion to orchestration, and handing it over to production teams, at First Advantage.',
+      'Building a GenAI knowledge assistant for internal operations on Azure OpenAI and AI Search, taking it to production, and handing it over to an AI team, at First Advantage.',
     period: 'First Advantage (Sterling), 2019 – 2026',
     setting: 'Global background and identity verification company',
     outcomes: [
       { value: 'End to end', label: 'ingestion to LLM orchestration' },
-      { value: 'Working', label: 'prototype, demonstrated' },
-      { value: 'Handed over', label: 'to production teams' },
+      { value: 'In production', label: 'for internal operations' },
+      { value: 'Handed over', label: 'to an AI team' },
     ],
     context:
-      'The business wanted to know whether GenAI could answer questions over its own enterprise knowledge before committing a production team to it.',
+      'Internal operations teams needed answers from the company’s own documents. The first step was to put a working tool in their hands, and then to bring in a team to run it.',
     problem: [
-      'Prove the idea with a working system, not a slide.',
+      'Give internal operations teams answers from the company’s own documents.',
       'Cover the whole retrieval-augmented generation path, not just the model call.',
-      'Leave something a production team can take forward.',
+      'Run it in production, in a state another team can take on.',
     ],
     myPart: [
-      'Designed and built the assistant end to end as a proof of concept.',
-      'Enabled the transition to production teams.',
+      'Designed and built the assistant end to end.',
+      'Took it to production for internal operations.',
+      'Handed it over once an AI team was in place to support it and take on new work.',
     ],
     approach: [
       {
@@ -260,8 +261,8 @@ export const caseStudies: CaseStudy[] = [
         body: 'Ingestion, indexing, retrieval and LLM orchestration, built on Azure OpenAI and Azure AI Search.',
       },
       {
-        heading: 'Built to be handed over',
-        body: 'The prototype was delivered as a working system and moved to production teams, rather than staying a demo.',
+        heading: 'Live first, then handed over',
+        body: 'The assistant went into production for internal operations. The handover came later, once an AI team was in place to support it and take on new work.',
       },
       {
         heading: 'Related work',
@@ -272,8 +273,8 @@ export const caseStudies: CaseStudy[] = [
     diagramCaption:
       'Generic view: documents are ingested and indexed in Azure AI Search; questions retrieve relevant passages, and Azure OpenAI writes the grounded answer.',
     results: [
-      'A working enterprise knowledge assistant, covering ingestion through orchestration.',
-      'The prototype transitioned to production teams.',
+      'An enterprise knowledge assistant in production for internal operations, covering ingestion through orchestration.',
+      'Handed over to an AI team, to support it and take on new work.',
     ],
     stack: ['Azure OpenAI', 'Azure AI Search', 'RAG', 'LLM orchestration'],
     related: [
@@ -284,18 +285,19 @@ export const caseStudies: CaseStudy[] = [
     slug: 'internal-paas',
     title: 'Internal PaaS for microservices',
     summary:
-      'Leading an internal platform product for building and deploying microservices on AWS, from ideation to adoption, at Tech Mahindra.',
+      'Leading an internal platform product that gave teams infrastructure in minutes, without a ticket, and one path to build and deploy microservices on shared Kubernetes, at Tech Mahindra.',
     period: 'Tech Mahindra, 2017 – 2019',
     setting: 'IT services and consulting',
     outcomes: [
-      { value: 'Multi-tenant', label: 'CI/CD automation' },
+      { value: 'Minutes', label: 'to get infrastructure, no ticket' },
+      { value: 'Shared', label: 'compute, at a lower cost' },
       { value: 'End to end', label: 'ideation to adoption' },
-      { value: 'Blue-green', label: 'and canary releases' },
     ],
     context:
-      'Building and deploying microservices on AWS needed one common, automated path that many teams could share, instead of each team assembling its own.',
+      'Internal teams wanted to prototype quickly, and to build and adopt microservices, but infrastructure meant a ticket and a wait. They also needed one common, automated path to build and deploy, instead of each team assembling its own.',
     problem: [
-      'Give many teams one way to build and deploy microservices on AWS.',
+      'Give teams infrastructure on demand, without raising a ticket.',
+      'Keep the right stakeholders in control of what gets set up.',
       'Automate CI/CD for several tenants on shared infrastructure.',
       'Make releases safer as services multiply.',
     ],
@@ -304,6 +306,26 @@ export const caseStudies: CaseStudy[] = [
       'Defined the roadmap and the framework it was built on.',
     ],
     approach: [
+      {
+        heading: 'Self-service, with approval built in',
+        body: 'Teams asked the platform for what they needed instead of raising a ticket. Once the right stakeholders approved, the platform set it up.',
+      },
+      {
+        heading: 'Limits agreed at approval',
+        body: 'Each request said how much the team needed. Those limits were set on its namespace, so one team couldn’t use up everyone’s compute.',
+      },
+      {
+        heading: 'One cluster, a space for each team',
+        body: 'Each team got its own namespace on a shared cluster. Its name was kept in an environment variable, and deployments read the same variable, so services always landed in the right place.',
+      },
+      {
+        heading: 'Shared machines, lower cost',
+        body: 'Teams rarely need their compute at the same time. For example, if one team runs two containers by day and another runs two by night, the same machine can serve both, so the company pays for one instead of two. Nodes were added only when demand grew.',
+      },
+      {
+        heading: 'Kubernetes, and not tied to one cloud',
+        body: 'Kubernetes was the runtime, which kept the platform cloud-agnostic in principle. In practice, it ran on AWS.',
+      },
       {
         heading: 'A product, not a project',
         body: 'The platform was run as an internal product, with a roadmap, demos and adoption work, rather than a one-off delivery.',
@@ -319,12 +341,14 @@ export const caseStudies: CaseStudy[] = [
     ],
     diagram: 'paas',
     diagramCaption:
-      'Generic view: product teams push code to the platform, whose multi-tenant pipelines build containers and release them to AWS with blue-green or canary deployments.',
+      'Generic view: teams ask for infrastructure, the right stakeholders approve, and the platform sets up a space for the team on a shared Kubernetes cluster. Multi-tenant pipelines build the services and release them there with blue-green or canary deployments. It ran on AWS.',
     results: [
-      'A multi-tenant platform for building and deploying microservices on AWS.',
+      'Infrastructure in minutes once approved, without a ticket.',
+      'Lower compute costs, because teams shared machines that scaled with demand.',
+      'A multi-tenant platform for building and deploying microservices on Kubernetes, running on AWS.',
       'Containerisation and DevOps practices established, with blue-green and canary releases.',
     ],
-    stack: ['AWS', 'Microservices', 'Containers', 'CI/CD', 'Blue-green deployment', 'Canary releases', 'DevOps'],
+    stack: ['Kubernetes', 'AWS', 'Autoscaling', 'Microservices', 'Containers', 'CI/CD', 'Blue-green deployment', 'Canary releases', 'DevOps'],
   },
 ]
 

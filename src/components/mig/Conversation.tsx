@@ -1,4 +1,4 @@
-// A question and its answer. The same in the chat and in the example on the home page.
+// A question and its answer in the chat.
 
 import type { ReactNode } from 'react'
 

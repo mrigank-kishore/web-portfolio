@@ -128,36 +128,8 @@
   }
 }
 
-/* ---------- Ask ---------- */
-
 .plain {
   padding-block: var(--air);
-}
-
-.ask {
-  display: grid;
-  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
-  gap: 34px var(--gap);
-}
-
-.ask h2 + .soft {
-  max-width: 32em;
-  margin-top: 18px;
-}
-
-.ask .suggestions {
-  margin-top: 26px;
-}
-
-.ask .talk .btn {
-  align-self: flex-end;
-}
-
-/* These only open the chat, which needs scripts. */
-@media (scripting: none) {
-  .site .scripted {
-    display: none;
-  }
 }
 
 /* ---------- Quotes ---------- */
@@ -167,7 +139,6 @@
   grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
   gap: 40px var(--gap);
   align-items: center;
-  background: var(--card);
 }
 
 .quotes blockquote {
@@ -204,6 +175,16 @@
 
 .about {
   --bg: var(--band);
+}
+
+.about .head {
+  grid-template-columns: minmax(0, 6fr) auto minmax(0, 5fr);
+}
+
+.about .head img {
+  width: clamp(150px, 15vw, 230px);
+  height: auto;
+  border-radius: 8px;
 }
 
 .about .stage {
@@ -303,7 +284,6 @@
 
 @media (max-width: 860px) {
   .opening .lead,
-  .ask,
   .quotes,
   .lists,
   .trio {
@@ -312,6 +292,14 @@
 
   .opening .stage {
     --least: 132px;
+  }
+
+  .about .head {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .about .head img {
+    width: 150px;
   }
 
   .about .stage {
@@ -332,8 +320,16 @@
   }
 }
 
-/* On a tablet, each short story is told beside its drawing, above the same line. */
+/* On a tablet, each short story is told beside its drawing, above the same line, and the photo is beside its text. */
 @media (min-width: 600px) and (max-width: 860px) {
+  .about .head {
+    grid-template-columns: auto 1fr;
+  }
+
+  .about .head h2 {
+    grid-column: 1 / -1;
+  }
+
   .short {
     display: grid;
     grid-template-columns: 1fr 1fr;

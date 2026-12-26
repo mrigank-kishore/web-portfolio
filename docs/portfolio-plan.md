@@ -97,7 +97,7 @@ A scannable one-page home, plus static detail pages for depth.
 | 2 | 500+ microservices to AWS in 12 months, up to 80% cost cut | Modernisation | LinkedIn, resume | First Advantage named, as on LinkedIn; no figures beyond what is already public | To write |
 | 3 | One platform for 40+ teams: landing zones, hub-and-spoke networking, IDP | Platforms | LinkedIn, resume, IDP article | As above | To write |
 | 4 | Real-time data platform: TB-scale daily, hours to 5–10 minutes, 15+ teams | Data and AI | LinkedIn | As above | To write |
-| 5 | Enterprise RAG assistant: from POC to production hand-off | Data and AI | LinkedIn | As above | To write |
+| 5 | Enterprise RAG assistant: from first build to production and hand-over | Data and AI | LinkedIn | As above | To write |
 | 6 | Internal PaaS for microservices on AWS | Products | LinkedIn, resume | Tech Mahindra named; multi-tenant CI/CD, adoption | Optional |
 | 7 | Grounding coding agents in a code knowledge graph | Data and AI | Current work | Pattern only: no employer product, repo or customer names, and no internal numbers until approved. Later backed by the public open-source project | Waits for approval |
 

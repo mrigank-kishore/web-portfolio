@@ -30,6 +30,8 @@ export default function About() {
     <section id="about" data-story="about" data-bp="<About /> · server component" className="story about">
       <div className="head pad">
         <h2>From developer to architect, still writing code</h2>
+        {/* eslint-disable-next-line @next/next/no-img-element -- already sized and compressed */}
+        <img src="/portrait.webp" alt={profile.name} width={480} height={600} loading="lazy" decoding="async" />
         <div>
           <p>
             I started on enterprise portals in 2007 and moved through integration, cloud platforms and data to AI.{' '}

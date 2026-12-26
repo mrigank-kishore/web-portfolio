@@ -114,10 +114,11 @@ export const shortStories: Story[] = [
     id: 'rag',
     slug: 'enterprise-rag-assistant',
     teaser: { at: 0.73, text: 'AI answers from company files' },
-    title: 'Proof first, then a team',
-    before: 'First Advantage wanted to know if AI could answer questions from its own documents.',
-    decision: 'The decision: prove it with a working system before committing a team.',
-    after: 'I built it on Azure, and production teams took it over.',
+    title: 'I built it, took it live, then handed it over',
+    before: 'Internal operations teams at First Advantage needed answers from the company’s own documents.',
+    decision: 'The decision: put a working tool in their hands first, then bring in a team to run it.',
+    after:
+      'I built it on Azure and took it to production. Once an AI team was in place to support it and take on new work, I handed it over.',
     link: 'Read the assistant story',
     slider: 'Move through the assistant story',
     end: 'Handed over',
@@ -126,14 +127,17 @@ export const shortStories: Story[] = [
   {
     id: 'paas',
     slug: 'internal-paas',
-    teaser: { at: 0.9, text: 'One release path for many teams' },
-    title: 'One path, instead of one per team',
-    before: 'Many teams at Tech Mahindra needed to build and release services on AWS.',
-    decision: 'The decision: one shared, automated path, so no team has to assemble its own.',
-    after: 'I led it from idea to adoption.',
-    link: 'Read the release story',
-    slider: 'Move through the release story',
-    end: '100% moved',
+    teaser: { at: 0.9, text: 'Infrastructure without tickets' },
+    title: 'Infrastructure in minutes, without a ticket',
+    before:
+      'Teams at Tech Mahindra wanted to prototype and build microservices quickly, but infrastructure meant a ticket and a wait.',
+    decision:
+      'The decision: one shared Kubernetes platform, where each team gets its own space once the right people approve.',
+    after:
+      'Machines scaled with demand, and sharing them cut compute costs. It was cloud-agnostic by design, and we ran it on AWS. I led it from idea to adoption.',
+    link: 'Read the platform story',
+    slider: 'Move through the infrastructure story',
+    end: 'Ready',
     beats: [],
   },
 ]
@@ -161,4 +165,5 @@ export const jobs = [
 export const labLines: Record<string, string> = {
   AIAgentOrchestrationPlatform: 'Draw a multi-agent workflow in the browser, then run it',
   'airgap-rag-copilot': 'Ask questions of private documents, fully offline',
+  'Mig, the assistant on this site': 'Answers only from this site, and links the pages it used',
 }

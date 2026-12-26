@@ -145,6 +145,13 @@ export const profile = {
       shows: 'Retrieval design and local model serving for regulated environments.',
       stack: ['Qdrant', 'TEI embeddings', 'vLLM', 'Flask', 'SQLite'],
     },
+    {
+      name: 'Mig, the assistant on this site',
+      url: 'https://github.com/mrigank-kishore/web-portfolio/tree/main/worker',
+      description: 'An AI assistant that answers questions about this work only from this site’s content, and links the pages it used.',
+      shows: 'Answers that stay on the facts, with checked sources and clear refusals.',
+      stack: ['Cloudflare Workers AI', 'Gemma', 'JavaScript'],
+    },
   ] as LabItem[],
   // Upcoming or non-Medium writing. Published Medium articles come from medium-feed.json (scripts/fetch-writing.mjs).
   writing: [
@@ -190,7 +197,7 @@ export const profile = {
         'Led the migration of 500+ microservices from on-prem and Azure to AWS within 12 months, with up to 80% cost reduction.',
         'Designed multi-region active-active architectures with disaster recovery and caching to improve availability and performance.',
         'Built a real-time data platform processing TB-scale data daily for 15+ teams, cutting latency from hours to 5–10 minutes.',
-        'Built a GenAI enterprise knowledge assistant (RAG) on Azure OpenAI and AI Search, from ingestion to orchestration, and handed it to production teams.',
+        'Built a GenAI enterprise knowledge assistant (RAG) for internal operations on Azure OpenAI and AI Search, took it to production, and handed it over once an AI team was in place.',
         'Built and scaled an internal developer platform with self-service infrastructure, CI/CD templates and faster onboarding.',
         'Ran architecture governance and security reviews, and set the technology roadmap with stakeholders.',
       ],
@@ -199,9 +206,9 @@ export const profile = {
       organisation: 'Tech Mahindra',
       period: 'Oct 2017 – Mar 2019',
       summary:
-        'Led an internal PaaS for building and deploying microservices on AWS, and architected cloud-native work for telecom clients.',
+        'Led an internal PaaS for building and deploying microservices on Kubernetes and AWS, and architected cloud-native work for telecom clients.',
       achievements: [
-        'Owned the internal PaaS as a product: ideation, design, coding, deployment, mentoring and adoption, with multi-tenant CI/CD automation.',
+        'Owned the internal PaaS as a product: ideation, design, coding, deployment, mentoring and adoption, with multi-tenant CI/CD automation. Teams got infrastructure in minutes once approved, without a ticket, on shared Kubernetes that cut compute costs.',
         'Architected microservices and cloud adoption for Telia, Verizon and AT&T.',
         'Established containerisation, DevOps practices, streaming data sync, and blue-green and canary deployments.',
         'Pre-sales solution architecture, client demos and presentations.',
@@ -268,17 +275,17 @@ export const profile = {
       slug: 'enterprise-rag-assistant',
       pillar: 'data-ai',
       name: 'Enterprise RAG assistant',
-      problem: 'The business wanted to know whether GenAI could answer questions over its own knowledge before committing a production team.',
+      problem: 'Internal operations teams needed answers from the company’s own documents.',
       solution: 'Built a knowledge assistant on Azure OpenAI and AI Search, covering ingestion, indexing, retrieval and LLM orchestration.',
-      impact: 'A working prototype handed over to production teams.',
+      impact: 'In production for internal operations, then handed over once an AI team was in place.',
     },
     {
       slug: 'internal-paas',
       pillar: 'engineering',
       name: 'Internal PaaS for microservices',
-      problem: 'Building and deploying microservices on AWS needed one common, automated path that many teams could share.',
-      solution: 'Led an internal platform product end to end, from ideation and design to coding and adoption, with multi-tenant CI/CD automation, containers, and blue-green and canary releases.',
-      impact: 'A multi-tenant platform for building and deploying microservices on AWS.',
+      problem: 'Teams wanted to prototype and build microservices quickly, but infrastructure meant a ticket and a wait.',
+      solution: 'Led an internal platform product on Kubernetes end to end, from ideation and design to coding and adoption, with a namespace for each team once approved, limits per team, nodes that scaled with demand, multi-tenant CI/CD automation, and blue-green and canary releases. It was cloud-agnostic by design and ran on AWS.',
+      impact: 'Infrastructure in minutes without a ticket, and lower compute costs because teams shared machines.',
     },
   ] as ProjectItem[],
   certifications: [

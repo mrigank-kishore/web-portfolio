@@ -1,9 +1,7 @@
-import { site } from '@/data/site'
 import Page from '../site/Page'
 import StoryPlayer from '../story/StoryPlayer'
 import { Symbols } from '../story/drawings/kit'
 import About from './About'
-import Ask from './Ask'
 import Opening from './Opening'
 import Quotes from './Quotes'
 import Work from './Work'
@@ -17,7 +15,6 @@ export default function HomePage() {
       <Symbols />
       <Opening />
       <Work />
-      {site.assistant.url && <Ask />}
       <Quotes />
       <About />
       <StoryPlayer />

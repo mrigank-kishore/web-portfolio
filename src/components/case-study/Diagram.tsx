@@ -179,17 +179,20 @@ function RagDiagram() {
 
 function PaasDiagram() {
   return (
-    <Svg title="Internal PaaS for microservices" viewBox="9 20 862 280">
-      <Box x={10} y={110} w={150} h={100} title="Product teams" lines={['Many tenants']} />
-      <Group x={200} y={20} w={420} h={280} label="Internal PaaS" />
-      <Box x={225} y={70} w={170} h={90} title="Multi-tenant CI/CD" lines={['Build, test, package']} accent />
-      <Box x={425} y={70} w={170} h={90} title="Containers" lines={['Containerised services']} />
-      <Box x={225} y={190} w={370} h={80} title="Release strategies" lines={['Blue-green · canary']} accent />
-      <Box x={680} y={110} w={190} h={100} title="AWS" lines={['Microservices running']} />
-      <Arrow x1={160} y1={160} x2={223} y2={115} />
-      <Arrow x1={395} y1={115} x2={423} y2={115} />
-      <Arrow x1={510} y1={160} x2={510} y2={188} />
-      <Arrow x1={595} y1={230} x2={678} y2={175} />
+    <Svg title="Internal PaaS for microservices" viewBox="9 20 872 280">
+      <Box x={10} y={110} w={140} h={100} title="Product teams" lines={['Many tenants']} />
+      <Group x={190} y={20} w={510} h={280} label="Internal PaaS" />
+      <Box x={212} y={70} w={136} h={90} title="Request" lines={['Self-service']} accent />
+      <Box x={377} y={70} w={136} h={90} title="Approval" lines={['Stakeholders']} />
+      <Box x={542} y={70} w={136} h={90} title="Set-up" lines={['Automated']} accent />
+      <Box x={212} y={190} w={466} h={85} title="Multi-tenant CI/CD" lines={['Build, test, release · blue-green, canary']} accent />
+      <Box x={740} y={110} w={140} h={100} title="Kubernetes" lines={['Shared, on AWS']} />
+      <Arrow x1={150} y1={150} x2={210} y2={118} />
+      <Arrow x1={150} y1={175} x2={210} y2={225} />
+      <Arrow x1={348} y1={115} x2={375} y2={115} />
+      <Arrow x1={513} y1={115} x2={540} y2={115} />
+      <Arrow x1={678} y1={118} x2={738} y2={150} />
+      <Arrow x1={678} y1={225} x2={738} y2={175} />
     </Svg>
   )
 }

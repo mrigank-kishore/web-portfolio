@@ -103,7 +103,7 @@ Because of this:
 
 ## Assistant (Mig, "Ask my work")
 The old keyword chatbot was removed in Phase 0; don't bring back a fake assistant. Mig is a real one: `mig/AskMig.tsx` is the button on every page, and `mig/Chat.tsx`, loaded when first opened, calls the Cloudflare Worker in `worker/`, which answers only from `src/data/assistant.ts` and cites its sources. See `worker/README.md`.
-- `home/Ask.tsx` only introduces it. Anything that should open the chat calls `openMig()` from `mig/open.ts`.
+- The home page has no section for it: it's listed under Open source in About. Anything that should open the chat calls `openMig()` from `mig/open.ts`.
 - It is called an assistant, not an agent, and never opens by itself. The button hides when a drawing's handle is near its corner.
 - The conversation is kept in the visitor's own tab (`sessionStorage`). Keep the note in the chat true if that changes.
 - Suggested questions per page are in `mig/suggestions.ts`. Try a new one on the real assistant first, and name the project in it.

@@ -129,19 +129,6 @@ export const pullPath = (t: number) =>
     })
     .join('')
 
-/* ---------- The release story: ten users, moved to the new version a few at a time ---------- */
-
-const seats = [7, 2, 9, 0, 5, 3, 8, 1, 6, 4]
-const MOVE = 0.07
-const leaves = seats.map((_, n) => (n < 1 ? 0.48 : n < 4 ? 0.58 + n * 0.012 : 0.7 + n * 0.018))
-export const lastUserMoved = round(leaves[leaves.length - 1] + MOVE, 3)
-export const usersMoved = (t: number) => leaves.filter((from) => t >= from + MOVE).length
-export const userSpots = (t: number) =>
-  seats.map((seat, n) => ({
-    x: 331 + (seat % 5) * 21.5,
-    y: round(33 + Math.floor(seat / 5) * 48 + 168 * ease(span(t, leaves[n], leaves[n] + MOVE))),
-  }))
-
 /* ---------- The career staircase, to scale from the first job to the day the site was built ---------- */
 
 /** '2012-06' as a point in time, in years. */

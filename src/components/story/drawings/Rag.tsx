@@ -1,22 +1,21 @@
 import { PAGES, answerPages, pageSpot, pullPath, round } from '../geometry'
 import { At, Person, solid } from './kit'
 
-// The assistant story: a question, the three pages that answer it, and only then a production team.
+// The assistant story: a question, the three pages that answer it, and later the AI team that takes it over.
 export default function Rag() {
   return (
     <svg
       viewBox="0 0 440 330"
       role="img"
-      aria-label="Someone asks: can AI answer from our own documents? A wall of documents is searched, and three relevant pages light up. The answer is: yes, here’s one that works. Only then does the production team, drawn as outlines until now, become solid and take it over."
+      aria-label="Someone asks: where do I find this? A wall of documents is searched, and three relevant pages light up. The answer is: here it is. Later the AI team, drawn as outlines until now, becomes solid and takes it over."
     >
       <g fill="var(--ink)">
         <Person x={12} y={251} height={74} />
-        <path d="M10 118h128q10 0 10 10v86q0 10-10 10H46l-18 18v-18H10q-10 0-10-10v-86q0-10 10-10z" />
+        <path d="M10 143h128q10 0 10 10v61q0 10-10 10H46l-18 18v-18H10q-10 0-10-10v-61q0-10 10-10z" />
       </g>
       <text className="said" fill="var(--on-ink)">
-        <tspan x="13" y="147">Can AI answer</tspan>
-        <tspan x="13" y="172">from our own</tspan>
-        <tspan x="13" y="197">documents?</tspan>
+        <tspan x="13" y="177">Where do I</tspan>
+        <tspan x="13" y="202">find this?</tspan>
       </text>
 
       {Array.from({ length: PAGES }, (_, i) => {
@@ -36,24 +35,24 @@ export default function Rag() {
       })}
 
       <At t={0.6} className="pop">
-        <path d="M188 4h220q10 0 10 10v62q0 10-10 10H188q-10 0-10-10V14q0-10 10-10z" fill="var(--orange)" />
+        <path d="M188 30h220q10 0 10 10v36q0 10-10 10H188q-10 0-10-10V40q0-10 10-10z" fill="var(--orange)" />
         <text className="said" fill="var(--navy)">
-          <tspan x="193" y="38">Yes. Here’s one</tspan>
-          <tspan x="193" y="63">that works.</tspan>
+          <tspan x="193" y="64">Here it is.</tspan>
         </text>
+        <path d="M292 51h108M292 65h70" stroke="var(--navy)" strokeWidth={4} />
       </At>
       <path data-el="pull" d={pullPath(1)} fill="none" stroke="var(--orange)" strokeWidth={4} />
 
-      <At t={0.78} className="flow">
+      <At t={0.85} className="flow">
         <path d="M396 92V166" />
         <path d="M386 157l10 11 10-11" />
       </At>
       <text x="440" y="190" textAnchor="end" className="label small strong">
-        Production team
+        AI team
       </text>
       <path d="M318 290H440" stroke="var(--ink)" strokeWidth={5} />
       {[0, 1, 2].map((i) => (
-        <At key={i} t={round(0.861 + i * 0.05, 3)}>
+        <At key={i} t={round(0.89 + i * 0.045, 3)}>
           <g className="figure">
             <Person x={334 + i * 37} y={214} height={74} />
           </g>
